@@ -1,0 +1,165 @@
+/* ============================================================================
+   HiTable 复刻 — 样式层补充
+   ---------------------------------------------------------------------------
+   基础设计系统（色彩令牌 / 字体 / 切角 / 侧影 / 动效）全部来自 assets/index.css，
+   该文件即为原站编译产物，令牌与组件规则一致。
+   ========================================================================== */
+
+/* ==========================================================================
+   0. 字体兜底修正 —— 禁止宋体
+   --------------------------------------------------------------------------
+   原站 index.css 的字体栈为：
+       html,:host { font-family:"Fusion Pixel 12px Proportional SC", monospace }
+   兜底关键字是 monospace。在 Windows 中文环境下，通用关键字 monospace 的中文
+   字形由「宋体 / NSimSun」提供，于是像素字体一旦缺字或 swap 期间尚未加载完，
+   中文就会以宋体渲染。
+
+   此处把通用关键字替换为明确的中文无衬线字体链，并保留最后的 sans-serif 兜底；
+   整个文件刻意不出现 serif / SimSun / 宋体 / Songti。
+   ========================================================================== */
+
+:root {
+  /* 中文无衬线兜底：Windows / macOS / Linux 依次尝试，最终落到通用 sans-serif */
+  --font-cjk-sans:
+      "Microsoft YaHei", "微软雅黑", "Microsoft YaHei UI",
+      "PingFang SC", "Hiragino Sans GB", "Heiti SC",
+      "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC",
+      "WenQuanYi Micro Hei",
+      sans-serif;
+
+  /* 覆盖原站变量：拿掉 monospace 兜底 */
+  --font-px: "Fusion Pixel 12px Proportional SC", var(--font-cjk-sans);
+  --font-pt: "Press Start 2P", "Fusion Pixel 12px Proportional SC", var(--font-cjk-sans);
+
+  /* 等宽场景：先等宽西文，中文交给无衬线兜底 */
+  --font-mono: "Space Mono", "Share Tech Mono", "JetBrains Mono", var(--font-cjk-sans);
+}
+
+html, :host, body { font-family: var(--font-px); }
+
+/* index.css 里 .font-sans 被定义为像素字体；同步为变量以继承兜底链 */
+.font-sans { font-family: var(--font-px); }
+
+.font-mono, code, kbd, pre, samp { font-family: var(--font-mono); }
+
+.pt-font { font-family: var(--font-pt); }
+
+/* 表单控件不继承 body 字体，必须显式指定 */
+button, input, select, option, textarea { font-family: inherit; }
+
+/* ==========================================================================
+   1. 基础修正
+   ========================================================================== */
+
+body { margin: 0; background: var(--canvas); color: var(--ink); }
+
+.pt-font, .vx-mark, img.pixelated { image-rendering: pixelated; }
+
+.lp-reveal { will-change: opacity, transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .a-press:hover, .a-lift:hover, .a-settle:hover { transform: none !important; }
+}
+
+/* ==========================================================================
+   2. 灯阵（Hero 像素灯）
+   ========================================================================== */
+
+@keyframes lamp-breathe {
+  0%, 100% { opacity: var(--lamp-base, 1); }
+  50%      { opacity: calc(var(--lamp-base, 1) * 1.75); }
+}
+
+.lp-snap .vx-lamp-dot {
+  --lamp-base: 1;
+  animation: lamp-breathe 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-snap .vx-lamp-dot { animation: none; }
+}
+
+/* ==========================================================================
+   3. 主题预设切换面板
+   ========================================================================== */
+
+.vx-theme-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 450;
+  width: 232px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: calc(6px * var(--vx-side-scale, 1)) calc(6px * var(--vx-side-scale, 1)) 0 var(--block-shadow);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transform-origin: bottom right;
+  animation: .28s cubic-bezier(.34, 1.42, .64, 1) both modal-in;
+}
+
+.vx-theme-dock[hidden] { display: none; }
+
+.vx-theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vx-theme-swatch {
+  position: relative;
+  height: 46px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--sw-paper, var(--paper));
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  transition: transform .15s cubic-bezier(.34, 1.42, .64, 1);
+}
+
+.vx-theme-swatch:hover { transform: translate(2px, 2px); }
+.vx-theme-swatch[aria-pressed="true"] { border: 2px solid var(--ink); }
+
+.vx-theme-swatch i {
+  position: absolute; left: 6px; right: 6px; bottom: 6px; height: 4px;
+  background: var(--sw-accent, var(--accent));
+}
+
+.vx-theme-swatch b {
+  position: absolute; left: 6px; top: 5px;
+  font-family: var(--font-px);
+  font-size: 9px; font-weight: 400; letter-spacing: .04em;
+  color: var(--sw-ink, var(--ink));
+}
+
+/* ==========================================================================
+   4. 字体展示台（ui-kit 专用）
+   ========================================================================== */
+
+.kit-wrap { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+
+.kit-section { padding-block: 64px; border-top: 1px solid var(--line-2); }
+
+.kit-specimen { padding: 22px 24px; background: var(--paper); border: 1px solid var(--line); }
+.kit-specimen + .kit-specimen { margin-top: 14px; }
+
+.kit-specimen .spec-note {
+  font-family: var(--font-px);
+  font-size: 10px; color: var(--ink-3);
+  letter-spacing: .06em; margin-bottom: 10px; display: block;
+}
+
+.kit-swatch { border: 1px solid var(--line); background: var(--paper); overflow: hidden; }
+.kit-swatch .chip { height: 62px; }
+.kit-swatch .meta { padding: 9px 10px; border-top: 1px solid var(--line-2); }
+.kit-swatch .meta b { display: block; font-family: var(--font-px); font-size: 11px; font-weight: 400; color: var(--ink); }
+.kit-swatch .meta span { font-family: var(--font-px); font-size: 10px; color: var(--ink-3); }
+
+.kit-token-table { width: 100%; border-collapse: collapse; font-family: var(--font-px); font-size: 12px; }
+.kit-token-table th, .kit-token-table td {
+  border: 1px solid var(--line-2); padding: 8px 10px; text-align: left; color: var(--ink-2);
+}
+.kit-token-table th { color: var(--ink); background: var(--paper-sunken); }
+.kit-token-table code { font-family: var(--font-mono); font-size: 11px; color: var(--accent-text); }

@@ -18,9 +18,12 @@ class Renderer {
     static FRAGMENT_SHADER_CODE =
         "uniform lowp vec4 uColor;\n" +
         "uniform sampler2D uSampler;\n" +
+        "uniform lowp float uAlphaMode;\n" +
         "varying highp vec2 vUV;\n" +
         "void main(void) {\n" +
-        "  gl_FragColor = texture2D(uSampler, vUV) * uColor;\n" +
+        "  vec4 color = texture2D(uSampler, vUV) * uColor;\n" +
+        "  if (color.a < uAlphaMode) discard;\n" +
+        "  gl_FragColor = color;\n" +
         "}";
 
     constructor(canvas, context) {
@@ -30,6 +33,7 @@ class Renderer {
         this.highlightedVertexStart = this.highlightedVertexEnd = -1;
         this.hasModel = this.hasTexture = false;
         this.bgColor = [1, 1, 1, 1];
+        this.transparentTextures = false;
 
         let gl = this.context;
 
@@ -96,6 +100,27 @@ class Renderer {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
         gl.bindTexture(gl.TEXTURE_2D, null);
         this.hasTexture = true;
+        this.transparentTextures = Renderer.hasTransparentPixels(image);
+    }
+
+    static hasTransparentPixels(image) {
+        const width = image.naturalWidth || image.width;
+        const height = image.naturalHeight || image.height;
+        if (!width || !height)
+            return false;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, width, height).data;
+
+        for (let index = 3; index < pixels.length; index += 4) {
+            if (pixels[index] < 255)
+                return true;
+        }
+        return false;
     }
 
     createMatrix() {
@@ -135,6 +160,9 @@ class Renderer {
         gl.bindTexture(gl.TEXTURE_2D, this.texture);
         gl.uniform1i(this.samplerLocation, 0);
         gl.uniform4f(this.colorLocation, 1.0, 1.0, 1.0, 1.0);
+        gl.uniform1f(this.alphaModeLocation, 0.01);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
         gl.drawArrays(gl.TRIANGLES, 0, this.vertexCount);
 
@@ -142,6 +170,7 @@ class Renderer {
             gl.clearColor(1, 1, 1, 1);
             gl.clear(gl.DEPTH_BUFFER_BIT);
             gl.uniform4f(this.colorLocation, 0.5, 0.5, 1.0, 0.75);
+            gl.uniform1f(this.alphaModeLocation, 0.01);
             gl.drawArrays(gl.TRIANGLES, (this.highlightedVertexStart) * 3, (this.highlightedVertexEnd - this.highlightedVertexStart) * 3);
         }
     }

@@ -1430,6 +1430,10 @@
             <script src="./js/FileSaver.min.js"></script>
             <script src="./js/encryption.js"></script>
             <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="./fonts/fonts.css">
+    <link rel="stylesheet" href="./styles/index.css">
+    <link rel="stylesheet" href="./styles/replica.css">
+    <link rel="stylesheet" href="./styles/skin-vx.css">
 </head>
 
 <body>
@@ -1455,7 +1459,9 @@
         </div>
 
         <!-- 上传区域 -->
-        <div class="glass-container">
+        <div class="merge-layout">
+            <div class="merge-main">
+              <div class="glass-container merge-main-card">
             <div class="upload-section">
                 <div class="upload-zone" id="uploadZone">
                     <div class="upload-icon-main">
@@ -1484,10 +1490,51 @@
                 <i class="fas fa-box-open" style="font-size: 32px; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
                 <div>暂无皮肤包，请上传文件</div>
             </div>
+
+            <div class="merge-action-area">
+              <button class="btn-merge" id="mergeBtn" disabled>
+                  <i class="fas fa-code-branch"></i>
+                  <span id="mergeBtnText">开始合并皮肤包</span>
+              </button>
+
+              <div class="progress-container" id="progressContainer">
+                  <div class="progress-bar-bg">
+                      <div class="progress-fill" id="progressFill"></div>
+                  </div>
+                  <div class="progress-text" id="progressText">
+                      <i class="fas fa-spinner"></i>
+                      准备合并...
+                  </div>
+              </div>
+
+              <div class="result-container" id="resultContainer">
+                  <div class="result-icon">
+                      <i class="fas fa-check"></i>
+                  </div>
+                  <div class="result-title">合并成功！</div>
+                  <button class="btn-download" id="downloadBtn">
+                      <i class="fas fa-download"></i>
+                      下载合并后的皮肤包
+                  </button>
+              </div>
+
+              <div class="glass-container merge-log-card">
+                  <div class="log-container" id="log">
+                      <div class="log-header">
+                          <i class="fas fa-terminal"></i>
+                          <span>处理日志</span>
+                      </div>
+                      <div class="log-content" id="logContent"></div>
+                  </div>
+              </div>
+            </div>
         </div>
 
         <!-- 预设配置 -->
-        <div class="glass-container">
+            </div>
+
+            <aside class="merge-side">
+                <div class="glass-container merge-side-card">
             <div class="section-header">
                 <i class="fas fa-magic"></i>
                 <span>配置预设</span>
@@ -1505,7 +1552,7 @@
         </div>
 
         <!-- 选项区域 -->
-        <div class="glass-container">
+                <div class="glass-container merge-side-card">
             <div class="section-header" style="margin-top: -8px;">
                 <i class="fas fa-sliders-h"></i>
                 <span>高级设置</span>
@@ -1591,7 +1638,7 @@
         </div>
 
         <!-- 皮肤包加密区域 -->
-        <div class="glass-container">
+                <div class="glass-container merge-side-card">
             <div class="section-header" style="margin-top: -8px;">
                 <i class="fas fa-lock"></i>
                 <span>皮肤包加密</span>
@@ -1631,41 +1678,10 @@
             </div>
         </div>
 
-        <button class="btn-merge" id="mergeBtn" disabled>
-            <i class="fas fa-code-branch"></i>
-            <span id="mergeBtnText">开始合并皮肤包</span>
-        </button>
+            </aside>
 
-        <div class="progress-container" id="progressContainer">
-            <div class="progress-bar-bg">
-                <div class="progress-fill" id="progressFill"></div>
-            </div>
-            <div class="progress-text" id="progressText">
-                <i class="fas fa-spinner"></i>
-                准备合并...
-            </div>
         </div>
 
-        <div class="result-container" id="resultContainer">
-            <div class="result-icon">
-                <i class="fas fa-check"></i>
-            </div>
-            <div class="result-title">合并成功！</div>
-            <button class="btn-download" id="downloadBtn">
-                <i class="fas fa-download"></i>
-                下载合并后的皮肤包
-            </button>
-        </div>
-
-        <div class="glass-container" style="padding: 0; overflow: hidden;">
-            <div class="log-container" id="log">
-                <div class="log-header">
-                    <i class="fas fa-terminal"></i>
-                    <span>处理日志</span>
-                </div>
-                <div class="log-content" id="logContent"></div>
-            </div>
-        </div>
     </main>
 
     
@@ -1932,7 +1948,7 @@
                     const skinsData = utils.parseJson(skinsContent);
 
                     if (skinsData.skins.length <= 1) {
-                        logger.add(`⚠️ 无法删除：${pack.fileName} 至少需要保留1个皮肤`);
+logger.add(`⚠️ 无法删除：${pack.fileName} 至少需要保留1个皮肤`);
                         return false;
                     }
 
@@ -1952,7 +1968,7 @@
                     // 检查并清理未使用的模型和贴图
                     this.cleanupUnusedResources(pack, deletedSkin, newSkins);
 
-                    logger.add(`🗑️ 已删除皮肤: ${deletedSkin.localization_name || `skin_${skinIndex}`} (${pack.fileName})`);
+logger.add(`🗑️ 已删除皮肤: ${deletedSkin.localization_name || `skin_${skinIndex}`} (${pack.fileName})`);
                     return true;
                 },
 
@@ -1984,7 +2000,7 @@
                                 if (geoData[deletedGeometry]) {
                                     delete geoData[deletedGeometry];
                                     pack.files['geometry.json']._content = JSON.stringify(geoData);
-                                    logger.add(`   🧊 已删除未使用的模型: ${deletedGeometry}`);
+logger.add(`   🧊 已删除未使用的模型: ${deletedGeometry}`);
                                 }
                             } catch (e) {
                                 console.error('Failed to update geometry.json:', e);
@@ -2000,7 +2016,7 @@
                         // 从 pack.files 中删除该贴图文件
                         if (pack.files[deletedTexture]) {
                             delete pack.files[deletedTexture];
-                            logger.add(`   📎 已删除未使用的贴图: ${deletedTexture}`);
+logger.add(`   📎 已删除未使用的贴图: ${deletedTexture}`);
                         }
                     }
 
@@ -2012,7 +2028,7 @@
                         if (!capeStillInUse) {
                             if (pack.files[deletedCape]) {
                                 delete pack.files[deletedCape];
-                                logger.add(`   🦅 已删除未使用的披风: ${deletedCape}`);
+logger.add(`   🦅 已删除未使用的披风: ${deletedCape}`);
                             }
                         }
                     }
@@ -2048,7 +2064,7 @@
                                 if (!usedGeometries.has(geometry) && geoData[geometry]) {
                                     delete geoData[geometry];
                                     deletedGeoCount++;
-                                    logger.add(`   🧊 已删除未使用的模型: ${geometry}`);
+logger.add(`   🧊 已删除未使用的模型: ${geometry}`);
                                 }
                             });
 
@@ -2064,7 +2080,7 @@
                     deletedTextures.forEach(texture => {
                         if (!usedTextures.has(texture) && pack.files[texture]) {
                             delete pack.files[texture];
-                            logger.add(`   📎 已删除未使用的贴图: ${texture}`);
+logger.add(`   📎 已删除未使用的贴图: ${texture}`);
                         }
                     });
 
@@ -2072,7 +2088,7 @@
                     deletedCapes.forEach(cape => {
                         if (!usedCapes.has(cape) && pack.files[cape]) {
                             delete pack.files[cape];
-                            logger.add(`   🦅 已删除未使用的披风: ${cape}`);
+logger.add(`   🦅 已删除未使用的披风: ${cape}`);
                         }
                     });
                 }
@@ -2145,13 +2161,13 @@
                     
                     for (const fileName of CORE_FILES) {
                         const file = files[fileName];
-                        if (!file) throw new Error(`${packName} 缺少 ${fileName}`);
+if (!file) throw new Error(`${packName} 缺少 ${fileName}`);
                         
                         let content = file._content;
                         content = utils.removeComments(content);
                         
                         if (elements.fixComments.checked) {
-                            logger.add(`🌍 国外作者适配：清理 ${packName} 的 ${fileName}`);
+logger.add(`🌍 国外作者适配：清理 ${packName} 的 ${fileName}`);
                             content = utils.removeCommentsAndFixGeometry(content);
                         }
                         
@@ -2161,20 +2177,20 @@
                             try {
                                 content = utils.fixJsonStructure(content);
                                 coreData[fileName] = JSON.parse(content);
-                                logger.add(`✅ ${fileName} 结构修复成功（补充缺失括号）`);
+logger.add(`✅ ${fileName} 结构修复成功（补充缺失括号）`);
                             } catch (e2) {
                                 try {
                                     content = utils.fixJsonSyntax(content);
                                     coreData[fileName] = JSON.parse(content);
-                                    logger.add(`✅ ${fileName} 语法修复成功（处理逗号/引号）`);
+logger.add(`✅ ${fileName} 语法修复成功（处理逗号/引号）`);
                                 } catch (e3) {
                                     try {
                                         content = utils.fixJsonStructure(content);
                                         content = utils.fixJsonSyntax(content);
                                         coreData[fileName] = JSON.parse(content);
-                                        logger.add(`✅ ${fileName} 综合修复成功（结构+语法）`);
+logger.add(`✅ ${fileName} 综合修复成功（结构+语法）`);
                                     } catch (e4) {
-                                        throw new Error(`${fileName} JSON解析失败且无法自动修复：${e4.message}`);
+throw new Error(`${fileName} JSON解析失败且无法自动修复：${e4.message}`);
                                     }
                                 }
                             }
@@ -2182,7 +2198,7 @@
 
                         if (fileName === 'geometry.json' && coreData[fileName]?.['geometry.null']) {
                             delete coreData[fileName]['geometry.null'];
-                            logger.add(`🗑️ 已移除 geometry.null 空定义（国外作者包适配）`);
+logger.add(`🗑️ 已移除 geometry.null 空定义（国外作者包适配）`);
                         }
                     }
                     
@@ -2231,14 +2247,14 @@
                 },
 
                 logRelations(r) {
-                    logger.add(`🔍 扫描皮肤包关联关系：`);
-                    logger.add(`   - 模型数：${r.modelToTextures.size} | 贴图数：${r.textureToModels.size} | 皮肤数：${r.skinToModel.size}`);
+logger.add(`🔍 扫描皮肤包关联关系：`);
+logger.add(`   - 模型数：${r.modelToTextures.size} | 贴图数：${r.textureToModels.size} | 皮肤数：${r.skinToModel.size}`);
 
                     for (const [model, textures] of r.modelToTextures) {
-                        if (textures.length > 1) logger.add(`   ⚠️ 模型【${model}】关联多个贴图：${textures.join(', ')}`);
+if (textures.length > 1) logger.add(`   ⚠️ 模型【${model}】关联多个贴图：${textures.join(', ')}`);
                     }
                     for (const [texture, models] of r.textureToModels) {
-                        if (models.length > 1) logger.add(`   ⚠️ 贴图【${texture}】关联多个模型：${models.join(', ')}`);
+if (models.length > 1) logger.add(`   ⚠️ 贴图【${texture}】关联多个模型：${models.join(', ')}`);
                     }
                 }
             };
@@ -2347,7 +2363,7 @@
                         }
 
                         modifiedSkins.push({ ...skin, localization_name: newSkinName, geometry: newModel, texture: newTexture });
-                        logger.add(`🔄 兼容重命名：皮肤【${skinName}】→【${newSkinName}】`);
+logger.add(`🔄 兼容重命名：皮肤【${skinName}】→【${newSkinName}】`);
                     });
 
                     return { modifiedSkins, geoRenameMap, textureMap: textureRenameMap };
@@ -2368,7 +2384,7 @@
                             geoRenameMap.set(skin.geometry, skin.geometry);
                             if (skin.texture) textureMap.set(skin.texture.toLowerCase(), skin.texture.toLowerCase());
                             modifiedSkins.push({ ...skin });
-                            logger.add(`✅ 保留自定义模型：${skin.localization_name}`);
+logger.add(`✅ 保留自定义模型：${skin.localization_name}`);
                         } else {
                             const newGeo = `geometry.${baseName}`;
                             const newTex = `${baseName}.png`;
@@ -2377,7 +2393,7 @@
                             if (skin.texture) textureMap.set(skin.texture.toLowerCase(), newTex);
 
                             modifiedSkins.push({ ...skin, localization_name: baseName, geometry: newGeo, texture: newTex });
-                            logger.add(`🔄 简化命名：${skin.localization_name} → ${baseName}`);
+logger.add(`🔄 简化命名：${skin.localization_name} → ${baseName}`);
                         }
                     });
 
@@ -2679,7 +2695,7 @@
                         const skinsData = utils.parseJson(pack.files['skins.json']._content);
                         const skin = skinsData.skins[skinIndex];
                         if (!skin) {
-                            logger.add('❌ 未找到皮肤数据');
+logger.add('❌ 未找到皮肤数据');
                             return;
                         }
 
@@ -2688,7 +2704,7 @@
 
                         // 检查文件是否存在
                         if (!pack.files['geometry.json']) {
-                            logger.add('❌ 缺少 geometry.json');
+logger.add('❌ 缺少 geometry.json');
                             return;
                         }
 
@@ -2698,7 +2714,7 @@
                         const geoData = this.parseGeometry(utils.parseJson(geoContent));
 
                         if (!geoData[geometryName]) {
-                            logger.add(`❌ 未找到模型: ${geometryName}`);
+logger.add(`❌ 未找到模型: ${geometryName}`);
                             return;
                         }
 
@@ -2732,7 +2748,7 @@
 
                         const geometry = this.buildMesh(geoData, geometryName, this.currentTexture);
                         if (!geometry) {
-                            logger.add('❌ 模型构建失败');
+logger.add('❌ 模型构建失败');
                             return;
                         }
 
@@ -2750,10 +2766,10 @@
                         this.currentMesh.rotation.set(0, 0, 0);
                         this.scene.add(this.currentMesh);
 
-                        logger.add(`✅ 已加载模型: ${geometryName} + ${textureName}`);
+logger.add(`✅ 已加载模型: ${geometryName} + ${textureName}`);
 
                     } catch (err) {
-                        logger.add(`❌ 预览失败: ${err.message}`);
+logger.add(`❌ 预览失败: ${err.message}`);
                         console.error(err);
                     }
                 },
@@ -2814,7 +2830,7 @@
 
                     elements.packsListContainer.style.display = 'block';
                     elements.emptyState.style.display = 'none';
-                    elements.packCount.textContent = `${skinPacks.length} 个`;
+elements.packCount.textContent = `${skinPacks.length} 个`;
 
                     elements.packsList.innerHTML = skinPacks.map((pack, index) => this.createPackItem(pack, index)).join('');
                     this.attachDragEvents();
@@ -2848,21 +2864,21 @@
                                     ${pack.rootPath ? `<div class="pack-path"><i class="fas fa-folder-open"></i> ${pack.rootPath}</div>` : ''}
                                     <div class="pack-meta">
                                         ${isReady
-                                            ? `<span class="pack-status"><i class="fas fa-check-circle"></i> ${pack.skinCount} 个皮肤</span>`
+? `<span class="pack-status"><i class="fas fa-check-circle"></i> ${pack.skinCount} 个皮肤</span>`
                                             : isError
-                                                ? `<span class="pack-status error"><i class="fas fa-exclamation-circle"></i> ${pack.errorMsg || '加载失败'}</span>`
-                                                : `<span class="pack-status" style="background: rgba(59, 133, 38, 0.1); color: #3b8526;"><i class="fas fa-spinner fa-spin"></i> 读取中...</span>`
+? `<span class="pack-status error"><i class="fas fa-exclamation-circle"></i> ${pack.errorMsg || '加载失败'}</span>`
+: `<span class="pack-status" style="background: rgba(59, 133, 38, 0.1); color: #3b8526;"><i class="fas fa-spinner fa-spin"></i> 读取中...</span>`
                                         }
                                     </div>
                                 </div>
                                 <div class="pack-actions">
                                     ${isReady ? `
-                                        <button class="pack-btn expand" onclick="window.togglePackExpand('${pack.id}')" title="展开/收起皮肤列表">
+<button class="pack-btn expand" onclick="window.togglePackExpand('${pack.id}')" title="展开/收起皮肤列表">
                                             <i class="fas fa-list"></i>
-                                            <span>查看</span>
+<span>查看</span>
                                         </button>
                                     ` : ''}
-                                    <button class="pack-btn delete" onclick="window.removePack('${pack.id}')" title="删除整个皮肤包">
+<button class="pack-btn delete" onclick="window.removePack('${pack.id}')" title="删除整个皮肤包">
                                         <i class="fas fa-trash-alt"></i>
                                     </button>
                                 </div>
@@ -2872,16 +2888,16 @@
                                     <div class="skins-list" id="skins-list-${pack.id}">
                                         <div class="skins-list-header" id="skins-list-header-${pack.id}">
                                             <div class="skins-list-header-left">
-                                                <span style="font-size: 12px; color: var(--mc-text-muted);">多选皮肤</span>
+<span style="font-size: 12px; color: var(--mc-text-muted);">多选皮肤</span>
                                             </div>
                                             <div style="display: flex; gap: 8px;">
-                                                <button class="btn-invert-selection" onclick="window.invertSelection('${pack.id}')" title="反选所有皮肤">
+<button class="btn-invert-selection" onclick="window.invertSelection('${pack.id}')" title="反选所有皮肤">
                                                     <i class="fas fa-exchange-alt"></i>
-                                                    <span>反选</span>
+<span>反选</span>
                                                 </button>
                                                 <button class="btn-toggle-multi" id="btn-multi-delete-${pack.id}" onclick="window.deleteSelectedSkins('${pack.id}')" disabled>
                                                     <i class="fas fa-trash-alt"></i>
-                                                    <span>删除选中 (<span id="selected-count-${pack.id}">0</span>)</span>
+<span>删除选中 (<span id="selected-count-${pack.id}">0</span>)</span>
                                                 </button>
                                             </div>
                                         </div>
@@ -2901,7 +2917,7 @@
                     return `
                         <div class="skin-item" data-skin-index="${index}" id="skin-item-${packId}-${index}">
                             <div class="skin-checkbox-wrapper">
-                                <input type="checkbox" class="skin-checkbox" data-pack-id="${packId}" data-skin-index="${index}" onchange="window.updateSelectedCount('${packId}')" title="选择此皮肤">
+<input type="checkbox" class="skin-checkbox" data-pack-id="${packId}" data-skin-index="${index}" onchange="window.updateSelectedCount('${packId}')" title="选择此皮肤">
                             </div>
                             <div class="skin-index">${index + 1}</div>
                             <div class="skin-details">
@@ -2925,26 +2941,26 @@
                                 ` : ''}
                                 <div class="skin-flags">
                                     <span class="flag-tag ${hasHideArmor ? 'active' : ''}">
-                                        <i class="fas fa-tshirt"></i> ${hasHideArmor ? '隐藏盔甲' : '显示盔甲'}
+<i class="fas fa-tshirt"></i> ${hasHideArmor ? '隐藏盔甲' : '显示盔甲'}
                                     </span>
                                     <span class="flag-tag">
                                         <i class="fas fa-tag"></i> ${skin.type || 'free'}
                                     </span>
                                 </div>
                             </div>
-                            <button class="skin-view-btn" onclick="window.viewSkinModel('${packId}', ${index})" title="查看3D模型">
+<button class="skin-view-btn" onclick="window.viewSkinModel('${packId}', ${index})" title="查看3D模型">
                                 <i class="fas fa-eye"></i>
                             </button>
                             <button class="skin-delete-btn" onclick="window.deleteSkin('${packId}', ${index})"
-                                    title="${canDelete ? '删除此皮肤' : '至少需要保留1个皮肤'}" ${!canDelete ? 'disabled' : ''}>
+title="${canDelete ? '删除此皮肤' : '至少需要保留1个皮肤'}" ${!canDelete ? 'disabled' : ''}>
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                         </div>
                         <div class="model-viewer-inline" id="model-viewer-${packId}-${index}">
                             <div class="model-viewer-inline-content">
                                 <div class="model-viewer-header">
-                                    <span><i class="fas fa-cube"></i> 3D 预览</span>
-                                    <button class="pack-btn delete" onclick="window.closeModelViewer('${packId}', ${index})" title="关闭">
+<span><i class="fas fa-cube"></i> 3D 预览</span>
+<button class="pack-btn delete" onclick="window.closeModelViewer('${packId}', ${index})" title="关闭">
                                         <i class="fas fa-times"></i>
                                     </button>
                                 </div>
@@ -2972,7 +2988,7 @@
                             if (state.dragStartIndex !== endIndex) {
                                 const [moved] = state.skinPacks.splice(state.dragStartIndex, 1);
                                 state.skinPacks.splice(endIndex, 0, moved);
-                                logger.add(`🔄 已调整顺序: 将第 ${state.dragStartIndex + 1} 位移至第 ${endIndex + 1} 位`);
+logger.add(`🔄 已调整顺序: 将第 ${state.dragStartIndex + 1} 位移至第 ${endIndex + 1} 位`);
                                 this.packsList();
                             }
                         });
@@ -2997,11 +3013,11 @@
                     elements.mergeBtn.disabled = !canProcess;
                     
                     if (state.skinPacks.length < 1) {
-                        elements.mergeBtnText.textContent = '请上传皮肤包';
+elements.mergeBtnText.textContent = '请上传皮肤包';
                     } else if (hasEncryption && state.skinPacks.length === 1) {
-                        elements.mergeBtnText.textContent = '执行加密';
+elements.mergeBtnText.textContent = '执行加密';
                     } else {
-                        elements.mergeBtnText.textContent = `开始处理 ${state.skinPacks.length} 个皮肤包`;
+elements.mergeBtnText.textContent = `开始处理 ${state.skinPacks.length} 个皮肤包`;
                     }
                 },
 
@@ -3023,7 +3039,7 @@
                         if (packItem) {
                             const statusEl = packItem.querySelector('.pack-status');
                             if (statusEl) {
-                                statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${pack.skinCount} 个皮肤`;
+statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${pack.skinCount} 个皮肤`;
                             }
                         }
 
@@ -3067,7 +3083,7 @@
                             btn.classList.toggle('active');
                             const presetId = btn.dataset.preset;
                             const isActive = btn.classList.contains('active');
-                            logger.add(`${isActive ? '✅' : '❌'} ${isActive ? '已启用' : '已关闭'}预设${presetId}：${PRESET_CONFIGS[presetId].name}`);
+logger.add(`${isActive ? '✅' : '❌'} ${isActive ? '已启用' : '已关闭'}预设${presetId}：${PRESET_CONFIGS[presetId].name}`);
                             this.applyPresets();
                         });
                     });
@@ -3082,7 +3098,7 @@
                             const pack = state.skinPacks[idx];
                             state.skinPacks.splice(idx, 1);
                             state.modelTextureRelations.delete(pack.id);
-                            logger.add(`🗑️ 已移除 ${pack.fileName}`);
+logger.add(`🗑️ ${pack.fileName}`);
                             renderer.packsList();
                             renderer.updateUI();
                         }
@@ -3096,8 +3112,8 @@
                             if (btn) {
                                 const isExpanded = expandEl.classList.contains('expanded');
                                 btn.innerHTML = isExpanded ? 
-                                    '<i class="fas fa-chevron-up"></i><span>收起</span>' : 
-                                    '<i class="fas fa-list"></i><span>查看</span>';
+'<i class="fas fa-chevron-up"></i><span>收起</span>' :
+'<i class="fas fa-list"></i><span>查看</span>';
                             }
                         }
                     };
@@ -3148,7 +3164,7 @@
                                             const remainingSkins = skinsData.skins.length - selectedIndices.length;
                     
                                             if (remainingSkins < 1) {
-                                                logger.add(`⚠️ 无法删除：${pack.fileName} 至少需要保留 1 个皮肤`);
+logger.add(`⚠️ 无法删除：${pack.fileName} 至少需要保留 1 个皮肤`);
                                                 return;
                                             }
                     
@@ -3164,7 +3180,7 @@
                                             pack.files['skins.json']._content = JSON.stringify(skinsData);
                                             pack.skinCount = newSkins.length;
                     
-                                            logger.add(`🗑️ 已批量删除 ${deletedSkins.length} 个皮肤 (${pack.fileName})`);
+logger.add(`🗑️ 已批量删除 ${deletedSkins.length} 个皮肤 (${pack.fileName})`);
                                             renderer.refreshPackSkins(packId);
                                         };
                     window.invertSelection = (packId) => {
@@ -3173,7 +3189,7 @@
                             cb.checked = !cb.checked;
                         });
                         window.updateSelectedCount(packId);
-                        logger.add(`🔄 已反选皮肤包 (${packId}) 的所有皮肤`);
+logger.add(`🔄 已反选皮肤包 (${packId}) 的所有皮肤`);
                     };
 
                     // 模型预览全局函数
@@ -3210,7 +3226,7 @@
                                     window.SkinPackEncryptor.PRESET_MANIFEST, 
                                     null, 2
                                 );
-                                logger.add('🔄 已重置 manifest.json 为默认值');
+logger.add('🔄 已重置 manifest.json 为默认值');
                             }
                         });
                     }
@@ -3224,7 +3240,7 @@
                         
                         const existingIdx = state.skinPacks.findIndex(p => p.fileName === file.name);
                         if (existingIdx !== -1) {
-                            logger.add(`⚠️ ${file.name} 已存在，将替换旧版本`);
+logger.add(`⚠️ ${file.name} 已存在，将替换旧版本`);
                             state.skinPacks.splice(existingIdx, 1);
                         }
 
@@ -3246,20 +3262,20 @@
                         if (!file) return;
 
                         try {
-                            logger.add(`正在读取 ${pack.fileName}...`);
+logger.add(`正在读取 ${pack.fileName}...`);
                             await fileHandler.extractZip(file, pack);
                             
                             const missing = CORE_FILES.filter(f => !pack.files[f]);
-                            if (missing.length) throw new Error(`缺少核心文件: ${missing.join(' ')}`);
+if (missing.length) throw new Error(`Missing core files: ${missing.join(' ')}`);
                             
                             pack.skinCount = utils.countSkins(await pack.files['skins.json'].content);
                             pack.status = 'ready';
-                            logger.add(`✅ ${pack.fileName} 已加载 (${pack.skinCount} 个皮肤)`);
-                            if (pack.rootPath) logger.add(`   📁 检测到子文件夹结构: ${pack.rootPath}`);
+logger.add(`✅ ${pack.fileName} 已加载 (${pack.skinCount} 个皮肤)`);
+if (pack.rootPath) logger.add(`   📁 检测到子文件夹结构: ${pack.rootPath}`);
                         } catch (err) {
                             pack.status = 'error';
                             pack.errorMsg = err.message;
-                            logger.add(`❌ ${pack.fileName} 读取失败: ${err.message}`);
+logger.add(`❌ ${pack.fileName} 读取失败: ${err.message}`);
                         }
                         renderer.packsList();
                     }));
@@ -3298,28 +3314,28 @@
                         !elements.addHideArmor.checked &&
                         !elements.fixComments.checked &&
                         !elements.recalculateNormals.checked) {
-                        logger.add('=== 开始单独加密皮肤包 ===');
+logger.add('=== 开始单独加密皮肤包 ===');
                         await this.encryptOnly();
                         return;
                     }
                     
-                    logger.add('=== 开始合并皮肤包 ===');
-                    logger.add(`📦 共合并 ${state.skinPacks.length} 个皮肤包`);
+logger.add('=== 开始合并皮肤包 ===');
+logger.add(`📦 共合并 ${state.skinPacks.length} 个皮肤包`);
                     if (enableEncryption) {
-                        logger.add('🔐 已启用皮肤包加密');
+logger.add('🔐 已启用皮肤包加密');
                     }
 
                     try {
-                        utils.updateProgress(10, '读取核心文件...');
+utils.updateProgress(10, '读取核心文件...');
                         const packsData = await Promise.all(state.skinPacks.map(async (pack, i) => ({
                             pack,
-                            core: await fileHandler.loadCore(pack.files, `包${i + 1}(${pack.name})`)
+core: await fileHandler.loadCore(pack.files, `包${i + 1}(${pack.name})`)
                         })));
 
-                        utils.updateProgress(25, '扫描模型-贴图关联关系...');
+utils.updateProgress(25, '扫描模型-贴图关联关系...');
                         packsData.forEach(({ pack, core }) => relationScanner.scan(core, pack.id));
 
-                        utils.updateProgress(40, elements.compatibleRenameModel.checked ? '执行重名模型兼容命名...' : 
+utils.updateProgress(40, elements.compatibleRenameModel.checked ? '执行重名模型兼容命名...' : 
                             (elements.simplifyNaming.checked ? '执行命名简化...' : '处理重复字段...'));
 
                         const result = await this.processPacks(packsData);
@@ -3580,7 +3596,7 @@
                                 const newCapeName = capeMap.get(nameLower) || capeMap.get(fileName);
                                 pack.textureMap.set(name, newCapeName);
                                 capeFiles.set(newCapeName, file.blob || file);
-                                logger.add(`🦅 Cape 重命名：${name} → ${newCapeName}`);
+logger.add(`🦅 Cape 重命名：${name} → ${newCapeName}`);
                             }
                         });
                     });
@@ -3644,11 +3660,11 @@
     <nav class="mobile-nav-main">
         <a href="index.html" class="mobile-nav-item active">
             <i class="fas fa-layer-group"></i>
-            <span>合并工具</span>
+<span>合并工具</span>
         </a>
         <a href="skinstudio/index.html" class="mobile-nav-item mobile-nav-studio">
             <i class="fas fa-palette"></i>
-            <span>皮肤工作室</span>
+<span>皮肤工作室</span>
         </a>
         <a href="littleskinpacker/index.html" class="mobile-nav-item mobile-nav-lsp">
             <i class="fas fa-tshirt"></i>
@@ -3847,4 +3863,3 @@
     </style>
 </body>
 </html>
-
