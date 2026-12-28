@@ -182,6 +182,7 @@
         <button class="btn btn-download" id="downloadBtn">下载修复后的文件</button>
     </div>
 
+    <script src="fix-uv.js"></script>
     <script>
         const uploadArea = document.getElementById('uploadArea');
         const fileInput = document.getElementById('fileInput');
@@ -249,29 +250,8 @@
             downloadBtn.style.display = 'none';
         }
 
-        // 核心修复逻辑
         function fixUV(uvDict) {
-            if (typeof uvDict !== 'object' || uvDict === null) {
-                return false;
-            }
-
-            let uvSize = uvDict.uv_size;
-            if (uvSize === undefined || uvSize === null) {
-                uvSize = [0, 0];
-            }
-
-            if (Array.isArray(uvSize) && uvSize.length >= 2) {
-                const newSize = [
-                    Math.max(1, Math.abs(uvSize[0])),
-                    Math.max(1, Math.abs(uvSize[1]))
-                ];
-                if (newSize[0] !== uvSize[0] || newSize[1] !== uvSize[1]) {
-                    uvDict.uv_size = newSize;
-                    fixedCount++;
-                    return true;
-                }
-            }
-            return false;
+            if (UVFixer.fixUV(uvDict)) fixedCount++;
         }
 
         function processCubes(cubes) {

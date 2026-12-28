@@ -1900,6 +1900,9 @@ html, body {
                 <button class="btn btn-primary" id="uploadModel">
                     <i class="fas fa-upload"></i> <span class="btn-text">上传模型</span>
                 </button>
+                <button class="btn btn-primary btn-ysm" id="ysmImport" title="导入 YSM 源文件、模型和贴图">
+                    <i class="fas fa-wand-magic-sparkles"></i> <span class="ysm-entry-name">YSM<span class="btn-text"> 快捷移植</span></span>
+                </button>
                 <button class="btn btn-primary" id="uploadTexture">
                     <i class="fas fa-image"></i> <span class="btn-text">上传纹理</span>
                 </button>
@@ -2024,6 +2027,126 @@ html, body {
 
     <!-- 移动端遮罩层 -->
     <div class="mobile-overlay"></div>
+
+    <div id="ysmImportModal" class="ysm-modal" hidden>
+        <div class="ysm-modal-card" role="dialog" aria-modal="true" aria-labelledby="ysmModalTitle">
+            <div class="ysm-modal-header">
+                <div>
+                    <div id="ysmModalTitle" class="ysm-modal-title"><i class="fas fa-wand-magic-sparkles"></i> YSM 快捷移植</div>
+                    <div class="ysm-modal-subtitle">把 YSM 几何模型转换为可编辑的 Bedrock 皮肤模型</div>
+                </div>
+                <button id="ysmImportClose" class="ysm-modal-close" type="button" title="关闭">×</button>
+            </div>
+            <div class="ysm-modal-body">
+                <details id="ysmFiles" open>
+                    <summary>选择或更换 YSM 文件</summary>
+                    <div class="ysm-file-grid">
+                    <label class="ysm-file-card ysm-file-card-wide">
+                        <span class="ysm-file-title">YSM 压缩包（推荐）</span>
+                        <span class="ysm-file-hint">自动读取 ysm.json（可选）、模型 JSON 和主贴图</span>
+                        <input id="ysmPackageInput" type="file" accept=".zip,application/zip">
+                        <span id="ysmPackageStatus" class="ysm-file-status">尚未选择压缩包</span>
+                    </label>
+                    <div class="ysm-file-divider"><span>或分别选择</span></div>
+                    <label class="ysm-file-card">
+                        <span class="ysm-file-title">ysm.json 源文件</span>
+                        <span class="ysm-file-hint">用于读取名称和动作/表情清单</span>
+                        <input id="ysmSourceInput" type="file" accept=".json,.ysm,application/json,text/plain">
+                    </label>
+                    <label class="ysm-file-card">
+                        <span class="ysm-file-title">主模型 JSON</span>
+                        <span class="ysm-file-hint">通常是 models/main.json</span>
+                        <input id="ysmModelInput" type="file" accept=".json,application/json">
+                    </label>
+                    <label class="ysm-file-card">
+                        <span class="ysm-file-title">主贴图 PNG</span>
+                        <span class="ysm-file-hint">与模型 UV 对应的原始贴图</span>
+                        <input id="ysmTextureInput" type="file" accept="image/png,image/*">
+                    </label>
+                </div>
+                </details>
+                <div id="ysmStatus" class="ysm-status" role="status">先选择一个 YSM 压缩包（可只含模型 JSON 和 PNG），或分别选择 ysm.json、主模型 JSON 和 PNG。</div>
+                <div id="ysmTexturePanel" hidden>
+                    <div class="ysm-resolution">
+                        <strong>是否压缩贴图？</strong>
+                        <div class="ysm-presets" role="group" aria-label="贴图尺寸上限">
+                            <button type="button" data-size="0" aria-pressed="true">不压缩</button>
+                            <button type="button" data-size="128" aria-pressed="false">128×128</button>
+                            <button type="button" data-size="64" aria-pressed="false">64×64</button>
+                        </div>
+                        <button id="ysmSettingsToggle" type="button" aria-expanded="false" aria-controls="ysmSettings">参数</button>
+                    </div>
+                    <form id="ysmSettings" hidden>
+                        <label>像素相似度 %<input name="similarity" type="number" inputmode="numeric" min="50" max="100" required></label>
+                        <label>缩小相似度 %<input name="downsizeThreshold" type="number" inputmode="numeric" min="50" max="100" required></label>
+                        <label>忽略有效像素低于 %<input name="ignoreEffectPixelPercent" type="number" inputmode="numeric" min="0" max="100" required></label>
+                        <label>面间隙 px<input name="gap" type="number" inputmode="numeric" min="0" max="10" required></label>
+                        <label>内边距 px<input name="padding" type="number" inputmode="numeric" min="0" max="5" required></label>
+                        <label><input name="checkFlip" type="checkbox">复用翻转纹理</label>
+                        <label><input name="square" type="checkbox">固定方形尺寸</label>
+                        <label><input name="onlyRearrange" type="checkbox">仅重排，不合并或缩小</label>
+                        <label><input name="fit" type="checkbox">装不下时进一步缩小</label>
+                        <button id="ysmResetSettings" type="button">恢复默认参数</button>
+                        <small>仅处理选中组的逐面 UV。相似度越高，越少合并或缩小。允许进一步缩小时可能损失细节，请先检查预览。算法改编自 MCNeteaseDevs / UV-Optimizer。</small>
+                    </form>
+                    <div id="ysmTextureStatus" role="status"></div>
+                </div>
+                <div id="ysmWorkspace" class="ysm-workspace" hidden>
+                    <div class="ysm-preview-panel">
+                        <div class="ysm-view-tools">
+                            <button id="ysmZoomOut" type="button" aria-label="缩小预览">−</button>
+                            <button id="ysmZoomIn" type="button" aria-label="放大预览">+</button>
+                            <button id="ysmPan" type="button" aria-pressed="false" title="切换拖动方式">平移</button>
+                            <button id="ysmFaceView" type="button">看脸</button>
+                            <button id="ysmResetView" type="button">全身</button>
+                            <span id="ysmPreviewHint"></span>
+                        </div>
+                        <canvas id="ysmPreviewCanvas" width="640" height="480" aria-label="YSM 模型预览" aria-describedby="ysmGestures"></canvas>
+                        <div class="ysm-reference-note">右侧 Steve：32 格高度参考 · 橙点为 body/head 共用枢纽点</div>
+                        <div class="ysm-picked">
+                            <span id="ysmPicked" aria-live="polite"></span>
+                            <button id="ysmToggleGroup" type="button" hidden>不移植此组</button>
+                        </div>
+                        <div class="ysm-preview-hint" id="ysmGestures">拖动旋转 · 滚轮缩放 · 右键或 Shift 拖动平移 · 双指缩放和平移</div>
+                        <div class="ysm-preview-hint" id="ysmGesturesTouch">轻点选组 · 单指旋转或平移 · 双指缩放和移动</div>
+                    </div>
+                    <div class="ysm-controls" id="ysmControls">
+                        <div class="ysm-tabs">
+                            <button type="button" data-tab="expressions" id="ysmExpressionTab">表情</button>
+                            <button type="button" data-tab="groups" id="ysmGroupTab">分组</button>
+                        </div>
+                        <div id="ysmExpressions"></div>
+                        <div class="ysm-group-controls">
+                            <div class="ysm-plan-header">
+                                <h3>移植分组</h3>
+                                <input type="search" id="ysmBoneSearch" placeholder="搜索分组名称" aria-label="搜索分组名称">
+                                <div class="ysm-plan-actions">
+                                    <button id="ysmKeepGeometry" type="button">恢复默认</button>
+                                    <button id="ysmKeepBody" type="button">仅主体</button>
+                                    <button id="ysmSelectAll" type="button">含附件</button>
+                                    <button id="ysmClearAll" type="button">清空</button>
+                                </div>
+                            </div>
+                            <div id="ysmBoneList" class="ysm-bone-list"></div>
+                        </div>
+                        <details id="ysmAnimations" class="ysm-animation-panel">
+                            <summary class="ysm-animation-title">源文件动作列表</summary>
+                            <div id="ysmAnimationList" class="ysm-animation-list"></div>
+                            <div class="ysm-animation-note">只移植当前静态表情，不播放 YSM 动画。</div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+            <div class="ysm-modal-footer">
+                <div class="ysm-options-row">
+                    <label>移植倍率 <input id="ysmScale" type="number" min="0.01" step="0.05" value="1"></label>
+                </div>
+                <button id="ysmImportCancel" class="btn btn-secondary" type="button">取消</button>
+                <button id="ysmAnalyze" class="btn btn-secondary" type="button">解析文件</button>
+                <button id="ysmApply" class="btn btn-primary" type="button" disabled>一键移植</button>
+            </div>
+        </div>
+    </div>
 
     <script>
 /*!
@@ -3545,6 +3668,7 @@ class ObjModel {
         let lines = data.split("\n");
         let vertexNum = 0;
         let objectName = "<default>";
+        let currObject = null;
         for (let line of lines) {
             line = line.trim();
             if (line.startsWith("#"))
@@ -3559,12 +3683,13 @@ class ObjModel {
                 model.uvData.push([parseFloat(p[1]), parseFloat(p[2])]);
             } else if (t === "o") {
                 objectName = line.substr(2);
-                model.objects.push({
+                currObject = {
                     "name": objectName,
                     "start": model.indices.length,
                     "vertexStart": vertexNum,
                     "groups": []
-                });
+                };
+                model.objects.push(currObject);
             } else if (t === "g" && currObject != null) {
                 let groupName = line.substr(2);
                 currObject["groups"].push({
@@ -3801,9 +3926,13 @@ class Renderer {
     static FRAGMENT_SHADER_CODE =
         "uniform lowp vec4 uColor;\n" +
         "uniform sampler2D uSampler;\n" +
+        "uniform bool uPicking;\n" +
+        "uniform bool uReference;\n" +
         "varying highp vec2 vUV;\n" +
         "void main(void) {\n" +
-        "  gl_FragColor = texture2D(uSampler, vUV) * uColor;\n" +
+        "  lowp vec4 texel = texture2D(uSampler, vUV);\n" +
+        "  if (!uPicking && !uReference && texel.a < 0.01) discard;\n" +
+        "  gl_FragColor = (uPicking || uReference) ? uColor : texel * uColor;\n" +
         "}";
 
     constructor(canvas, context) {
@@ -3919,7 +4048,7 @@ class Renderer {
         gl.uniform1i(this.samplerLocation, 0);
         gl.uniform4f(this.colorLocation, 1.0, 1.0, 1.0, 1.0);
 
-        gl.drawArrays(gl.TRIANGLES, 0, this.vertexCount);
+        this.drawMesh();
 
         if (this.highlightedVertexStart !== this.highlightedVertexEnd) {
             gl.clearColor(1, 1, 1, 1);
@@ -3927,6 +4056,11 @@ class Renderer {
             gl.uniform4f(this.colorLocation, 0.5, 0.5, 1.0, 0.75);
             gl.drawArrays(gl.TRIANGLES, (this.highlightedVertexStart) * 3, (this.highlightedVertexEnd - this.highlightedVertexStart) * 3);
         }
+    }
+
+    drawMesh() {
+        const gl = this.context;
+        gl.drawArrays(gl.TRIANGLES, 0, this.vertexCount);
     }
 
     sceneToScreen(point) {
@@ -3985,7 +4119,12 @@ class UiHelper {
     static loadImage(url, cb) {
         let image = new Image();
         image.onload = () => {
-            cb(image);
+            let canvas = document.createElement("canvas");
+            canvas.width = image.naturalWidth || image.width;
+            canvas.height = image.naturalHeight || image.height;
+            let context = canvas.getContext("2d");
+            context.drawImage(image, 0, 0);
+            cb(canvas);
         };
         image.src = url;
     }
@@ -4834,6 +4973,8 @@ class Skin {
     }
 
     assignBoneInfoToGroups() {
+        if (this.model === null)
+            return;
         for (let i = 0; i < this.model.objects.length; i++) {
             let o = this.model.objects[i];
             o.index = i;
@@ -4991,7 +5132,7 @@ class SkinListUi {
         
         let nameSpan = document.createElement("span");
         nameSpan.classList.add("skin-name-text");
-        nameSpan.textContent = "皮肤 #" + skin.index;
+        nameSpan.textContent = skin.name || "皮肤 #" + skin.index;
         infoDiv.appendChild(nameSpan);
         
         // 状态标志
@@ -5343,7 +5484,13 @@ class UiManager {
     }
 
     setDefaultImage(image) {
-        this.defaultImage = image;
+        try {
+            if (image && image.getContext)
+                image.getContext("2d").getImageData(0, 0, 1, 1);
+            this.defaultImage = image;
+        } catch (_) {
+            this.defaultImage = null;
+        }
         if (this.activeSkin !== null && this.activeSkin.image === null)
             this.setSkin(this.activeSkin);
     }
@@ -5355,8 +5502,10 @@ class UiManager {
         
         if (skin.image !== null)
             this.primaryCanvas.setTexture(skin.image);
-        else
+        else if (skin.model === null)
             this.primaryCanvas.setTexture(this.defaultImage);
+        else
+            this.primaryCanvas.setTexture(null);
         this.primaryCanvas.setModel(skin.model);
         if (skin.model !== null)
             this.groupList.setObjects(skin.model.objects, skin.bones);
@@ -6045,8 +6194,15 @@ class UiManager {
 }
 
 </script>
+    <script src="../js/jszip.min.js"></script>
+    <script src="../uvfixer/fix-uv.js"></script>
+    <script src="steve-reference.js"></script>
+    <script src="ysm-preview.js"></script>
+    <script src="ysm-uv-optimizer.js"></script>
+    <script src="ysm-importer.js"></script>
     <script>
         let uiManager = new UiManager();
+        YsmImporter.attach(uiManager);
     </script>
     
     <!-- 移动端增强脚本 -->
@@ -6064,6 +6220,7 @@ class UiManager {
             }, { passive: false });
             
             document.addEventListener('touchend', function(event) {
+                if (event.target.closest('#ysmImportModal, #ysmImport')) return;
                 const now = Date.now();
                 if (now - lastTouchEnd <= 300) {
                     event.preventDefault();
