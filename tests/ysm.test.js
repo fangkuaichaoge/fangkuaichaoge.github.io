@@ -33,8 +33,9 @@ function checkFaces(m) {
         const normal = vec3.cross([], ab, ac);
         assert.ok(vec3.dot(normal, vec3.cross([], ac, ad)) > 0, 'folded or collapsed quad');
         vec3.normalize(normal, normal);
+        const exportNormal = [-normal[0], normal[1], normal[2]];
         for (const [, n, uv] of f) {
-            assert.ok(vec3.dot(normal, m.normalData[n]) > 0.999, 'normal must follow the rotated face');
+            assert.ok(vec3.dot(exportNormal, m.normalData[n]) > 0.999, 'normal must follow the exported face');
             assert.ok(m.uvData[uv].every(Number.isFinite));
         }
     }
@@ -166,6 +167,25 @@ test('one OBJ, a group per player part, no neck in head or filtered geometry', (
     assert.equal(model.indices.length,66);
 });
 
+test('skirts stay with the body while real legs stay independent below downbody', () => {
+    const rows = [
+        ['Body'], ['DownBody', 'Body'], ['LeftLeg', 'DownBody'], ['RightLeg', 'DownBody'],
+        ['Leg', 'DownBody'], ['Skirt', 'DownBody'], ['SkirtTrim', 'Skirt'], ['DressBottom', 'RightLeg']
+    ];
+    const model = source(rows.map(([name, parent]) => ({name, parent, cubes:[cube]})));
+    const plan = YsmImporter.createPlan({model});
+    const target = name => plan.bones.find(b => b.name === name).target;
+    assert.equal(target('LeftLeg'), 'leftLeg');
+    assert.equal(target('RightLeg'), 'rightLeg');
+    assert.equal(target('Leg'), 'leftLeg');
+    assert.equal(target('DownBody'), 'body');
+    assert.equal(target('Skirt'), 'body');
+    assert.equal(target('SkirtTrim'), 'body');
+    assert.equal(target('DressBottom'), 'body');
+    const result = YsmImporter.toObj(model, rows.map((_, i) => i));
+    assert.deepEqual([...result.objects[0].groups.map(group => group.name)], ['body', 'leftLeg', 'rightLeg']);
+});
+
 test('choose one mouth with its details, independently of eyes and excluded parts', () => {
     const rows = [['Head'],['mouth2','Head'],['teeth','mouth2'],['Mouth','Head'],['mouth1','Head'],['Eyes','Head'],['pupil','Eyes'],['biyan','Head'],['cap','Head']];
     const plan = YsmImporter.createPlan({model:source(rows.map(([name,parent])=>({name,parent,cubes:[cube]})))});
@@ -219,9 +239,9 @@ test('hand pivots follow parent rotation and scale; nested geometry stays with i
     assert.deepEqual(Array.from(result.objects[0].groups,g=>g.name),['leftArm','rightLeg']);
 });
 
-test('a buried expression moves in front of the head in the static mesh', () => {
+test('a buried expression moves clearly in front of the head in the static mesh', () => {
     const {model} = convert([{name:'Head',cubes:[cube]}, {name:'mouth',parent:'Head',cubes:[{origin:[0.5,1,0.2],size:[1,0.2,0.01],uv:[0,0]}]}]);
-    assert.ok(model.vertexData.some(p=>p[2]<0 && p[2]>-0.1));
+    assert.ok(model.vertexData.some(p=>p[2]<-0.14 && p[2]>-0.16));
 });
 
 test('UV rotation keeps the four distinct corners in cyclic order and inflate leaves UVs alone', () => {

@@ -8,6 +8,8 @@
     };
     const optional = /^(scene|xuanze|suliaoyi|mbung|nengliang|beijin|sbowduckfix|zzz|whaleballoon\d*|snowboard|snowduck|(?:left|right)(?:snowball|shovel)|gun|shotgun\d*|rifle|pistol|sword|dao\d*|daoguang|spectacles|chair|elytra|particle|effect|camera|molang\d*)$/;
     const limb = /^(left|right)(arm|forearm|upperarm|lowerarm|hand|item|leg|upperleg|lowerleg|foot)$/;
+    const standaloneLeg = /^(?:leg|upperleg|lowerleg)\d*$/;
+    const skirtLike = /(?:skirt|dress|robe|tunic|apron|downbody|lowerbody|dressbottom|skirtbottom|裙|裙摆|裙子|衣摆)/;
     const key = name => String(name || '').trim().toLowerCase().replace(/[\s_.-]/g, '');
     const zero = [0, 0, 0];
     const flip = ([x,y,z] = zero) => [-x, y, z];
@@ -91,10 +93,21 @@
             bone.parent = parent || null;
             bone.matrix = around(parent?.matrix || identity, source);
             const match = name.match(limb);
-            if (match) bone.target = match[1] + (/leg|foot/.test(match[2]) ? 'Leg' : 'Arm');
-            else if (name === 'head' || /^head\d+$/.test(name) || (!keys.has('head') && name === 'allhead')) bone.target = 'head';
-            else if (/^(allhead|mhead|bozi|neck|body|torso|waist|root)$/.test(name)) bone.target = 'body';
-            else bone.target = parent?.target || 'body';
+            const isStandaloneLeg = standaloneLeg.test(name);
+            const isSkirt = skirtLike.test(name);
+            if (isSkirt) {
+                bone.isSkirt = true;
+                bone.target = 'body';
+            } else if (match) {
+                bone.target = match[1] + (/leg|foot/.test(match[2]) ? 'Leg' : 'Arm');
+            } else if (isStandaloneLeg) {
+                bone.target = parent?.target === 'rightLeg' ? 'rightLeg' : 'leftLeg';
+            } else if (name === 'head' || /^head\d+$/.test(name) || (!keys.has('head') && name === 'allhead')) bone.target = 'head';
+            else if (/^(allhead|allbody|mhead|mbody|bozi|neck|body|torso|waist|hip|root)$/.test(name)) bone.target = 'body';
+            else if (parent?.isSkirt) {
+                bone.isSkirt = true;
+                bone.target = 'body';
+            } else bone.target = parent?.target || 'body';
             bone.optional = optional.test(name) || !!parent?.optional;
             delete bone.visiting;
         }
@@ -245,7 +258,7 @@
             const x = (min[0]+max[0])/2, y = (min[1]+max[1])/2;
             const face = surfaces.find(s => x >= s.min[0] && x <= s.max[0] && y >= s.min[1] && y <= s.max[1] && min[2] >= s.min[2] && min[2] < (s.min[2]+s.max[2])/2);
             if (!face) continue;
-            const dz = face.min[2] - min[2] - 0.025;
+            const dz = face.min[2] - min[2] - 0.15;
             for (const point of points) for (let i=0; i<3; i++) point[i] += head.matrix[8+i]*dz;
         }
     }
@@ -283,6 +296,15 @@
         return mesh;
     }
 
+    function recalculateExportNormal(vertices) {
+        const flipped = vertices.map(([x,y,z]) => [-x,y,z]);
+        const edge1 = vec3.sub([],flipped[1],flipped[0]);
+        const edge2 = vec3.sub([],flipped[2],flipped[0]);
+        const normal = vec3.cross([],edge1,edge2);
+        vec3.normalize(normal,normal);
+        return normal.map(value => -Math.round(value * 1000) / 1000);
+    }
+
     function encodeObj(plan, mesh, selected, scale) {
         const lines = ['# Generated from YSM geometry by Skin Studio','o ysm'];
         const groups = [];
@@ -306,7 +328,7 @@
             faceCount += part.faces.length;
             blockCount += part.blockCount;
             for (const face of part.faces) {
-                const n = insert(normals,'vn',face.normal,6);
+                const n = insert(normals,'vn',recalculateExportNormal(face.vertices),6);
                 const corners = face.vertices.map((point,i) => {
                     const v = insert(positions,'v',point.map(value=>value*scale),6);
                     const t = insert(uvs,'vt',face.uvs[i],8);
