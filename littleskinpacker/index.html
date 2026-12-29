@@ -3,1154 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LittleSkinPacker - 纯前端皮肤包生成器</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <style>
-        @font-face {
-            font-family: 'Minecraft';
-            src: local('Microsoft YaHei'), local('SimHei'), sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --mc-green: #3b8526;
-            --mc-green-hover: #4a9b30;
-            --mc-gray-light: #d0d1d5;
-            --mc-bg-dark: #1b1b1b;
-            --mc-bg-panel: #212121;
-            --mc-bg-button: #404040;
-            --mc-border: #000000;
-            --mc-text-muted: #888888;
-            --mc-red: #8b3a3a;
-            --mc-red-hover: #a04545;
-            --mc-orange: #e07a3f;
-            --mc-orange-hover: #f08d4f;
-            --mc-blue: #3c44aa;
-            --mc-blue-hover: #4a54d8;
-        }
-
-        body {
-            font-family: "Microsoft YaHei", sans-serif;
-            background-color: var(--mc-bg-dark);
-            color: var(--mc-gray-light);
-            min-height: 100vh;
-            display: flex;
-            overflow-x: hidden;
-        }
-
-        /* 左侧边栏 */
-        .sidebar {
-            width: 80px;
-            background-color: var(--mc-bg-panel);
-            border-right: 4px solid var(--mc-border);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 0;
-            box-shadow: 4px 0 0 rgba(0,0,0,0.5);
-            position: fixed;
-            height: 100vh;
-            z-index: 100;
-        }
-
-        .logo {
-            width: 48px;
-            height: 48px;
-            background-color: var(--mc-green);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--mc-gray-light);
-            font-size: 20px;
-            image-rendering: pixelated;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.2);
-        }
-
-        .sidebar-btn {
-            width: 48px;
-            height: 48px;
-            background-color: var(--mc-bg-button);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--mc-gray-light);
-            font-size: 20px;
-            margin: 12px 0;
-            text-decoration: none;
-            transition: all 0.1s;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.1);
-        }
-
-        .sidebar-btn:hover {
-            background-color: var(--mc-green);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 0 rgba(0,0,0,0.3);
-        }
-
-        .sidebar-btn:active {
-            transform: translateY(0);
-            border-bottom-width: 4px;
-        }
-
-        .version {
-            margin-top: auto;
-            color: var(--mc-text-muted);
-            font-size: 12px;
-            font-weight: 600;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .main-content {
-            flex: 1;
-            padding: 30px;
-            max-width: 1400px;
-            margin-left: 80px;
-        }
-
-        .page-header {
-            margin-bottom: 24px;
-            text-align: center;
-            border-bottom: 3px solid var(--mc-border);
-            padding-bottom: 16px;
-            background-color: rgba(0,0,0,0.2);
-            padding: 16px;
-            border: 3px solid var(--mc-border);
-            box-shadow: 0 4px 0 rgba(0,0,0,0.5);
-        }
-
-        .page-title {
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--mc-gray-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            text-shadow: 2px 2px 0 #000;
-            margin-bottom: 8px;
-        }
-
-        .page-title i {
-            color: var(--mc-green);
-            font-size: 28px;
-        }
-
-        .subtitle {
-            color: var(--mc-text-muted);
-            font-size: 14px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .search-container {
-            background-color: rgba(33, 33, 33, 0.9);
-            border: 3px solid var(--mc-border);
-            box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-
-        .search-bar {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .search-input {
-            flex: 1;
-            padding: 14px 18px;
-            background-color: var(--mc-bg-button);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 15px;
-            font-family: "Microsoft YaHei", sans-serif;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
-            border-radius: 4px;
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--mc-green);
-        }
-
-        .search-input::placeholder {
-            color: var(--mc-text-muted);
-        }
-
-        #searchType {
-            flex: 0 0 auto;
-            width: 110px;
-            cursor: pointer;
-            background-color: var(--mc-bg-panel);
-            border-color: var(--mc-border);
-            font-weight: 600;
-        }
-
-        #searchType:focus {
-            border-color: var(--mc-green);
-        }
-
-        #searchType option {
-            background-color: var(--mc-bg-panel);
-            color: var(--mc-gray-light);
-            padding: 10px;
-        }
-
-        .btn-search {
-            min-width: 120px;
-            padding: 14px 24px;
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.1s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .btn-search:hover:not(:disabled) {
-            background-color: var(--mc-green-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-search:active:not(:disabled) {
-            border-bottom: 4px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        .btn-search:disabled {
-            background-color: var(--mc-bg-button);
-            color: var(--mc-text-muted);
-            cursor: not-allowed;
-        }
-
-        .search-meta {
-            color: var(--mc-text-muted);
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 20px;
-            flex-wrap: wrap;
-        }
-
-        .search-meta i {
-            color: var(--mc-green);
-        }
-
-        .proxy-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            font-size: 11px;
-            margin-left: auto;
-        }
-
-        .proxy-status.active {
-            border-color: var(--mc-green);
-            color: var(--mc-green);
-        }
-
-        .proxy-status.error {
-            border-color: var(--mc-red);
-            color: var(--mc-red);
-        }
-
-        .proxy-selector {
-            margin-top: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .proxy-selector label {
-            font-size: 12px;
-            color: var(--mc-text-muted);
-            font-weight: 600;
-        }
-
-        .proxy-select {
-            padding: 6px 10px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 12px;
-            font-family: "Microsoft YaHei", sans-serif;
-            cursor: pointer;
-        }
-
-        .proxy-select:focus {
-            outline: none;
-            border-color: var(--mc-blue);
-        }
-
-        .btn-test-proxy {
-            padding: 6px 12px;
-            background-color: var(--mc-blue);
-            color: var(--mc-gray-light);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.1s;
-        }
-
-        .btn-test-proxy:hover {
-            background-color: var(--mc-blue-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-test-proxy:active {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(1px);
-        }
-
-        .pagination {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 16px;
-            flex-wrap: wrap;
-        }
-
-        .pagination-btn {
-            padding: 10px 18px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.1s;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .pagination-btn:hover:not(:disabled) {
-            background-color: var(--mc-green);
-            transform: translateY(-2px);
-            box-shadow: 0 2px 0 rgba(0,0,0,0.3);
-        }
-
-        .pagination-btn:active:not(:disabled) {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-            box-shadow: none;
-        }
-
-        .pagination-btn:disabled {
-            background-color: var(--mc-bg-dark);
-            color: var(--mc-text-muted);
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-
-        .pagination-info {
-            color: var(--mc-gray-light);
-            font-size: 13px;
-            font-weight: 600;
-            text-shadow: 1px 1px 0 #000;
-        }
-
-        .results-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--mc-border);
-        }
-
-        .results-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--mc-gray-light);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .results-title i {
-            transition: color 0.3s;
-        }
-
-        .results-title i.skin-icon {
-            color: var(--mc-green);
-        }
-
-        .results-title i.cape-icon {
-            color: var(--mc-orange);
-        }
-
-        .results-count {
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            padding: 4px 12px;
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            font-size: 12px;
-            font-weight: 700;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .skins-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .skin-card {
-            background-color: var(--mc-bg-button);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: all 0.1s;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skin-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background-color: var(--mc-green);
-            transition: height 0.2s;
-        }
-
-        .skin-card.cape-card::before {
-            background-color: var(--mc-orange);
-        }
-
-        .skin-card:hover {
-            border-color: var(--mc-green);
-            transform: translateY(-4px);
-            box-shadow: 0 6px 0 rgba(0,0,0,0.4);
-        }
-
-        .skin-card.cape-card:hover {
-            border-color: var(--mc-orange);
-        }
-
-        .skin-card:hover::before {
-            height: 5px;
-        }
-
-        .skin-preview {
-            width: 100%;
-            height: 180px;
-            background-color: rgba(0,0,0,0.3);
-            border: 2px solid var(--mc-border);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .skin-preview img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            image-rendering: pixelated;
-        }
-
-        .skin-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .skin-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--mc-gray-light);
-            text-shadow: 1px 1px 0 #000;
-            word-break: break-word;
-        }
-
-        .skin-meta {
-            font-size: 11px;
-            color: var(--mc-text-muted);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .skin-type {
-            background-color: rgba(59, 133, 38, 0.2);
-            padding: 2px 8px;
-            border: 1px solid rgba(59, 133, 38, 0.5);
-            font-size: 10px;
-            font-weight: 600;
-            color: var(--mc-green);
-        }
-
-        .skin-type.cape {
-            background-color: rgba(224, 122, 63, 0.2);
-            border-color: rgba(224, 122, 63, 0.5);
-            color: var(--mc-orange);
-        }
-
-        .skin-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn-skin-action {
-            flex: 1;
-            padding: 12px;
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.1s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-            border-radius: 4px;
-        }
-
-        .btn-skin-action:hover {
-            background-color: var(--mc-green-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 2px 0 rgba(0,0,0,0.3);
-        }
-
-        .btn-skin-action:active {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-            box-shadow: none;
-        }
-
-        .btn-skin-action.remove {
-            background-color: var(--mc-red);
-        }
-
-        .btn-skin-action.remove:hover {
-            background-color: var(--mc-red-hover);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            background-color: rgba(0,0,0,0.2);
-            border: 3px dashed var(--mc-bg-button);
-            color: var(--mc-text-muted);
-            font-size: 14px;
-            grid-column: 1 / -1;
-        }
-
-        .empty-state i {
-            font-size: 48px;
-            color: var(--mc-bg-button);
-            margin-bottom: 16px;
-        }
-
-        .cart-section {
-            background-color: rgba(33, 33, 33, 0.9);
-            border: 3px solid var(--mc-border);
-            box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-
-        .cart-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--mc-border);
-        }
-
-        .cart-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--mc-gray-light);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .cart-title i {
-            color: var(--mc-orange);
-        }
-
-        .cart-title.skin-cart i {
-            color: var(--mc-green);
-        }
-
-        .cart-actions {
-            display: flex;
-            gap: 12px;
-        }
-
-        .btn-clear-cart {
-            padding: 8px 16px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.1s;
-        }
-
-        .btn-clear-cart:hover {
-            background-color: var(--mc-red);
-            transform: translateY(-1px);
-        }
-
-        .btn-download-pack {
-            padding: 8px 16px;
-            background-color: var(--mc-green);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.1s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-download-pack:hover:not(:disabled) {
-            background-color: var(--mc-green-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-download-pack:disabled {
-            background-color: var(--mc-bg-dark);
-            color: var(--mc-text-muted);
-            cursor: not-allowed;
-        }
-
-        .cart-settings {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .cart-settings label {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--mc-gray-light);
-            text-shadow: 1px 1px 0 #000;
-            flex-shrink: 0;
-        }
-
-        .pack-name-input {
-            flex: 1;
-            padding: 8px 12px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 13px;
-        }
-
-        .pack-name-input:focus {
-            outline: none;
-            border-color: var(--mc-green);
-        }
-
-        .cart-progress {
-            background-color: rgba(59, 133, 38, 0.1);
-            border: 2px solid var(--mc-border);
-            padding: 12px 16px;
-            margin-bottom: 16px;
-            color: var(--mc-green);
-            font-size: 13px;
-            font-weight: 600;
-            display: none;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .cart-progress.show {
-            display: flex;
-        }
-
-        .cart-progress i {
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .cart-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .cart-item {
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            padding: 12px;
-            display: flex;
-            gap: 12px;
-            transition: all 0.1s;
-        }
-
-        .cart-item:hover {
-            border-color: var(--mc-green);
-        }
-
-        .cart-item.cape-item {
-            border-color: var(--mc-orange);
-        }
-
-        .cart-item.cape-item:hover {
-            border-color: var(--mc-orange-hover);
-        }
-
-        .cart-item-preview {
-            width: 64px;
-            height: 64px;
-            background-color: rgba(0,0,0,0.3);
-            border: 2px solid var(--mc-border);
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .cart-item-preview img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            image-rendering: pixelated;
-        }
-
-        .cart-item-info {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .cart-item-name {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--mc-gray-light);
-            text-shadow: 1px 1px 0 #000;
-            word-break: break-word;
-        }
-
-        .cart-item-meta {
-            font-size: 11px;
-            color: var(--mc-text-muted);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .cart-item-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .btn-cart-item {
-            width: 28px;
-            height: 28px;
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            background-color: var(--mc-bg-button);
-            color: var(--mc-gray-light);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.1s;
-            flex-shrink: 0;
-        }
-
-        .btn-cart-item:hover {
-            background-color: var(--mc-green);
-            transform: translateY(-1px);
-        }
-
-        .btn-cart-item.remove:hover {
-            background-color: var(--mc-red);
-        }
-
-        .btn-cart-item.cape-btn:hover {
-            background-color: var(--mc-orange);
-        }
-
-        .cape-select {
-            margin-top: 8px;
-            padding: 6px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 11px;
-            width: 100%;
-        }
-
-        .cape-select:focus {
-            outline: none;
-            border-color: var(--mc-orange);
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 56px;
-            }
-            .logo {
-                width: 36px;
-                height: 36px;
-            }
-            .main-content {
-                margin-left: 56px;
-                padding: 16px;
-            }
-
-            .skins-grid {
-                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-                gap: 12px;
-            }
-
-            .search-bar {
-                flex-direction: column;
-            }
-
-            .page-title {
-                font-size: 24px;
-            }
-        }
-
-        /* 移动端适配 */
-        @media (max-width: 600px) {
-            .sidebar {
-                display: none;
-            }
-            .main-content {
-                margin-left: 0;
-                padding: 12px;
-                padding-bottom: 80px;
-            }
-            .page-header {
-                padding: 12px;
-            }
-            .page-title {
-                font-size: 18px;
-            }
-            .search-container {
-                padding: 16px;
-            }
-            .cart-section {
-                padding: 16px;
-            }
-
-            /* 移动端底部导航栏 */
-            .mobile-nav {
-                display: flex !important;
-                position: fixed !important;
-                bottom: 0 !important;
-                left: 0 !important;
-                right: 0 !important;
-                background: linear-gradient(180deg, rgba(27, 27, 27, 0.98) 0%, rgba(42, 42, 42, 0.95) 100%) !important;
-                border-top: 3px solid #000 !important;
-                z-index: 1000 !important;
-                justify-content: space-evenly !important;
-                align-items: center !important;
-                padding: 4px 0 !important;
-                height: 56px !important;
-                box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5) !important;
-            }
-
-            .mobile-nav-item {
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: center !important;
-                justify-content: center !important;
-                padding: 8px 6px !important;
-                color: #888888 !important;
-                text-decoration: none !important;
-                flex: 1 !important;
-                position: relative !important;
-                transition: all 0.25s ease !important;
-            }
-
-            .mobile-nav-item i {
-                font-size: 20px !important;
-                margin-bottom: 2px !important;
-                transition: all 0.25s ease !important;
-            }
-
-            .mobile-nav-item span {
-                font-size: 9px !important;
-                font-weight: 600 !important;
-                transition: all 0.25s ease !important;
-                white-space: nowrap !important;
-            }
-
-            .mobile-nav-item:active {
-                transform: scale(0.95) !important;
-            }
-
-            /* 合并按钮样式 */
-            .mobile-nav-merge {
-                border-right: 2px solid rgba(59, 133, 38, 0.4) !important;
-                background: linear-gradient(180deg, rgba(59, 133, 38, 0.12) 0%, rgba(59, 133, 38, 0.03) 100%) !important;
-            }
-
-            .mobile-nav-merge i {
-                color: #3b8526 !important;
-                filter: drop-shadow(0 0 2px rgba(59, 133, 38, 0.3)) !important;
-            }
-
-            .mobile-nav-merge span {
-                color: #3b8526 !important;
-            }
-
-            /* 工作室按钮样式 */
-            .mobile-nav-skinstudio {
-                background: linear-gradient(180deg, rgba(224, 122, 63, 0.12) 0%, rgba(224, 122, 63, 0.03) 100%) !important;
-            }
-
-            .mobile-nav-skinstudio i {
-                color: #e07a3f !important;
-                filter: drop-shadow(0 0 2px rgba(224, 122, 63, 0.3)) !important;
-            }
-
-            .mobile-nav-skinstudio span {
-                color: #e07a3f !important;
-            }
-
-            .mobile-overlay {
-                display: none;
-            }
-        }
-
-        /* 默认隐藏移动端导航栏 */
-        .mobile-nav {
-            display: none;
-        }
-
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background-color: var(--mc-bg-dark);
-            border-left: 2px solid var(--mc-border);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background-color: var(--mc-green);
-        }
-    </style>
+    <title>LittleSkinPacker - 基岩版皮肤包生成器</title>
     <link rel="stylesheet" href="../fonts/fonts.css">
-    <link rel="stylesheet" href="../styles/index.css">
-    <link rel="stylesheet" href="../styles/replica.css">
-    <link rel="stylesheet" href="../styles/skin-vx.css">
+    <link rel="stylesheet" href="../styles/replica.css?v=nav1">
+    <link rel="stylesheet" href="../styles/tools.css?v=nav1">
+    <script src="../js/jszip.min.js"></script>
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="logo">
-            <i class="fas fa-tshirt"></i>
+    <header class="site-header">
+        <div class="wrap masthead">
+            <div class="brand">
+                <svg viewBox="0 0 36 36" width="38" height="38" fill="none" aria-hidden="true">
+                    <path fill="#a9df79" d="M2 9 18 2l16 7-16 7z"/>
+                    <path fill="#eaa854" d="M2 9v18l16 7 16-7V9l-16 7z"/>
+                    <path fill="#a5613e" d="M18 16v18l16-7V9z"/>
+                    <path fill="#5bc684" d="M2 9v9l5 2v-3l5 2v5l6 3V16z"/>
+                    <path fill="#208460" d="M18 16v11l5-2v-4l6-3v3l5-2V9z"/>
+                    <path stroke="#24332b" stroke-width="2.2" stroke-linejoin="round" d="M2 9 18 2l16 7v18l-16 7-16-7zM2 9l16 7 16-7M18 16v18"/>
+                    <path fill="#f0ffb4" d="m9 9 9-4 4 2-9 4z"/>
+                </svg>
+                方块工具箱
+            </div>
+            <nav class="tool-nav" aria-label="皮肤工具">
+                <a href="../index.html"><i class="icon layers" aria-hidden="true"></i>合并工具</a>
+                <a href="../skinstudio/index.html"><i class="icon brush" aria-hidden="true"></i>皮肤工作室</a>
+                <a href="../littleskinpacker/index.html" aria-current="page"><i class="icon shirt" aria-hidden="true"></i>皮肤打包</a>
+                <a href="../uvfixer/index.html"><i class="icon grid" aria-hidden="true"></i>UV 修复</a>
+            </nav>
         </div>
-        <a href="../index.html" class="sidebar-btn" title="返回合并工具">
-            <i class="fas fa-layer-group"></i>
-        </a>
-        <a href="../skinstudio/index.html" class="sidebar-btn" title="打开 SkinStudio">
-            <i class="fas fa-palette"></i>
-        </a>
-        <div class="version">v1.0</div>
-    </aside>
-
-    <main class="main-content">
-        <div class="page-header">
-            <h1 class="page-title">
-                <i class="fas fa-tshirt"></i>
-                LittleSkinPacker
-            </h1>
-            <p class="subtitle">基岩版皮肤包生成器</p>
+    </header>
+    <main class="wrap" id="search">
+        <div class="title-row">
+            <h1>LittleSkinPacker</h1>
+            <a href="#library" class="jump"><i class="icon box"></i>已选 <span id="selectedTotal">0</span></a>
         </div>
-
-        <!-- 搜索区域 -->
-        <div class="search-container">
-            <div class="search-bar">
-                <select id="searchType" class="search-input">
-                    <option value="skin"><i class="fas fa-tshirt"></i> 皮肤</option>
-                    <option value="cape"><i class="fas fa-user-astronaut"></i> 披风</option>
-                </select>
-                <input type="text" id="keyword" class="search-input" placeholder="输入皮肤或披风关键词..." />
-                <button id="searchBtn" class="btn-search">
-                    <i class="fas fa-search"></i>
-                    <span>搜索</span>
-                </button>
-            </div>
-            <div class="search-meta" id="status">
-                <span id="proxyStatus" class="proxy-status">
-                    <i class="fas fa-circle-notch fa-spin"></i> 检查代理中...
-                </span>
-            </div>
-            
-            <!-- 代理选择器 -->
-            <div class="proxy-selector">
-                <label for="proxySelect"><i class="fas fa-server"></i> 代理服务器:</label>
-                <select id="proxySelect" class="proxy-select">
-                    <option value="direct">直接连接 (Direct)</option>
-                    <option value="allorigins">AllOrigins (国际)</option>
-                    <option value="corsproxy">CorsProxy.io (国际)</option>
-                    <option value="thingproxy">ThingProxy (国际)</option>
-                    <option value="codetabs">CodeTabs (国际)</option>
-                </select>
-                <button id="testProxyBtn" class="btn-test-proxy">
-                    <i class="fas fa-vial"></i> 测试代理
-                </button>
-            </div>
-
-            <div class="pagination">
-                <button id="prevPage" class="pagination-btn" disabled>
-                    <i class="fas fa-chevron-left"></i> <span>上一页</span>
-                </button>
-                <span id="pageInfo" class="pagination-info">第 1 页</span>
-                <button id="nextPage" class="pagination-btn" disabled>
-                    <span>下一页</span> <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- 搜索结果 -->
-        <div class="results-header">
-            <div class="results-title">
-                <i class="fas fa-th-large skin-icon" id="resultsIcon"></i>
-                <span id="resultsTitleText">搜索结果</span>
-                <span id="searchTypeIndicator" class="search-type-indicator skin">皮肤</span>
-            </div>
-            <div class="results-count" id="resultsCount">0</div>
-        </div>
-
-        <div class="skins-grid" id="results">
-            <div class="empty-state">
-                <i class="fas fa-search"></i>
-                <p>选择搜索类型并输入关键词开始搜索</p>
-            </div>
-        </div>
-
-        <!-- 皮肤库区 -->
-        <div class="cart-section">
-            <div class="cart-header">
-                <div class="cart-title skin-cart">
-                    <i class="fas fa-folder"></i>
-                    皮肤库 <span id="cartCount">(0)</span>
+        <div class="workspace">
+            <section class="sheet finder">
+                <div class="section-title"><h2><span class="step">01</span>搜索素材</h2><span class="tip">来自 LittleSkin</span></div>
+                <form class="search-bar" role="search">
+                    <select id="searchType" aria-label="素材类型">
+                        <option value="skin">皮肤</option>
+                        <option value="cape">披风</option>
+                    </select>
+                    <input type="search" id="keyword" aria-label="搜索关键词" placeholder="输入关键词" enterkeyhint="search">
+                    <button class="primary" id="searchBtn"><i class="icon search"></i>搜索</button>
+                </form>
+                <details class="connection">
+                    <summary><i class="icon network"></i>连接设置<span id="proxyStatus" class="proxy-status" role="status">检查连接中…</span></summary>
+                    <div class="row">
+                        <select id="proxySelect" aria-label="代理服务器">
+                            <option value="direct">直接连接 (Direct)</option>
+                            <option value="allorigins">AllOrigins (国际)</option>
+                            <option value="corsproxy">CorsProxy.io (国际)</option>
+                            <option value="thingproxy">ThingProxy (国际)</option>
+                            <option value="codetabs">CodeTabs (国际)</option>
+                        </select>
+                        <button id="testProxyBtn">测试连接</button>
+                    </div>
+                </details>
+                <div class="results-header" id="resultsHeader">
+                    <h3><span id="resultsTitleText">皮肤搜索结果</span> <span class="count" id="resultsCount">0</span></h3>
+                    <span id="status" role="status"></span>
                 </div>
-                <div class="cart-actions">
-                    <button class="btn-clear-cart" id="clearCart">
-                        <i class="fas fa-trash"></i> 清空
-                    </button>
-                    <button class="btn-download-pack" id="downloadBtn" disabled>
-                        <i class="fas fa-download"></i> 生成并下载
-                    </button>
+                <div class="pagination" id="topPagination" hidden>
+                    <button id="prevPage" disabled>上一页</button>
+                    <span id="pageInfo">第 1 页</span>
+                    <button id="nextPage" disabled>下一页</button>
                 </div>
-            </div>
-            <div class="cart-settings">
+                <div class="skins-grid" id="results">
+                    <div class="empty-state">
+                        <svg class="art" viewBox="0 0 72 48" shape-rendering="crispEdges" aria-hidden="true">
+                            <path fill="#d6e3d7" d="M11 40h49v3H46v2H22v-2H11z"/>
+                            <path fill="#263a35" d="M21 7h7v3h6V7h7v2h5v3h4v12h-8v14H20V24h-8V12h4V9h5z"/>
+                            <path fill="#66ce90" d="M23 9h3v3h10V9h3v2h6v3h3v8h-6v-4h-2v18H22V18h-2v4h-6v-8h4v-3h5z"/>
+                            <path fill="#28966c" d="M14 19h6v3h-6zM22 32h18v4H22zM26 12h10v3H26zM36 18h4v14h-4z"/>
+                            <path fill="#b3f0a9" d="M15 14h4v-2h4v2h-3v2h-5zM23 18h2v10h-2z"/>
+                            <path fill="#263a35" d="M39 15h12v2h3v3h2v12h-3v2h3v3h3v3h2v4h-6v-2h-3v-3h-3v-2H39v-2h-3v-3h-2V20h2v-3h3z"/>
+                            <path fill="#aadfea" d="M40 18h10v2h3v11h-3v3H40v-2h-3V20h3z"/>
+                            <path fill="#fcffff" d="M41 20h5v2h-4v4h-3v-4h2zM39 28h2v2h-2z"/>
+                            <path fill="#ffb044" d="M52 35h2v3h3v2h2v2h-3v-2h-2v-2h-2z"/>
+                            <path fill="#dea02b" d="M57 5h2v3h3v2h-3v3h-2v-3h-3V8h3zM7 26h2v3h3v2H9v3H7v-3H4v-2h3z"/>
+                            <path fill="#7cb99a" d="M9 6h3v3H9zM61 25h3v3h-3z"/>
+                        </svg>
+                        <strong>搜索喜欢的皮肤或披风</strong>
+                        <p>加入素材库后，即可搭配并生成皮肤包</p>
+                    </div>
+                </div>
+                <div class="pagination" id="bottomPagination" hidden>
+                    <button id="prevPageBottom" disabled>上一页</button>
+                    <span id="pageInfoBottom">第 1 页</span>
+                    <button id="nextPageBottom" disabled>下一页</button>
+                </div>
+                <a href="#library" class="jump end-jump" hidden>前往素材库<i class="icon down"></i></a>
+            </section>
+            <section class="sheet library" id="library">
+                <div class="section-title"><h2><span class="step">02</span>整理与打包</h2><a class="jump" href="#search"><i class="icon up"></i>返回搜索</a></div>
+                <div class="library-header"><h3><i class="icon shirt"></i>皮肤库 <span id="cartCount" class="count">0</span></h3><button class="btn-clear-cart" id="clearCart">清空皮肤</button></div>
+                <div class="cart-list" id="cartList"></div>
+                <div class="library-header"><h3><i class="icon layers"></i>披风库 <span id="capeCartCount" class="count">0</span></h3><button class="btn-clear-cart" id="clearCapeCart">清空披风</button></div>
+                <div class="cart-list" id="capeCartList"></div>
                 <label for="packName">皮肤包名称</label>
-                <input type="text" id="packName" class="pack-name-input" value="我的皮肤包-LittleSkinPacker" />
-            </div>
-            <div class="cart-progress" id="cartProgress">
-                <i class="fas fa-spinner"></i>
-                <span id="progressText">正在处理...</span>
-            </div>
-            <div class="cart-list" id="cartList">
-                <div style="text-align: center; color: var(--mc-text-muted); padding: 20px; font-size: 13px;">
-                    皮肤库为空
-                </div>
-            </div>
-        </div>
-
-        <!-- 披风库区 -->
-        <div class="cart-section">
-            <div class="cart-header">
-                <div class="cart-title">
-                    <i class="fas fa-user-astronaut"></i>
-                    披风库 <span id="capeCartCount">(0)</span>
-                </div>
-                <div class="cart-actions">
-                    <button class="btn-clear-cart" id="clearCapeCart">
-                        <i class="fas fa-trash"></i> 清空
-                    </button>
-                </div>
-            </div>
-            <div class="cart-progress" id="capeCartProgress">
-                <i class="fas fa-spinner"></i>
-                <span>正在处理...</span>
-            </div>
-            <div class="cart-list" id="capeCartList">
-                <div style="text-align: center; color: var(--mc-text-muted); padding: 20px; font-size: 13px;">
-                    披风库为空
-                </div>
-            </div>
-        </div>
-
-        <!-- 底部分页 -->
-        <div class="pagination" id="bottomPagination">
-            <button id="prevPageBottom" class="pagination-btn" disabled>
-                <i class="fas fa-chevron-left"></i> 上一页
-            </button>
-            <span id="pageInfoBottom" class="pagination-info">第 1 页</span>
-            <button id="nextPageBottom" class="pagination-btn" disabled>
-                下一页 <i class="fas fa-chevron-right"></i>
-            </button>
+                <input type="text" id="packName" value="我的皮肤包-LittleSkinPacker">
+                <button class="primary" id="downloadBtn" disabled><i class="icon download"></i>生成并下载</button>
+                <div id="cartProgress" role="status" hidden><span id="progressText"></span></div>
+            </section>
         </div>
     </main>
 
@@ -1201,7 +157,6 @@
         const resultsEl = document.getElementById("results");
         const statusEl = document.getElementById("status");
         const resultsCountEl = document.getElementById("resultsCount");
-        const resultsIconEl = document.getElementById("resultsIcon");
         const resultsTitleTextEl = document.getElementById("resultsTitleText");
         const prevPageBtn = document.getElementById("prevPage");
         const nextPageBtn = document.getElementById("nextPage");
@@ -1226,10 +181,8 @@
         const clearCapeCartBtn = document.getElementById("clearCapeCart");
         const capeCartListEl = document.getElementById("capeCartList");
         const capeCartCountEl = document.getElementById("capeCartCount");
-        const capeCartProgressEl = document.getElementById("capeCartProgress");
 
         // 状态变量
-        let currentResults = [];
         let currentPage = 1;
         let hasNextPage = false;
         let isSearching = false;
@@ -1255,21 +208,13 @@
         }
 
         function setStatus(message) {
-            const proxyStatusHtml = proxyStatusEl ? proxyStatusEl.outerHTML : '';
-            statusEl.innerHTML = message ? '<i class="fas fa-info-circle"></i> ' + message : "";
-            if (proxyStatusHtml) {
-                statusEl.appendChild(proxyStatusEl);
-            }
+            statusEl.textContent = message;
         }
 
         function updateProxyStatus(status, message) {
             proxyWorking = status === 'success';
-            proxyStatusEl.className = 'proxy-status ' + (status === 'success' ? 'active' : status === 'error' ? 'error' : '');
-            proxyStatusEl.innerHTML = status === 'loading' 
-                ? '<i class="fas fa-circle-notch fa-spin"></i> ' + message
-                : status === 'success'
-                ? '<i class="fas fa-check-circle"></i> ' + message
-                : '<i class="fas fa-exclamation-circle"></i> ' + message;
+            proxyStatusEl.className = 'proxy-status ' + status;
+            proxyStatusEl.textContent = message;
         }
 
         async function testProxy(proxyKey = null) {
@@ -1346,40 +291,33 @@
         }
 
         function setProgress(show, text) {
-            cartProgressEl.classList.toggle("show", show);
+            cartProgressEl.hidden = !show;
             if (text) progressTextEl.textContent = text;
         }
 
         function updateResultsHeader() {
-            const indicatorEl = document.getElementById("searchTypeIndicator");
-            if (currentSearchType === "skin") {
-                resultsIconEl.className = "fas fa-th-large skin-icon";
-                resultsTitleTextEl.textContent = "搜索结果";
-                if (indicatorEl) {
-                    indicatorEl.className = "search-type-indicator skin";
-                    indicatorEl.textContent = "皮肤";
-                }
-            } else {
-                resultsIconEl.className = "fas fa-user-astronaut cape-icon";
-                resultsTitleTextEl.textContent = "披风搜索结果";
-                if (indicatorEl) {
-                    indicatorEl.className = "search-type-indicator cape";
-                    indicatorEl.textContent = "披风";
-                }
+            resultsTitleTextEl.textContent = currentSearchType === "skin" ? "皮肤搜索结果" : "披风搜索结果";
+        }
+
+        function updateResultButtons() {
+            const isSkin = currentSearchType === "skin";
+            const selected = new Set((isSkin ? cart : capeCart).map(item => String(item.tid)));
+            for (const button of resultsEl.querySelectorAll(".btn-skin-action")) {
+                const added = selected.has(button.dataset.tid);
+                button.classList.toggle("remove", added);
+                button.setAttribute("aria-pressed", String(added));
+                button.textContent = added ? "移除" : isSkin ? "加入皮肤库" : "加入披风库";
             }
         }
 
         function renderResults(list) {
             resultsEl.innerHTML = "";
-            currentResults = list;
             resultsCountEl.textContent = String(list.length);
             
             updateResultsHeader();
 
             if (list.length === 0) {
-                const iconClass = currentSearchType === 'skin' ? 'fa-th-large' : 'fa-user-astronaut';
-                const typeName = currentSearchType === 'skin' ? '皮肤' : '披风';
-                resultsEl.innerHTML = '<div class="empty-state"><i class="fas ' + iconClass + '"></i><p>未找到匹配的' + typeName + '</p></div>';
+                resultsEl.innerHTML = '<div class="empty-state"><strong>未找到匹配的素材</strong><p>换个关键词试试</p></div>';
                 return;
             }
 
@@ -1413,14 +351,8 @@
 
                 const meta = document.createElement("div");
                 meta.className = "skin-meta";
-                let typeLabel = "模型";
-                if (item.type === "alex") typeLabel = "模型 Alex";
-                else if (item.type === "steve") typeLabel = "模型 Steve";
-                
-                meta.innerHTML = `
-                    <span><i class="fas fa-fingerprint"></i> TID: ${item.tid}</span>
-                    <span class="skin-type${currentSearchType === 'cape' ? ' cape' : ''}">${typeLabel}</span>
-                `;
+                const type = currentSearchType === "cape" ? "披风" : item.type === "alex" ? "Alex" : "Steve";
+                meta.textContent = `${type} · TID ${item.tid}`;
 
                 info.appendChild(name);
                 info.appendChild(meta);
@@ -1430,31 +362,16 @@
 
                 const addBtn = document.createElement("button");
                 addBtn.className = "btn-skin-action";
-                const isInCart = (currentSearchType === "skin" ? cart : capeCart).some(c => c.tid === item.tid);
-                addBtn.innerHTML = isInCart
-                    ? '<i class="fas fa-minus"></i> 移除'
-                    : '<i class="fas fa-plus"></i> 加入' + (currentSearchType === "skin" ? "皮肤库" : "披风库");
-                if (isInCart) addBtn.classList.add("remove");
+                addBtn.dataset.tid = item.tid;
                 addBtn.addEventListener("click", () => {
+                    const added = addBtn.classList.contains("remove");
                     if (currentSearchType === "skin") {
-                        if (cart.some(c => c.tid === item.tid)) {
-                            removeFromCart(item.tid);
-                            addBtn.innerHTML = '<i class="fas fa-plus"></i> 加入皮肤库';
-                            addBtn.classList.remove("remove");
-                            return;
-                        }
-                        addToCart(item);
+                        if (added) removeFromCart(item.tid);
+                        else addToCart(item);
                     } else {
-                        if (capeCart.some(c => c.tid === item.tid)) {
-                            removeFromCapeCart(item.tid);
-                            addBtn.innerHTML = '<i class="fas fa-plus"></i> 加入披风库';
-                            addBtn.classList.remove("remove");
-                            return;
-                        }
-                        addToCapeCart(item);
+                        if (added) removeFromCapeCart(item.tid);
+                        else addToCapeCart(item);
                     }
-                    addBtn.innerHTML = '<i class="fas fa-minus"></i> 移除';
-                    addBtn.classList.add("remove");
                 });
 
                 actions.appendChild(addBtn);
@@ -1463,9 +380,14 @@
                 card.appendChild(actions);
                 resultsEl.appendChild(card);
             });
+            updateResultButtons();
         }
 
         function updatePagination() {
+            const singlePage = currentPage <= 1 && !hasNextPage;
+            document.getElementById("topPagination").hidden = singlePage;
+            document.getElementById("bottomPagination").hidden = singlePage;
+            document.querySelector(".end-jump").hidden = !resultsEl.querySelector(".skin-card");
             pageInfoEl.textContent = "第 " + currentPage + " 页";
             prevPageBtn.disabled = isSearching || currentPage <= 1;
             nextPageBtn.disabled = isSearching || !hasNextPage;
@@ -1476,17 +398,16 @@
 
         function updateCartUI() {
             downloadBtn.disabled = cart.length === 0;
-            cartCountEl.textContent = "(" + cart.length + ")";
-            capeCartCountEl.textContent = "(" + capeCart.length + ")";
+            clearCartBtn.disabled = !cart.length;
+            clearCapeCartBtn.disabled = !capeCart.length;
+            cartCountEl.textContent = cart.length;
+            capeCartCountEl.textContent = capeCart.length;
+            document.getElementById("selectedTotal").textContent = cart.length + capeCart.length;
+            updateResultButtons();
 
-            cartListEl.innerHTML = "";
+            cartListEl.replaceChildren();
             if (cart.length === 0) {
-                cartListEl.innerHTML = `
-                    <div style="text-align: center; color: var(--mc-text-muted); padding: 20px; font-size: 13px;">
-                        <i class="fas fa-folder" style="font-size: 32px; margin-bottom: 12px; display: block;"></i>
-                        皮肤库为空
-                    </div>
-                `;
+                cartListEl.innerHTML = '<p class="empty-list">添加皮肤后可排序、分配披风</p>';
             } else {
                 cart.forEach((item, index) => {
                     const cartItem = document.createElement("div");
@@ -1515,13 +436,14 @@
                     const meta = document.createElement("div");
                     meta.className = "cart-item-meta";
                     const typeLabel = item.type === "alex" ? "模型 Alex" : "模型 Steve";
-                    meta.innerHTML = '<i class="fas fa-fingerprint"></i> TID: ' + item.tid + ' · ' + typeLabel;
+                    meta.textContent = 'TID: ' + item.tid + ' · ' + typeLabel;
 
                     info.appendChild(nameEl);
                     info.appendChild(meta);
 
                     const capeSelect = document.createElement("select");
                     capeSelect.className = "cape-select";
+                    capeSelect.setAttribute("aria-label", `为 ${item.name} 分配披风`);
                     const noneOption = document.createElement("option");
                     noneOption.value = "";
                     noneOption.textContent = "不分配披风";
@@ -1545,23 +467,21 @@
 
                     // 隐藏盔甲复选框
                     const hideArmorContainer = document.createElement("div");
-                    hideArmorContainer.style.cssText = "display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--mc-gray-light);";
-                    
+                    hideArmorContainer.className = "armor";
+
                     const hideArmorCheckbox = document.createElement("input");
                     hideArmorCheckbox.type = "checkbox";
                     hideArmorCheckbox.id = "hideArmor_" + item.tid;
                     hideArmorCheckbox.checked = item.hideArmor || false;
-                    hideArmorCheckbox.style.cssText = "cursor: pointer; width: 16px; height: 16px;";
-                    
+
                     const hideArmorLabel = document.createElement("label");
                     hideArmorLabel.htmlFor = "hideArmor_" + item.tid;
                     hideArmorLabel.textContent = "隐藏盔甲";
-                    hideArmorLabel.style.cssText = "cursor: pointer; user-select: none;";
-                    
+
                     hideArmorCheckbox.addEventListener("change", () => {
                         item.hideArmor = hideArmorCheckbox.checked;
                     });
-                    
+
                     hideArmorContainer.appendChild(hideArmorCheckbox);
                     hideArmorContainer.appendChild(hideArmorLabel);
                     info.appendChild(hideArmorContainer);
@@ -1571,19 +491,21 @@
 
                     const upBtn = document.createElement("button");
                     upBtn.className = "btn-cart-item";
-                    upBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+                    upBtn.innerHTML = '<i class="icon up" aria-hidden="true"></i>';
                     upBtn.title = "上移";
+                    upBtn.disabled = index === 0;
                     upBtn.addEventListener("click", () => moveCartItem(index, -1));
 
                     const downBtn = document.createElement("button");
                     downBtn.className = "btn-cart-item";
-                    downBtn.innerHTML = '<i class="fas fa-chevron-down"></i>';
+                    downBtn.innerHTML = '<i class="icon down" aria-hidden="true"></i>';
                     downBtn.title = "下移";
+                    downBtn.disabled = index === cart.length - 1;
                     downBtn.addEventListener("click", () => moveCartItem(index, 1));
 
                     const removeBtn = document.createElement("button");
                     removeBtn.className = "btn-cart-item remove";
-                    removeBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    removeBtn.innerHTML = '<i class="icon trash" aria-hidden="true"></i>';
                     removeBtn.title = "移除";
                     removeBtn.addEventListener("click", () => {
                         removeFromCart(item.tid);
@@ -1600,14 +522,9 @@
                 });
             }
 
-            capeCartListEl.innerHTML = "";
+            capeCartListEl.replaceChildren();
             if (capeCart.length === 0) {
-                capeCartListEl.innerHTML = `
-                    <div style="text-align: center; color: var(--mc-text-muted); padding: 20px; font-size: 13px;">
-                        <i class="fas fa-user-astronaut" style="font-size: 32px; margin-bottom: 12px; display: block;"></i>
-                        披风库为空
-                    </div>
-                `;
+                capeCartListEl.innerHTML = '<p class="empty-list">还没有披风，可选</p>';
             } else {
                 capeCart.forEach((item, index) => {
                     const cartItem = document.createElement("div");
@@ -1635,7 +552,7 @@
 
                     const meta = document.createElement("div");
                     meta.className = "cart-item-meta";
-                    meta.innerHTML = '<i class="fas fa-fingerprint"></i> TID: ' + item.tid + ' · 披风';
+                    meta.textContent = 'TID: ' + item.tid + ' · 披风';
 
                     info.appendChild(nameEl);
                     info.appendChild(meta);
@@ -1645,17 +562,22 @@
 
                     const upBtn = document.createElement("button");
                     upBtn.className = "btn-cart-item cape-btn";
-                    upBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+                    upBtn.innerHTML = '<i class="icon up" aria-hidden="true"></i>';
+                    upBtn.title = "上移";
+                    upBtn.disabled = index === 0;
                     upBtn.addEventListener("click", () => moveCapeCartItem(index, -1));
 
                     const downBtn = document.createElement("button");
                     downBtn.className = "btn-cart-item cape-btn";
-                    downBtn.innerHTML = '<i class="fas fa-chevron-down"></i>';
+                    downBtn.innerHTML = '<i class="icon down" aria-hidden="true"></i>';
+                    downBtn.title = "下移";
+                    downBtn.disabled = index === capeCart.length - 1;
                     downBtn.addEventListener("click", () => moveCapeCartItem(index, 1));
 
                     const removeBtn = document.createElement("button");
                     removeBtn.className = "btn-cart-item remove";
-                    removeBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    removeBtn.innerHTML = '<i class="icon trash" aria-hidden="true"></i>';
+                    removeBtn.title = "移除";
                     removeBtn.addEventListener("click", () => {
                         removeFromCapeCart(item.tid);
                     });
@@ -1692,7 +614,6 @@
             if (index >= 0) {
                 cart.splice(index, 1);
                 updateCartUI();
-                renderResults(currentResults);
             }
         }
 
@@ -1726,7 +647,6 @@
                 });
                 capeCart.splice(index, 1);
                 updateCartUI();
-                renderResults(currentResults);
             }
         }
 
@@ -1750,7 +670,10 @@
                 return;
             }
 
-            setStatus("搜索中...");
+            setStatus("搜索中…");
+            resultsCountEl.textContent = "0";
+            resultsEl.innerHTML = '<div class="empty-state">正在加载素材…</div>';
+            searchTypeEl.disabled = true;
             searchBtn.disabled = true;
             isSearching = true;
             currentSearchType = searchTypeEl.value;
@@ -1792,7 +715,7 @@
                 const list = Array.isArray(data.data) ? data.data : [];
                 hasNextPage = Boolean(data.next_page_url);
                 renderResults(list);
-                setStatus('本页共 ' + list.length + ' 条结果');
+                setStatus("");
 
             } catch (error) {
                 console.error("搜索失败:", error);
@@ -1800,16 +723,11 @@
                 if (error.name === 'AbortError') {
                     setStatus("请求超时，请尝试切换代理");
                 }
-                resultsEl.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <p>搜索失败</p>
-                        <p style="font-size: 12px; margin-top: 8px;">${error.message}</p>
-                        <p style="font-size: 12px; margin-top: 8px;">建议：尝试切换代理服务器或检查网络连接</p>
-                    </div>
-                `;
+                hasNextPage = false;
+                resultsEl.innerHTML = '<div class="empty-state"><strong>搜索失败</strong><p>请检查网络或在连接设置中切换代理。</p></div>';
             }
 
+            searchTypeEl.disabled = false;
             isSearching = false;
             updatePagination();
             searchBtn.disabled = false;
@@ -1988,19 +906,22 @@
         }
 
         // 事件监听
-        searchBtn.addEventListener("click", () => {
+        document.querySelector(".search-bar").addEventListener("submit", event => {
+            event.preventDefault();
+            if (isSearching) return;
             currentPage = 1;
             search();
         });
 
         searchTypeEl.addEventListener("change", () => {
             currentPage = 1;
+            currentSearchType = searchTypeEl.value;
+            hasNextPage = false;
             updateResultsHeader();
+            resultsCountEl.textContent = "0";
+            const typeName = currentSearchType === "skin" ? "皮肤" : "披风";
+            resultsEl.innerHTML = `<div class="empty-state"><strong>输入关键词搜索${typeName}</strong></div>`;
             updatePagination();
-            resultsCountEl.textContent = '0';
-            const typeName = searchTypeEl.value === 'skin' ? '皮肤' : '披风';
-            const iconClass = searchTypeEl.value === 'skin' ? 'fa-th-large' : 'fa-user-astronaut';
-            resultsEl.innerHTML = '<div class="empty-state"><i class="fas ' + iconClass + '"></i><p>输入关键词搜索' + typeName + '</p></div>';
             setStatus("");
         });
 
@@ -2013,7 +934,16 @@
             await testProxy(currentProxy);
         });
 
-        downloadBtn.addEventListener("click", generatePack);
+        downloadBtn.addEventListener("click", async () => {
+            const library = document.getElementById("library");
+            library.inert = resultsEl.inert = true;
+            try {
+                await generatePack();
+            } finally {
+                library.inert = resultsEl.inert = false;
+                updateCartUI();
+            }
+        });
         clearCartBtn.addEventListener("click", () => { cart.length = 0; updateCartUI(); });
         clearCapeCartBtn.addEventListener("click", () => { 
             cart.forEach(item => item.cape = null);
@@ -2021,56 +951,18 @@
             updateCartUI(); 
         });
 
-        prevPageBtn.addEventListener("click", () => {
-            if (isSearching || currentPage <= 1) return;
-            currentPage -= 1;
-            search();
-        });
-
-        prevPageBottomBtn.addEventListener("click", () => {
-            if (isSearching || currentPage <= 1) return;
-            currentPage -= 1;
-            search();
-        });
-
-        nextPageBtn.addEventListener("click", () => {
-            if (isSearching || !hasNextPage) return;
-            currentPage += 1;
-            search();
-        });
-
-        nextPageBottomBtn.addEventListener("click", () => {
-            if (isSearching || !hasNextPage) return;
-            currentPage += 1;
-            search();
-        });
-
-        keywordInput.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                currentPage = 1;
+        for (const [button, step] of [[prevPageBtn, -1], [prevPageBottomBtn, -1], [nextPageBtn, 1], [nextPageBottomBtn, 1]]) {
+            button.addEventListener("click", () => {
+                currentPage += step;
                 search();
-            }
-        });
+                document.getElementById("resultsHeader").scrollIntoView({ block: "start" });
+            });
+        }
 
         // 初始化
         updatePagination();
         updateCartUI();
         autoSelectProxy(); // 自动选择最佳代理
     </script>
-
-    <!-- 移动端底部导航栏 -->
-    <nav class="mobile-nav">
-        <a href="../index.html" class="mobile-nav-item mobile-nav-merge">
-            <i class="fas fa-layer-group"></i>
-            <span>合并工具</span>
-        </a>
-        <a href="../skinstudio/index.html" class="mobile-nav-item mobile-nav-skinstudio">
-            <i class="fas fa-palette"></i>
-            <span>皮肤工作室</span>
-        </a>
-    </nav>
-
-    <!-- 移动端遮罩层 -->
-    <div class="mobile-overlay"></div>
 </body>
 </html>

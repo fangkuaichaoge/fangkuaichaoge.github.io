@@ -3,1688 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minecraft 4D皮肤包合并工具</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @font-face {
-            font-family: 'Minecraft';
-            src: local('Microsoft YaHei'), local('SimHei'), sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --mc-green: #3b8526;
-            --mc-green-hover: #4a9b30;
-            --mc-gray-light: #d0d1d5;
-            --mc-bg-dark: #1b1b1b;
-            --mc-bg-panel: #212121;
-            --mc-bg-button: #404040;
-            --mc-border: #000000;
-            --mc-text-muted: #888888;
-            --mc-red: #8b3a3a;
-            --mc-red-hover: #a04545;
-        }
-
-        body {
-            font-family: "Microsoft YaHei", sans-serif;
-            background-color: var(--mc-bg-dark);
-            color: var(--mc-gray-light);
-            min-height: 100vh;
-            display: flex;
-            overflow-x: hidden;
-            image-rendering: pixelated;
-        }
-
-        /* 左侧边栏 - Minecraft风格 */
-        .sidebar {
-            width: 80px;
-            background-color: var(--mc-bg-panel);
-            border-right: 4px solid var(--mc-border);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 0;
-            box-shadow: 4px 0 0 rgba(0,0,0,0.5);
-            position: fixed;
-            height: 100vh;
-            z-index: 100;
-        }
-
-        .logo {
-            width: 48px;
-            height: 48px;
-            background-color: var(--mc-green);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--mc-gray-light);
-            font-size: 20px;
-            image-rendering: pixelated;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.2);
-        }
-
-        .version {
-            margin-top: auto;
-            color: var(--mc-text-muted);
-            font-size: 12px;
-            font-weight: 600;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .sidebar-btn {
-            width: 48px;
-            height: 48px;
-            background-color: var(--mc-bg-button);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--mc-gray-light);
-            font-size: 20px;
-            margin: 16px 0;
-            text-decoration: none;
-            transition: all 0.1s;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.1);
-        }
-
-        .sidebar-btn:hover {
-            background-color: var(--mc-green);
-            transform: translateY(-2px);
-        }
-
-        .sidebar-btn:active {
-            border-bottom: 4px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        /* 主内容区 */
-        .main-content {
-            flex: 1;
-            margin-left: 80px;
-            padding: 30px;
-            max-width: 1200px;
-        }
-
-        .page-header {
-            margin-bottom: 24px;
-            text-align: center;
-            border-bottom: 3px solid var(--mc-border);
-            padding-bottom: 16px;
-            background-color: rgba(0,0,0,0.2);
-            padding: 16px;
-            border: 3px solid var(--mc-border);
-            box-shadow: 0 4px 0 rgba(0,0,0,0.5);
-        }
-
-        .page-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--mc-gray-light);
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .page-title i {
-            color: var(--mc-green);
-            font-size: 28px;
-        }
-
-        /* Minecraft风格卡片 */
-        .glass-container {
-            background-color: rgba(33, 33, 33, 0.9);
-            border: 3px solid var(--mc-border);
-            box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
-            padding: 24px;
-            margin-bottom: 24px;
-            position: relative;
-        }
-
-        .glass-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
-            pointer-events: none;
-        }
-
-        /* 上传区域 - MC风格 */
-        .upload-section {
-            margin-bottom: 20px;
-        }
-
-        .upload-zone {
-            background-color: rgba(0,0,0,0.3);
-            border: 3px dashed var(--mc-bg-button);
-            border-radius: 0;
-            padding: 40px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            position: relative;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
-        }
-
-        .upload-zone:hover, .upload-zone.dragover {
-            border-color: var(--mc-green);
-            background-color: rgba(59, 133, 38, 0.1);
-            box-shadow: inset 0 0 30px rgba(59, 133, 38, 0.2);
-        }
-
-        .upload-zone.dragover {
-            border-style: solid;
-            background-color: rgba(59, 133, 38, 0.2);
-        }
-
-        .upload-icon-main {
-            width: 64px;
-            height: 64px;
-            background-color: var(--mc-bg-button);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            color: var(--mc-green);
-            font-size: 28px;
-            box-shadow: 0 4px 0 rgba(0,0,0,0.5);
-        }
-
-        .upload-title-main {
-            color: var(--mc-gray-light);
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .upload-subtitle-main {
-            color: var(--mc-text-muted);
-            font-size: 13px;
-        }
-
-        .upload-hint {
-            margin-top: 16px;
-            padding: 8px 16px;
-            background-color: rgba(59, 133, 38, 0.2);
-            border: 2px solid var(--mc-green);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--mc-green);
-            font-size: 12px;
-            font-weight: 600;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
-        }
-
-        /* 文件列表 */
-        .packs-list-container {
-            margin-top: 20px;
-        }
-
-        .section-subheader {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            color: var(--mc-gray-light);
-            font-size: 15px;
-            font-weight: 600;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .pack-count {
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            padding: 4px 12px;
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            font-size: 12px;
-            font-weight: 700;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .packs-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            min-height: 100px;
-        }
-
-        .pack-item {
-            background-color: var(--mc-bg-button);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            display: flex;
-            flex-direction: column;
-            cursor: move;
-            transition: all 0.1s;
-            position: relative;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-        }
-
-        .pack-item:hover {
-            border-color: var(--mc-green);
-        }
-
-        .pack-item.dragging {
-            opacity: 0.6;
-            border-color: var(--mc-green);
-        }
-
-        .pack-item.drag-over {
-            border-top: 4px solid var(--mc-green);
-            margin-top: 8px;
-        }
-
-        .pack-item.error {
-            border-color: var(--mc-red);
-        }
-
-        .pack-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-        }
-
-        .pack-handle {
-            color: var(--mc-text-muted);
-            font-size: 16px;
-            cursor: grab;
-            padding: 8px;
-            margin: -8px;
-        }
-
-        .pack-handle:active {
-            cursor: grabbing;
-            color: var(--mc-green);
-        }
-
-        .pack-number {
-            width: 32px;
-            height: 32px;
-            background-color: var(--mc-green);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 14px;
-            flex-shrink: 0;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .pack-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .pack-name {
-            color: var(--mc-gray-light);
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-shadow: 1px 1px 0 #000;
-        }
-
-        .pack-path {
-            color: var(--mc-text-muted);
-            font-size: 11px;
-            margin-bottom: 4px;
-        }
-
-        .pack-meta {
-            color: var(--mc-text-muted);
-            font-size: 11px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pack-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            background-color: rgba(59, 133, 38, 0.2);
-            color: var(--mc-green);
-            border: 1px solid var(--mc-green);
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .pack-status.error {
-            background-color: rgba(139, 58, 58, 0.2);
-            color: #ff6b6b;
-            border-color: var(--mc-red);
-        }
-
-        .pack-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .pack-btn {
-            width: 32px;
-            height: 32px;
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            background-color: var(--mc-bg-panel);
-            color: var(--mc-gray-light);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.1s;
-        }
-
-        .pack-btn:hover {
-            background-color: var(--mc-green);
-            transform: translateY(-1px);
-        }
-
-        .pack-btn:active {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        .pack-btn.delete:hover {
-            background-color: var(--mc-red);
-        }
-
-        .pack-btn.expand {
-            width: auto;
-            padding: 0 12px;
-            font-size: 12px;
-            gap: 4px;
-        }
-
-        .pack-btn.expand:hover {
-            background-color: var(--mc-green);
-        }
-
-        /* 皮肤列表展开区域 */
-        .skins-expandable {
-            border-top: 2px solid var(--mc-border);
-            background-color: rgba(0,0,0,0.3);
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
-
-        .skins-expandable.expanded {
-            max-height: 2000px;
-            overflow-y: auto;
-        }
-
-        .skins-list {
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .skin-item {
-            background-color: var(--mc-bg-panel);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            padding: 10px 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.1s;
-        }
-
-        .skin-item:hover {
-            border-color: var(--mc-green);
-            transform: translateX(4px);
-        }
-
-        .skin-index {
-            width: 24px;
-            height: 24px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--mc-text-muted);
-            flex-shrink: 0;
-        }
-
-        .skin-details {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .skin-name {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--mc-gray-light);
-            text-shadow: 1px 1px 0 #000;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .skin-geometry {
-            font-size: 11px;
-            color: var(--mc-text-muted);
-            font-family: 'Consolas', monospace;
-        }
-
-        .skin-texture {
-            font-size: 11px;
-            color: var(--mc-green);
-        }
-
-        .skin-animations {
-            font-size: 10px;
-            color: var(--mc-text-muted);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 2px;
-        }
-
-        .anim-tag {
-            background-color: rgba(59, 133, 38, 0.2);
-            padding: 2px 6px;
-            border: 1px solid rgba(59, 133, 38, 0.5);
-            border-radius: 2px;
-        }
-
-        .skin-flags {
-            display: flex;
-            gap: 6px;
-            margin-top: 4px;
-        }
-
-        .flag-tag {
-            font-size: 10px;
-            padding: 2px 6px;
-            background-color: var(--mc-bg-button);
-            border: 1px solid var(--mc-border);
-            color: var(--mc-text-muted);
-        }
-
-        .flag-tag.active {
-            background-color: rgba(59, 133, 38, 0.3);
-            color: var(--mc-green);
-            border-color: var(--mc-green);
-        }
-
-        .skin-delete-btn {
-            width: 28px;
-            height: 28px;
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            background-color: var(--mc-bg-button);
-            color: var(--mc-gray-light);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.1s;
-            flex-shrink: 0;
-        }
-
-        .skin-delete-btn:hover {
-            background-color: var(--mc-red);
-            transform: translateY(-1px);
-        }
-
-        .skin-delete-btn:active {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        .skin-delete-btn:disabled {
-            background-color: var(--mc-bg-dark);
-            color: var(--mc-text-muted);
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-
-        .skin-delete-btn:disabled:hover {
-            background-color: var(--mc-bg-dark);
-        }
-
-        /* 多选模式相关样式 */
-        .skins-list-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 12px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            margin-bottom: 8px;
-        }
-
-        .skins-list-header-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--mc-text-muted);
-            font-size: 12px;
-            font-weight: 600;
-            text-shadow: 1px 1px 0 #000;
-        }
-
-        .btn-multi-delete {
-            padding: 6px 14px;
-            background-color: var(--mc-red);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.1s;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .btn-multi-delete:hover:not(:disabled) {
-            background-color: var(--mc-red-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-multi-delete:active:not(:disabled) {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        .btn-multi-delete:disabled {
-            background-color: var(--mc-bg-dark);
-            color: var(--mc-text-muted);
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-
-        .btn-toggle-multi {
-            padding: 6px 14px;
-            background-color: var(--mc-bg-panel);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.1s;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .btn-toggle-multi:hover {
-            background-color: var(--mc-green);
-            transform: translateY(-1px);
-        }
-
-        .btn-toggle-multi.active {
-            background-color: var(--mc-green);
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        .btn-invert-selection {
-            padding: 6px 14px;
-            background-color: var(--mc-bg-panel);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            color: var(--mc-gray-light);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.1s;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .btn-invert-selection:hover {
-            background-color: var(--mc-green);
-            transform: translateY(-1px);
-        }
-
-        .btn-invert-selection:active {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        .skin-item.multi-selected {
-            background-color: rgba(59, 133, 38, 0.2);
-            border-color: var(--mc-green);
-        }
-
-        .skin-item .skin-checkbox-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            flex-shrink: 0;
-        }
-
-        .skin-checkbox {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: var(--mc-green);
-        }
-
-        /* 查看模型按钮 */
-        .skin-view-btn {
-            width: 28px;
-            height: 28px;
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.1s;
-            flex-shrink: 0;
-            margin-right: 8px;
-        }
-
-        .skin-view-btn:hover {
-            background-color: var(--mc-green-hover);
-            transform: translateY(-1px);
-        }
-
-        .skin-view-btn:active {
-            border-bottom: 2px solid var(--mc-border);
-            transform: translateY(2px);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px;
-            color: var(--mc-text-muted);
-            font-size: 14px;
-            background-color: rgba(0,0,0,0.2);
-            border: 3px dashed var(--mc-bg-button);
-        }
-
-        /* 分段按钮组 - MC风格 */
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            color: var(--mc-gray-light);
-            font-size: 16px;
-            font-weight: 600;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .section-header i {
-            color: var(--mc-green);
-        }
-
-        .preset-pills {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
-        }
-
-        .preset-pill {
-            padding: 10px 20px;
-            background-color: var(--mc-bg-button);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--mc-gray-light);
-            cursor: pointer;
-            transition: all 0.1s;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-            text-shadow: 1px 1px 0 #000;
-        }
-
-        .preset-pill:hover {
-            background-color: #4a4a4a;
-            transform: translateY(-1px);
-        }
-
-        .preset-pill.active {
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            border-bottom: 4px solid var(--mc-border);
-            transform: translateY(2px);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .preset-hint {
-            font-size: 12px;
-            color: var(--mc-text-muted);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding-top: 12px;
-            border-top: 2px solid var(--mc-bg-button);
-        }
-
-        /* 选项网格 */
-        .options-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            background-color: rgba(0,0,0,0.2);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .option-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px;
-            background-color: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-            transition: all 0.1s;
-        }
-
-        .option-item:hover {
-            transform: translateX(2px);
-            border-color: var(--mc-green);
-        }
-
-        .option-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--mc-gray-light);
-            font-size: 13px;
-            font-weight: 600;
-            text-shadow: 1px 1px 0 #000;
-        }
-
-        .option-label i {
-            color: var(--mc-green);
-            width: 20px;
-            text-align: center;
-        }
-
-        /* MC风格开关 */
-        .toggle-switch {
-            position: relative;
-            width: 44px;
-            height: 24px;
-            cursor: pointer;
-        }
-
-        .toggle-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .slider {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: var(--mc-bg-dark);
-            border: 2px solid var(--mc-border);
-            transition: .2s;
-        }
-
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 16px;
-            width: 16px;
-            left: 2px;
-            bottom: 2px;
-            background-color: var(--mc-text-muted);
-            border: 2px solid var(--mc-border);
-            transition: .2s;
-            box-shadow: 0 2px 0 rgba(0,0,0,0.5);
-        }
-
-        input:checked + .slider {
-            background-color: var(--mc-green);
-        }
-
-        input:checked + .slider:before {
-            transform: translateX(20px);
-            background-color: var(--mc-gray-light);
-        }
-
-        /* 合并按钮 - MC风格大按钮 */
-        .btn-merge {
-            width: 100%;
-            padding: 16px;
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.1s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.1);
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .btn-merge:hover:not(:disabled) {
-            background-color: var(--mc-green-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-merge:active:not(:disabled) {
-            border-bottom: 3px solid var(--mc-border);
-            transform: translateY(4px);
-        }
-
-        .btn-merge:disabled {
-            background-color: var(--mc-bg-button);
-            color: var(--mc-text-muted);
-            cursor: not-allowed;
-            border-bottom: 4px solid var(--mc-border);
-        }
-
-        /* 进度条 */
-        .progress-container {
-            background-color: rgba(0,0,0,0.3);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            padding: 20px;
-            margin-bottom: 20px;
-            display: none;
-        }
-
-        .progress-bar-bg {
-            height: 20px;
-            background-color: var(--mc-bg-dark);
-            border: 2px solid var(--mc-border);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
-            margin-bottom: 12px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background-color: var(--mc-green);
-            width: 0%;
-            transition: width 0.3s;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.2);
-            position: relative;
-        }
-
-        .progress-fill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: repeating-linear-gradient(
-                90deg,
-                transparent,
-                transparent 10px,
-                rgba(0,0,0,0.1) 10px,
-                rgba(0,0,0,0.1) 20px
-            );
-            animation: slide 1s linear infinite;
-        }
-
-        @keyframes slide {
-            0% { transform: translateX(-20px); }
-            100% { transform: translateX(0); }
-        }
-
-        .progress-text {
-            color: var(--mc-gray-light);
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-shadow: 1px 1px 0 #000;
-        }
-
-        .progress-text i {
-            animation: spin 1s linear infinite;
-            color: var(--mc-green);
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* 结果区域 */
-        .result-container {
-            background-color: rgba(59, 133, 38, 0.1);
-            border: 3px solid var(--mc-green);
-            border-bottom: 6px solid var(--mc-border);
-            padding: 24px;
-            text-align: center;
-            display: none;
-            margin-bottom: 20px;
-        }
-
-        .result-icon {
-            width: 56px;
-            height: 56px;
-            background-color: var(--mc-green);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--mc-gray-light);
-            font-size: 24px;
-            margin-bottom: 12px;
-            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
-        }
-
-        .result-title {
-            color: var(--mc-gray-light);
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .btn-download {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 28px;
-            background-color: var(--mc-green);
-            color: var(--mc-gray-light);
-            text-decoration: none;
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.1s;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
-        }
-
-        .btn-download:hover {
-            background-color: var(--mc-green-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-download:active {
-            border-bottom: 3px solid var(--mc-border);
-            transform: translateY(4px);
-        }
-
-        /* 日志区域 */
-        .log-container {
-            background-color: rgba(0,0,0,0.5);
-            border: 3px solid var(--mc-border);
-            border-bottom: 6px solid var(--mc-border);
-            padding: 16px;
-            max-height: 300px;
-            overflow-y: auto;
-            font-family: 'Consolas', 'Monaco', monospace;
-        }
-
-        .log-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--mc-green);
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--mc-bg-button);
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
-            position: sticky;
-            top: 0;
-            background-color: rgba(0,0,0,0.8);
-            z-index: 10;
-        }
-
-        .log-content {
-            font-size: 12px;
-            line-height: 1.6;
-            color: var(--mc-gray-light);
-        }
-
-        .log-content div {
-            padding: 2px 0;
-            border-left: 2px solid var(--mc-green);
-            padding-left: 8px;
-            margin-bottom: 4px;
-        }
-
-        .log-content div::before {
-            content: '>';
-            color: var(--mc-green);
-            margin-right: 6px;
-            font-weight: bold;
-        }
-
-        /* 模型预览内联区域 */
-        .model-viewer-inline {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            border-top: 2px solid var(--mc-border);
-            background-color: rgba(0,0,0,0.3);
-        }
-
-        .model-viewer-inline.expanded {
-            max-height: 500px;
-            overflow: visible;
-        }
-
-        .model-viewer-inline-content {
-            padding: 16px;
-        }
-
-        .model-viewer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            color: var(--mc-gray-light);
-            font-size: 14px;
-            font-weight: 600;
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .model-viewer-header i {
-            color: var(--mc-green);
-        }
-
-        .model-viewer-canvas {
-            height: 300px;
-            background: #1a1a2e;
-            position: relative;
-            overflow: hidden;
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-        }
-
-        /* 滚动条 - MC风格 */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--mc-bg-dark);
-            border: 2px solid var(--mc-border);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--mc-bg-button);
-            border: 2px solid var(--mc-border);
-            border-bottom: 4px solid var(--mc-border);
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--mc-green);
-        }
-
-        /* 响应式 */
-        @media (max-width: 1024px) {
-            .options-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 56px;
-            }
-            .logo {
-                width: 36px;
-                height: 36px;
-            }
-            .main-content {
-                margin-left: 56px;
-                padding: 20px;
-            }
-            .options-grid {
-                grid-template-columns: 1fr;
-            }
-            .upload-zone {
-                padding: 30px 20px;
-            }
-            .model-viewer-canvas {
-                height: 250px;
-            }
-        }
-
-        /* 移动端适配 - 手机竖屏 */
-        @media (max-width: 600px) {
-            .sidebar {
-                display: none;
-            }
-            .main-content {
-                margin-left: 0;
-                padding: 12px;
-                padding-bottom: 80px;
-            }
-            .page-header {
-                padding: 12px;
-            }
-            .page-title {
-                font-size: 18px;
-            }
-            .glass-container {
-                padding: 16px;
-                margin-bottom: 16px;
-            }
-            .section-header {
-                font-size: 14px;
-                margin-bottom: 12px;
-            }
-            .upload-zone {
-                padding: 24px 16px;
-            }
-            .upload-icon-main {
-                width: 48px;
-                height: 48px;
-                font-size: 22px;
-            }
-            .upload-title-main {
-                font-size: 15px;
-            }
-            .upload-subtitle-main {
-                font-size: 12px;
-            }
-            
-            /* 预设按钮优化 - 两列布局 */
-            .preset-pills {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 8px;
-            }
-            .preset-pill {
-                padding: 12px 8px;
-                font-size: 12px;
-                text-align: center;
-            }
-            .preset-pill.active {
-                border-bottom-width: 4px;
-            }
-            .preset-hint {
-                font-size: 11px;
-                flex-wrap: wrap;
-            }
-            
-            /* 选项网格 - 单列紧凑布局 */
-            .options-grid {
-                grid-template-columns: 1fr;
-                gap: 8px;
-                padding: 12px;
-            }
-            .option-item {
-                padding: 10px 12px;
-            }
-            .option-label {
-                font-size: 12px;
-            }
-            .option-label i {
-                display: none;
-            }
-            .toggle-switch {
-                width: 40px;
-                height: 22px;
-            }
-            .slider:before {
-                height: 14px;
-                width: 14px;
-            }
-            input:checked + .slider:before {
-                transform: translateX(18px);
-            }
-            
-            /* 合并按钮 */
-            .btn-merge {
-                padding: 14px;
-                font-size: 14px;
-            }
-            
-            /* 包列表项 */
-            .pack-header {
-                padding: 10px 12px;
-                gap: 10px;
-            }
-            .pack-number {
-                width: 28px;
-                height: 28px;
-                font-size: 12px;
-            }
-            .pack-name {
-                font-size: 13px;
-            }
-            .pack-meta {
-                font-size: 10px;
-                flex-wrap: wrap;
-            }
-            .pack-actions {
-                gap: 6px;
-            }
-            .pack-btn {
-                width: 28px;
-                height: 28px;
-            }
-            
-            /* 皮肤列表项 */
-            .skin-item {
-                padding: 8px 10px;
-            }
-            .skin-name {
-                font-size: 12px;
-            }
-            .skin-geometry, .skin-texture {
-                font-size: 10px;
-            }
-            .skin-view-btn, .skin-delete-btn {
-                width: 24px;
-                height: 24px;
-                font-size: 11px;
-            }
-            
-            /* 进度条 */
-            .progress-container {
-                padding: 16px;
-            }
-            .progress-bar-bg {
-                height: 16px;
-            }
-            .progress-text {
-                font-size: 12px;
-            }
-            
-            /* 结果区域 */
-            .result-icon {
-                width: 44px;
-                height: 44px;
-                font-size: 20px;
-            }
-            .result-title {
-                font-size: 16px;
-            }
-            .btn-download {
-                padding: 12px 20px;
-                font-size: 13px;
-            }
-            
-            /* 日志区域 */
-            .log-container {
-                padding: 12px;
-                max-height: 200px;
-            }
-            .log-header {
-                font-size: 12px;
-            }
-            .log-content {
-                font-size: 11px;
-            }
-            
-            /* 皮肤展开区域 */
-            .skins-list-header {
-                flex-wrap: wrap;
-                gap: 8px;
-                padding: 8px 10px;
-            }
-            .skins-list-header-left {
-                font-size: 11px;
-            }
-            .btn-multi-delete, .btn-toggle-multi {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-        }
-
-        /* 超窄屏幕适配 */
-        @media (max-width: 400px) {
-            .main-content {
-                padding: 10px;
-                padding-bottom: 70px;
-            }
-            .page-title {
-                font-size: 16px;
-            }
-            .preset-pills {
-                grid-template-columns: 1fr;
-            }
-            .preset-pill {
-                padding: 10px 8px;
-            }
-            .glass-container {
-                padding: 12px;
-            }
-            .upload-zone {
-                padding: 20px 12px;
-            }
-            .upload-icon-main {
-                width: 40px;
-                height: 40px;
-                font-size: 18px;
-            }
-            .upload-title-main {
-                font-size: 14px;
-            }
-            .option-item {
-                padding: 8px 10px;
-            }
-            .option-label {
-                font-size: 11px;
-            }
-            .btn-merge {
-                padding: 12px;
-                font-size: 13px;
-            }
-        }
-    </style>
-    <script src="./js/jszip.min.js"></script>
-            <script src="./js/FileSaver.min.js"></script>
-            <script src="./js/encryption.js"></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <title>Minecraft 4D 皮肤包合并工具</title>
     <link rel="stylesheet" href="./fonts/fonts.css">
-    <link rel="stylesheet" href="./styles/index.css">
-    <link rel="stylesheet" href="./styles/replica.css">
-    <link rel="stylesheet" href="./styles/skin-vx.css">
+    <link rel="stylesheet" href="./styles/replica.css?v=nav1">
+    <link rel="stylesheet" href="./styles/tools.css?v=nav1">
+    <script src="./js/jszip.min.js"></script>
+    <script src="./js/FileSaver.min.js"></script>
+    <script src="./js/encryption.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
-
 <body>
-    <aside class="sidebar">
-        <div class="logo">
-            <i class="fas fa-layer-group"></i>
+    <header class="site-header">
+        <div class="wrap masthead">
+            <div class="brand">
+                <svg viewBox="0 0 36 36" width="38" height="38" fill="none" aria-hidden="true">
+                    <path fill="#a9df79" d="M2 9 18 2l16 7-16 7z"/>
+                    <path fill="#eaa854" d="M2 9v18l16 7 16-7V9l-16 7z"/>
+                    <path fill="#a5613e" d="M18 16v18l16-7V9z"/>
+                    <path fill="#5bc684" d="M2 9v9l5 2v-3l5 2v5l6 3V16z"/>
+                    <path fill="#208460" d="M18 16v11l5-2v-4l6-3v3l5-2V9z"/>
+                    <path stroke="#24332b" stroke-width="2.2" stroke-linejoin="round" d="M2 9 18 2l16 7v18l-16 7-16-7zM2 9l16 7 16-7M18 16v18"/>
+                    <path fill="#f0ffb4" d="m9 9 9-4 4 2-9 4z"/>
+                </svg>
+                方块工具箱
+            </div>
+            <nav class="tool-nav" aria-label="皮肤工具">
+                <a href="./index.html" aria-current="page"><i class="icon layers" aria-hidden="true"></i>合并工具</a>
+                <a href="./skinstudio/index.html"><i class="icon brush" aria-hidden="true"></i>皮肤工作室</a>
+                <a href="./littleskinpacker/index.html"><i class="icon shirt" aria-hidden="true"></i>皮肤打包</a>
+                <a href="./uvfixer/index.html"><i class="icon grid" aria-hidden="true"></i>UV 修复</a>
+            </nav>
         </div>
-        <a href="skinstudio/index.html" class="sidebar-btn" title="打开 SkinStudio">
-            <i class="fas fa-palette"></i>
-        </a>
-        <a href="littleskinpacker/index.html" class="sidebar-btn" title="打开 LittleSkinPacker">
-            <i class="fas fa-tshirt"></i>
-        </a>
-        <div class="version">v3.0</div>
-    </aside>
-
-    <main class="main-content">
-        <div class="page-header">
-            <h1 class="page-title">
-                <i class="fas fa-layer-group"></i>
-                Minecraft 4D皮肤包合并工具
-            </h1>
+    </header>
+    <main class="wrap">
+        <div class="title-row">
+            <h1>4D 皮肤包合并</h1>
+            <span class="privacy"><i class="icon shield" aria-hidden="true"></i>文件仅在本地处理</span>
         </div>
-
-        <!-- 上传区域 -->
-        <div class="merge-layout">
-            <div class="merge-main">
-              <div class="glass-container merge-main-card">
-            <div class="upload-section">
-                <div class="upload-zone" id="uploadZone">
-                    <div class="upload-icon-main">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                    </div>
-                    <div class="upload-title-main">点击或拖拽上传皮肤包</div>
-                    <div class="upload-subtitle-main">支持多选ZIP文件，可多次添加</div>
-                    <div class="upload-hint">
-                        <i class="fas fa-lightbulb"></i>
-                        <span>自动识别多级文件夹结构</span>
-                    </div>
-                    <input type="file" id="fileInput" style="display: none;" accept=".zip" multiple>
+        <div class="workspace">
+            <section class="sheet merge-files">
+                <div class="section-title"><h2><span class="step">01</span>添加皮肤包</h2><span id="packCount" class="count" aria-live="polite">0 个</span></div>
+                <button type="button" class="dropzone" id="uploadZone">
+                    <svg class="art" viewBox="0 0 72 48" shape-rendering="crispEdges" aria-hidden="true">
+                        <path fill="#c7dfcd" d="M11 42h50v2h-6v2H17v-2h-6z"/>
+                        <path fill="#283630" d="M19 14h34v2h2v14H17V16h2z"/>
+                        <path fill="#b56736" d="M19 16h34v12H19z"/>
+                        <path fill="#ffd269" d="M20 16h32v2H20zM19 18h2v7h-2zM51 18h2v7h-2z"/>
+                        <path fill="#53382a" d="M22 19h28v8H22z"/>
+                        <path fill="#fcac40" d="M22 24h6v-2h3v2h14v-2h3v2h3v4H22z"/>
+                        <path fill="#27342f" fill-rule="evenodd" d="M33 2h6v3h3v3h3v3h3v6h-6v8H30v-8h-6v-6h3V8h3V5h3z"/>
+                        <path fill="#3dc281" d="M35 4h2v3h3v3h3v3h3v2h-6v8h-8v-8h-6v-2h3v-3h3V7h3z"/>
+                        <path fill="#abf7a9" d="M35 4h2v3h-2v3h-3v3h-3v2h-3v-2h3v-3h3V7h3zM32 15h2v7h-2z"/>
+                        <path fill="#21865a" d="M38 15h2v8h-2zM40 13h6v2h-6z"/>
+                        <path fill="#283630" d="M15 26h42v6h-2v10h-2v2H19v-2h-2V32h-2z"/>
+                        <path fill="#f2a643" d="M17 28h38v2H17zM19 32h34v10H19z"/>
+                        <path fill="#ab5727" d="M19 35h34v1H19zM19 40h34v2H19zM22 31h2v10h-2zM48 31h2v10h-2z"/>
+                        <path fill="#ffda78" d="M19 32h2v8h-2zM25 32h6v1h-6zM25 37h4v1h-4zM40 37h6v1h-6zM18 28h10v1H18z"/>
+                        <path fill="#303830" d="M31 28h10v10H31z"/><path fill="#ffc53e" d="M33 30h6v6h-6z"/><path fill="#fff5ac" d="M33 30h6v2h-6z"/><path fill="#5d4123" d="M35 32h2v3h-2z"/>
+                        <path fill="#e6a31c" d="M9 16h2v3h3v2h-3v3H9v-3H6v-2h3zM58 6h2v3h3v2h-3v3h-2v-3h-3V9h3zM64 30h2v2h-2z"/>
+                        <path fill="#59a178" d="M17 6h3v3h-3zM7 34h3v3H7zM62 21h3v3h-3z"/>
+                    </svg>
+                    <span class="choose"><i class="icon plus"></i>选择皮肤包</span>
+                    <span class="tip">或拖入 ZIP 文件，支持多选和多级文件夹</span>
+                </button>
+                <input type="file" id="fileInput" accept=".zip" multiple hidden>
+                <p class="notice" id="fileNotice" role="status"></p>
+                <div id="packsListContainer" style="display:none">
+                    <p class="tip">按列表顺序合并，可拖动或使用箭头调整。</p>
+                    <div id="packsList"></div>
                 </div>
-            </div>
-
-            <!-- 已上传列表 -->
-            <div class="packs-list-container" id="packsListContainer" style="display: none;">
-                <div class="section-subheader">
-                    <span>已上传的皮肤包 <span style="color: #888; font-size: 13px; font-weight: normal;">（拖拽可调整合并顺序，点击展开查看皮肤列表）</span></span>
-                    <span class="pack-count" id="packCount">0 个</span>
+                <details class="log-fold">
+                    <summary><i class="icon terminal"></i>处理日志<span id="logCount" class="count">0</span></summary>
+                    <div id="log" tabindex="0"><div id="logContent"></div></div>
+                </details>
+            </section>
+            <section class="sheet settings">
+                <div class="section-title"><h2><span class="step">02</span>处理设置</h2></div>
+                <div class="preset-label">快捷预设<span class="tip">可多选</span></div>
+                <div class="preset-pills">
+                    <button class="preset-pill" data-preset="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#98d9b3" d="m2 7 10-5 10 5v10l-10 5-10-5z"/><path fill="#48af80" d="M12 12v10l10-5V7z"/><path d="m2 7 10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 5l10 5v4"/></svg>皮肤/模型兼容</button>
+                    <button class="preset-pill" data-preset="2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9ec5ff" d="m9 15-5-1-2-4 7-1 7-6 6-1-1 7-6 6-2 7-3-2z"/><path fill="#fff" d="M14 7h3v3h-3z"/><path d="m2 22 5-5M8 10l6 6"/></svg>启动器适配</button>
+                    <button class="preset-pill" data-preset="3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f7b3a1" d="M2 3h11l10 10-10 9L2 12z"/><path fill="#fff" d="M6 7h3v3H6z"/></svg>皮肤名简化</button>
+                    <button class="preset-pill" data-preset="4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffce5c" d="m12 1 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/></svg>小白全能版</button>
                 </div>
-                <div class="packs-list" id="packsList"></div>
-            </div>
-
-            <div class="empty-state" id="emptyState">
-                <i class="fas fa-box-open" style="font-size: 32px; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
-                <div>暂无皮肤包，请上传文件</div>
-            </div>
-
-            <div class="merge-action-area">
-              <button class="btn-merge" id="mergeBtn" disabled>
-                  <i class="fas fa-code-branch"></i>
-                  <span id="mergeBtnText">开始合并皮肤包</span>
-              </button>
-
-              <div class="progress-container" id="progressContainer">
-                  <div class="progress-bar-bg">
-                      <div class="progress-fill" id="progressFill"></div>
-                  </div>
-                  <div class="progress-text" id="progressText">
-                      <i class="fas fa-spinner"></i>
-                      准备合并...
-                  </div>
-              </div>
-
-              <div class="result-container" id="resultContainer">
-                  <div class="result-icon">
-                      <i class="fas fa-check"></i>
-                  </div>
-                  <div class="result-title">合并成功！</div>
-                  <button class="btn-download" id="downloadBtn">
-                      <i class="fas fa-download"></i>
-                      下载合并后的皮肤包
-                  </button>
-              </div>
-
-              <div class="glass-container merge-log-card">
-                  <div class="log-container" id="log">
-                      <div class="log-header">
-                          <i class="fas fa-terminal"></i>
-                          <span>处理日志</span>
-                      </div>
-                      <div class="log-content" id="logContent"></div>
-                  </div>
-              </div>
-            </div>
+                <details class="advanced">
+                    <summary><i class="icon sliders"></i>高级设置<span class="tip" id="optionCount"></span></summary>
+                    <div class="options-grid">
+                        <label>重名模型兼容<input type="checkbox" id="compatibleRenameModel"></label>
+                        <label>命名简化<input type="checkbox" id="simplifyNaming"></label>
+                        <label>替换 UUID<input type="checkbox" id="replaceUuid"></label>
+                        <label>隐藏盔甲<input type="checkbox" id="addHideArmor"></label>
+                        <label>国外作者皮肤包适配<input type="checkbox" id="fixComments"></label>
+                        <label>输出为 MCPACK<input type="checkbox" id="outputMcpack"></label>
+                        <label>法线重算<input type="checkbox" id="recalculateNormals"></label>
+                    </div>
+                </details>
+                <label class="encrypt"><i class="icon lock"></i>皮肤包加密<input type="checkbox" id="enableEncryption" aria-controls="encryption-settings"></label>
+                <div id="encryption-settings" style="display:none">
+                    <label for="manifestEditor">加密用 manifest.json</label>
+                    <textarea id="manifestEditor" rows="7" spellcheck="false"></textarea>
+                    <button id="resetManifestBtn">重置为默认</button>
+                    <p class="tip">仅添加一个皮肤包且未启用其他处理选项时，只执行加密。</p>
+                </div>
+                <div class="merge-action-area">
+                    <button class="primary" id="mergeBtn" disabled><i class="icon layers"></i><span id="mergeBtnText">开始合并</span></button>
+                    <div id="progressContainer" role="status" style="display:none">
+                        <div class="progress-track"><div id="progressFill"></div></div>
+                        <div id="progressText"></div>
+                    </div>
+                    <div id="resultContainer" style="display:none">
+                        <button class="primary" id="downloadBtn"><i class="icon download"></i>下载皮肤包</button>
+                    </div>
+                </div>
+            </section>
         </div>
-
-        <!-- 预设配置 -->
-            </div>
-
-            <aside class="merge-side">
-                <div class="glass-container merge-side-card">
-            <div class="section-header">
-                <i class="fas fa-magic"></i>
-                <span>配置预设</span>
-            </div>
-            <div class="preset-pills">
-                <button class="preset-pill" data-preset="1">皮肤/模型兼容</button>
-                <button class="preset-pill" data-preset="2">启动器适配</button>
-                <button class="preset-pill" data-preset="3">皮肤名简化</button>
-                <button class="preset-pill" data-preset="4">小白全能版</button>
-            </div>
-            <div class="preset-hint">
-                <i class="fas fa-info-circle"></i>
-                <span>点击预设可快速配置常用选项组合，可与手动设置叠加使用</span>
-            </div>
-        </div>
-
-        <!-- 选项区域 -->
-                <div class="glass-container merge-side-card">
-            <div class="section-header" style="margin-top: -8px;">
-                <i class="fas fa-sliders-h"></i>
-                <span>高级设置</span>
-            </div>
-            <div class="options-grid">
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-clone"></i>
-                        <span>重名模型兼容</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="compatibleRenameModel">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-font"></i>
-                        <span>命名简化</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="simplifyNaming">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-fingerprint"></i>
-                        <span>UUID替换</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="replaceUuid">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-tshirt"></i>
-                        <span>隐藏盔甲</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="addHideArmor">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-globe"></i>
-                        <span>国外作者皮肤包适配</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="fixComments">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-box-open"></i>
-                        <span>输出为mcpack</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="outputMcpack">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-arrow-right"></i>
-                        <span>法线重算</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="recalculateNormals">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-            </div>
-        </div>
-
-        <!-- 皮肤包加密区域 -->
-                <div class="glass-container merge-side-card">
-            <div class="section-header" style="margin-top: -8px;">
-                <i class="fas fa-lock"></i>
-                <span>皮肤包加密</span>
-            </div>
-            <div class="options-grid">
-                <div class="option-item">
-                    <div class="option-label">
-                        <i class="fas fa-shield-alt"></i>
-                        <span>启用皮肤包加密</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="enableEncryption">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-            </div>
-            
-            <div id="encryption-settings" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--mc-bg-button);">
-                <div style="margin-bottom: 16px;">
-                    <div class="section-header" style="font-size: 14px; margin-bottom: 12px;">
-                        <i class="fas fa-file-code"></i>
-                        <span>manifest.json (加密用)</span>
-                    </div>
-                    <textarea id="manifestEditor" rows="8" style="width: 100%; padding: 12px; background-color: var(--mc-bg-dark); border: 2px solid var(--mc-border); border-bottom: 4px solid var(--mc-border); color: var(--mc-gray-light); font-family: 'Consolas', monospace; font-size: 12px; resize: vertical; min-height: 150px;"></textarea>
-                    <div style="display: flex; gap: 8px; margin-top: 12px;">
-                        <button class="pack-btn expand" id="resetManifestBtn" style="flex: 1; padding: 10px;">
-                            <i class="fas fa-undo"></i>
-                            <span>重置为默认</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="preset-hint">
-                    <i class="fas fa-info-circle"></i>
-                    <span>启用加密后，处理好的皮肤包将进行二次加密处理。单独启用加密而不启用其他选项时，仅执行加密操作。</span>
-                </div>
-            </div>
-        </div>
-
-            </aside>
-
-        </div>
-
     </main>
-
-    
 
     <script>
         (() => {
@@ -1713,7 +146,7 @@
                 fileInput: document.getElementById('fileInput'),
                 packsListContainer: document.getElementById('packsListContainer'),
                 packsList: document.getElementById('packsList'),
-                emptyState: document.getElementById('emptyState'),
+                fileNotice: document.getElementById('fileNotice'),
                 packCount: document.getElementById('packCount'),
                 mergeBtn: document.getElementById('mergeBtn'),
                 mergeBtnText: document.getElementById('mergeBtnText'),
@@ -1742,6 +175,8 @@
             const ENCRYPTION_OFFICIAL_KEY = "s5s5ejuDru4uchuF2drUFuthaspAbepE";
 
             // 工具函数
+            const escapeText = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
             const utils = {
                 generateUUID: () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
                     const r = Math.random() * 16 | 0;
@@ -1897,7 +332,7 @@
 
                 updateProgress: (percent, text) => {
                     elements.progressFill.style.width = `${percent}%`;
-                    elements.progressText.innerHTML = `<i class="fas fa-spinner"></i> ${text}`;
+                    elements.progressText.textContent = text;
                 },
 
                 removeNormalsFromGeometry: (geometry) => {
@@ -1931,6 +366,7 @@
                     const div = document.createElement('div');
                     div.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
                     elements.logContent.appendChild(div);
+                    document.getElementById('logCount').textContent = elements.logContent.childElementCount;
                     elements.log.scrollTop = elements.log.scrollHeight;
                 },
                 clear: () => {
@@ -2822,19 +1258,13 @@ logger.add(`❌ 预览失败: ${err.message}`);
                 packsList() {
                     const { skinPacks } = state;
                     
-                    if (skinPacks.length === 0) {
-                        elements.packsListContainer.style.display = 'none';
-                        elements.emptyState.style.display = 'block';
-                        return;
-                    }
-
-                    elements.packsListContainer.style.display = 'block';
-                    elements.emptyState.style.display = 'none';
-elements.packCount.textContent = `${skinPacks.length} 个`;
-
+                    elements.packCount.textContent = `${skinPacks.length} 个`;
+                    elements.packsListContainer.style.display = skinPacks.length ? 'block' : 'none';
+                    elements.uploadZone.classList.toggle('compact', skinPacks.length > 0);
+                    this.resetResult();
                     elements.packsList.innerHTML = skinPacks.map((pack, index) => this.createPackItem(pack, index)).join('');
                     this.attachDragEvents();
-                    this.attachExpandEvents();
+                    this.updateUI();
                 },
 
                 createPackItem(pack, index) {
@@ -2855,49 +1285,31 @@ elements.packCount.textContent = `${skinPacks.length} 个`;
                     return `
                         <div class="pack-item ${isError ? 'error' : ''}" data-index="${index}" draggable="${!isError}" data-id="${pack.id}">
                             <div class="pack-header">
-                                <div class="pack-handle" style="${isError ? 'opacity: 0.3; cursor: not-allowed;' : ''}">
-                                    <i class="fas fa-grip-vertical"></i>
-                                </div>
-                                <div class="pack-number">${index + 1}</div>
+                                <span class="pack-number">${index + 1}</span>
                                 <div class="pack-info">
-                                    <div class="pack-name">${pack.fileName}</div>
-                                    ${pack.rootPath ? `<div class="pack-path"><i class="fas fa-folder-open"></i> ${pack.rootPath}</div>` : ''}
-                                    <div class="pack-meta">
-                                        ${isReady
-? `<span class="pack-status"><i class="fas fa-check-circle"></i> ${pack.skinCount} 个皮肤</span>`
-                                            : isError
-? `<span class="pack-status error"><i class="fas fa-exclamation-circle"></i> ${pack.errorMsg || '加载失败'}</span>`
-: `<span class="pack-status" style="background: rgba(59, 133, 38, 0.1); color: #3b8526;"><i class="fas fa-spinner fa-spin"></i> 读取中...</span>`
-                                        }
-                                    </div>
+                                    <div class="pack-name">${escapeText(pack.fileName)}</div>
+                                    ${pack.rootPath ? `<div class="pack-path">${escapeText(pack.rootPath)}</div>` : ""}
+                                    <div class="pack-status">${isReady ? `${pack.skinCount} 个皮肤` : isError ? escapeText(pack.errorMsg || "加载失败") : "读取中…"}</div>
                                 </div>
                                 <div class="pack-actions">
                                     ${isReady ? `
-<button class="pack-btn expand" onclick="window.togglePackExpand('${pack.id}')" title="展开/收起皮肤列表">
-                                            <i class="fas fa-list"></i>
-<span>查看</span>
-                                        </button>
-                                    ` : ''}
-<button class="pack-btn delete" onclick="window.removePack('${pack.id}')" title="删除整个皮肤包">
-                                        <i class="fas fa-trash-alt"></i>
-                                    </button>
+                                        <button class="pack-btn expand" onclick="window.togglePackExpand('${pack.id}')" aria-expanded="false" aria-controls="skins-expand-${pack.id}">查看</button>
+                                        <button title="上移" onclick="window.movePack(${index}, -1)" ${index === 0 ? "disabled" : ""}><i class="icon up"></i></button>
+                                        <button title="下移" onclick="window.movePack(${index}, 1)" ${index === state.skinPacks.length - 1 ? "disabled" : ""}><i class="icon down"></i></button>
+                                    ` : ""}
+                                    <button class="delete" onclick="window.removePack('${pack.id}')" title="移除皮肤包"><i class="icon trash"></i></button>
                                 </div>
                             </div>
                             ${isReady ? `
                                 <div class="skins-expandable" id="skins-expand-${pack.id}">
                                     <div class="skins-list" id="skins-list-${pack.id}">
                                         <div class="skins-list-header" id="skins-list-header-${pack.id}">
-                                            <div class="skins-list-header-left">
-<span style="font-size: 12px; color: var(--mc-text-muted);">多选皮肤</span>
-                                            </div>
-                                            <div style="display: flex; gap: 8px;">
-<button class="btn-invert-selection" onclick="window.invertSelection('${pack.id}')" title="反选所有皮肤">
-                                                    <i class="fas fa-exchange-alt"></i>
-<span>反选</span>
-                                                </button>
+                                            <span class="skins-list-header-left tip">多选皮肤</span>
+                                            <div class="row">
+                                                <button class="btn-invert-selection" onclick="window.invertSelection('${pack.id}')">反选</button>
                                                 <button class="btn-toggle-multi" id="btn-multi-delete-${pack.id}" onclick="window.deleteSelectedSkins('${pack.id}')" disabled>
-                                                    <i class="fas fa-trash-alt"></i>
-<span>删除选中 (<span id="selected-count-${pack.id}">0</span>)</span>
+                                                    <i class="icon trash" aria-hidden="true"></i>
+                                                    <span>删除选中 (<span id="selected-count-${pack.id}">0</span>)</span>
                                                 </button>
                                             </div>
                                         </div>
@@ -2917,51 +1329,50 @@ elements.packCount.textContent = `${skinPacks.length} 个`;
                     return `
                         <div class="skin-item" data-skin-index="${index}" id="skin-item-${packId}-${index}">
                             <div class="skin-checkbox-wrapper">
-<input type="checkbox" class="skin-checkbox" data-pack-id="${packId}" data-skin-index="${index}" onchange="window.updateSelectedCount('${packId}')" title="选择此皮肤">
+                                <input type="checkbox" class="skin-checkbox" data-pack-id="${packId}" data-skin-index="${index}" onchange="window.updateSelectedCount('${packId}')" title="选择此皮肤">
                             </div>
                             <div class="skin-index">${index + 1}</div>
                             <div class="skin-details">
                                 <div class="skin-name">
-                                    <i class="fas fa-user-circle" style="color: var(--mc-green);"></i>
-                                    ${skin.localization_name || `skin_${index}`}
+                                    ${escapeText(skin.localization_name || `skin_${index}`)}
                                 </div>
                                 <div class="skin-geometry">
-                                    <i class="fas fa-cube" style="font-size: 10px;"></i> ${skin.geometry}
+                                    ${escapeText(skin.geometry)}
                                 </div>
                                 <div class="skin-texture">
-                                    <i class="fas fa-image" style="font-size: 10px;"></i> ${skin.texture}
+                                    ${escapeText(skin.texture)}
                                 </div>
                                 ${animKeys.length > 0 ? `
                                     <div class="skin-animations">
                                         ${animKeys.slice(0, 3).map(key => `
-                                            <span class="anim-tag">${key}</span>
+                                            <span class="anim-tag">${escapeText(key)}</span>
                                         `).join('')}
                                         ${animKeys.length > 3 ? `<span class="anim-tag">+${animKeys.length - 3}</span>` : ''}
                                     </div>
                                 ` : ''}
                                 <div class="skin-flags">
                                     <span class="flag-tag ${hasHideArmor ? 'active' : ''}">
-<i class="fas fa-tshirt"></i> ${hasHideArmor ? '隐藏盔甲' : '显示盔甲'}
+${hasHideArmor ? '隐藏盔甲' : '显示盔甲'}
                                     </span>
                                     <span class="flag-tag">
-                                        <i class="fas fa-tag"></i> ${skin.type || 'free'}
+                                        ${escapeText(skin.type || 'free')}
                                     </span>
                                 </div>
                             </div>
-<button class="skin-view-btn" onclick="window.viewSkinModel('${packId}', ${index})" title="查看3D模型">
-                                <i class="fas fa-eye"></i>
+                            <button class="skin-view-btn" onclick="window.viewSkinModel('${packId}', ${index})" title="查看3D模型">
+                                <i class="icon eye" aria-hidden="true"></i>
                             </button>
                             <button class="skin-delete-btn" onclick="window.deleteSkin('${packId}', ${index})"
-title="${canDelete ? '删除此皮肤' : '至少需要保留1个皮肤'}" ${!canDelete ? 'disabled' : ''}>
-                                <i class="fas fa-trash-alt"></i>
+                                title="${canDelete ? '删除此皮肤' : '至少需要保留1个皮肤'}" ${!canDelete ? 'disabled' : ''}>
+                                <i class="icon trash" aria-hidden="true"></i>
                             </button>
                         </div>
                         <div class="model-viewer-inline" id="model-viewer-${packId}-${index}">
                             <div class="model-viewer-inline-content">
                                 <div class="model-viewer-header">
-<span><i class="fas fa-cube"></i> 3D 预览</span>
-<button class="pack-btn delete" onclick="window.closeModelViewer('${packId}', ${index})" title="关闭">
-                                        <i class="fas fa-times"></i>
+                                    <span>3D 预览</span>
+                                    <button class="pack-btn delete" onclick="window.closeModelViewer('${packId}', ${index})" title="关闭">
+                                        <i class="icon close" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 <div class="model-viewer-canvas" id="modelViewerCanvas-${packId}-${index}"></div>
@@ -2978,25 +1389,42 @@ title="${canDelete ? '删除此皮肤' : '至少需要保留1个皮肤'}" ${!can
                             item.classList.add('dragging');
                             e.dataTransfer.effectAllowed = 'move';
                         });
-                        item.addEventListener('dragend', () => item.classList.remove('dragging'));
+                        item.addEventListener('dragend', () => {
+                            state.dragStartIndex = null;
+                            item.classList.remove('dragging');
+                        });
                         item.addEventListener('dragover', e => e.preventDefault());
                         item.addEventListener('dragenter', () => item.classList.add('drag-over'));
                         item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
                         item.addEventListener('drop', e => {
                             e.stopPropagation();
+                            item.classList.remove('drag-over');
                             const endIndex = +item.dataset.index;
-                            if (state.dragStartIndex !== endIndex) {
-                                const [moved] = state.skinPacks.splice(state.dragStartIndex, 1);
-                                state.skinPacks.splice(endIndex, 0, moved);
-logger.add(`🔄 已调整顺序: 将第 ${state.dragStartIndex + 1} 位移至第 ${endIndex + 1} 位`);
-                                this.packsList();
-                            }
+                            if (state.dragStartIndex !== null) this.movePack(state.dragStartIndex, endIndex);
                         });
                     });
                 },
 
-                attachExpandEvents() {
-                    // 点击展开按钮的事件通过onclick内联处理
+                movePack(from, to) {
+                    if (from === to || to < 0 || to >= state.skinPacks.length) return;
+                    const [moved] = state.skinPacks.splice(from, 1);
+                    state.skinPacks.splice(to, 0, moved);
+                    logger.add(`第 ${from + 1} 个皮肤包已移至第 ${to + 1} 位`);
+                    this.packsList();
+                },
+
+                resetResult() {
+                    if (state.mergeInProgress) return;
+                    elements.resultContainer.style.display = 'none';
+                    elements.progressContainer.style.display = 'none';
+                    elements.downloadBtn.onclick = null;
+                },
+
+                updateOptions() {
+                    const count = document.querySelectorAll('.options-grid input:checked').length;
+                    document.getElementById('optionCount').textContent = count ? `已启用 ${count} 项` : '';
+                    this.resetResult();
+                    this.updateUI();
                 },
 
                 updateUI() {
@@ -3004,24 +1432,21 @@ logger.add(`🔄 已调整顺序: 将第 ${state.dragStartIndex + 1} 位移至�
                     const allReady = readyPacks.length === state.skinPacks.length && state.skinPacks.length >= 1;
                     const hasEncryption = elements.enableEncryption?.checked || false;
                     
-                    let canProcess = allReady && !state.mergeInProgress;
-                    
-                    if (hasEncryption && state.skinPacks.length === 1 && readyPacks.length === 1) {
-                        canProcess = !state.mergeInProgress;
-                    }
-                    
-                    elements.mergeBtn.disabled = !canProcess;
-                    
-                    if (state.skinPacks.length < 1) {
-elements.mergeBtnText.textContent = '请上传皮肤包';
-                    } else if (hasEncryption && state.skinPacks.length === 1) {
-elements.mergeBtnText.textContent = '执行加密';
-                    } else {
-elements.mergeBtnText.textContent = `开始处理 ${state.skinPacks.length} 个皮肤包`;
-                    }
+                    elements.mergeBtn.disabled = !allReady || state.mergeInProgress;
+                    document.querySelector('.merge-files').inert = state.mergeInProgress;
+                    document.querySelector('.settings > .preset-pills').inert = state.mergeInProgress;
+                    document.querySelector('.advanced').inert = state.mergeInProgress;
+                    elements.enableEncryption.disabled = state.mergeInProgress;
+                    elements.encryptionSettings.inert = state.mergeInProgress;
+                    if (state.mergeInProgress) elements.mergeBtnText.textContent = '正在处理…';
+                    else if (!state.skinPacks.length) elements.mergeBtnText.textContent = '开始合并';
+                    else if (!allReady) elements.mergeBtnText.textContent = state.skinPacks.some(p => p.status === 'error') ? '请移除无效的皮肤包' : '读取中…';
+                    else if (hasEncryption && state.skinPacks.length === 1) elements.mergeBtnText.textContent = '处理并加密';
+                    else elements.mergeBtnText.textContent = `开始处理 ${state.skinPacks.length} 个皮肤包`;
                 },
 
                 refreshPackSkins(packId) {
+                    this.resetResult();
                     // 只刷新指定pack的皮肤列表部分
                     const pack = state.skinPacks.find(p => p.id === packId);
                     if (!pack || !pack.files['skins.json']) return;
@@ -3039,7 +1464,7 @@ elements.mergeBtnText.textContent = `开始处理 ${state.skinPacks.length} 个�
                         if (packItem) {
                             const statusEl = packItem.querySelector('.pack-status');
                             if (statusEl) {
-statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${pack.skinCount} 个皮肤`;
+                                statusEl.textContent = `${pack.skinCount} 个皮肤`;
                             }
                         }
 
@@ -3070,12 +1495,17 @@ statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${pack.skinCount} 个�
                     elements.uploadZone.addEventListener('drop', e => {
                         e.preventDefault();
                         elements.uploadZone.classList.remove('dragover');
-                        this.handleFiles(Array.from(e.dataTransfer.files).filter(f => f.name.endsWith('.zip')));
+                        this.handleFiles(Array.from(e.dataTransfer.files));
                     });
                     elements.fileInput.addEventListener('change', e => {
                         this.handleFiles(Array.from(e.target.files));
                         elements.fileInput.value = '';
                     });
+
+                    elements.log.parentElement.addEventListener('toggle', () => { elements.log.scrollTop = elements.log.scrollHeight; });
+                    document.querySelector('.options-grid').addEventListener('change', () => renderer.updateOptions());
+                    elements.manifestEditor.addEventListener('input', () => renderer.resetResult());
+                    window.movePack = (index, step) => renderer.movePack(index, index + step);
 
                     // 预设按钮
                     document.querySelectorAll('.preset-pill').forEach(btn => {
@@ -3084,7 +1514,9 @@ statusEl.innerHTML = `<i class="fas fa-check-circle"></i> ${pack.skinCount} 个�
                             const presetId = btn.dataset.preset;
                             const isActive = btn.classList.contains('active');
 logger.add(`${isActive ? '✅' : '❌'} ${isActive ? '已启用' : '已关闭'}预设${presetId}：${PRESET_CONFIGS[presetId].name}`);
+                            btn.setAttribute('aria-pressed', String(isActive));
                             this.applyPresets();
+                            renderer.updateOptions();
                         });
                     });
 
@@ -3100,7 +1532,6 @@ logger.add(`${isActive ? '✅' : '❌'} ${isActive ? '已启用' : '已关闭'}�
                             state.modelTextureRelations.delete(pack.id);
 logger.add(`🗑️ ${pack.fileName}`);
                             renderer.packsList();
-                            renderer.updateUI();
                         }
                     };
 
@@ -3111,9 +1542,8 @@ logger.add(`🗑️ ${pack.fileName}`);
                             const btn = document.querySelector(`[data-id="${packId}"] .pack-btn.expand`);
                             if (btn) {
                                 const isExpanded = expandEl.classList.contains('expanded');
-                                btn.innerHTML = isExpanded ? 
-'<i class="fas fa-chevron-up"></i><span>收起</span>' :
-'<i class="fas fa-list"></i><span>查看</span>';
+                                btn.setAttribute('aria-expanded', String(isExpanded));
+                                btn.textContent = isExpanded ? '收起' : '查看';
                             }
                         }
                     };
@@ -3194,6 +1624,11 @@ logger.add(`🔄 已反选皮肤包 (${packId}) 的所有皮肤`);
 
                     // 模型预览全局函数
                     window.viewSkinModel = (packId, skinIndex) => {
+                        if (!window.THREE) {
+                            elements.fileNotice.textContent = '3D 预览组件尚未加载，请检查网络。仍可正常合并皮肤包。';
+                            return;
+                        }
+                        elements.fileNotice.textContent = '';
                         window.ModelViewer.viewModel(packId, skinIndex);
                     };
 
@@ -3207,6 +1642,7 @@ logger.add(`🔄 已反选皮肤包 (${packId}) 的所有皮肤`);
                             if (elements.encryptionSettings) {
                                 elements.encryptionSettings.style.display = 
                                     elements.enableEncryption.checked ? 'block' : 'none';
+                                renderer.resetResult();
                             }
                             renderer.updateUI();
                         });
@@ -3222,6 +1658,7 @@ logger.add(`🔄 已反选皮肤包 (${packId}) 的所有皮肤`);
                     if (elements.resetManifestBtn) {
                         elements.resetManifestBtn.addEventListener('click', () => {
                             if (elements.manifestEditor && window.SkinPackEncryptor) {
+                                renderer.resetResult();
                                 elements.manifestEditor.value = JSON.stringify(
                                     window.SkinPackEncryptor.PRESET_MANIFEST, 
                                     null, 2
@@ -3234,10 +1671,11 @@ logger.add('🔄 已重置 manifest.json 为默认值');
 
                 async handleFiles(files) {
                     const newPacks = [];
+                    elements.fileNotice.textContent = files.some(f => !/\.zip$/i.test(f.name)) ? '仅支持 ZIP，其他文件已跳过。' : '';
+                    files = files.filter(f => /\.zip$/i.test(f.name));
+                    if (!files.length) return;
                     
                     for (const file of files) {
-                        if (!file.name.endsWith('.zip')) continue;
-                        
                         const existingIdx = state.skinPacks.findIndex(p => p.fileName === file.name);
                         if (existingIdx !== -1) {
 logger.add(`⚠️ ${file.name} 已存在，将替换旧版本`);
@@ -3247,7 +1685,7 @@ logger.add(`⚠️ ${file.name} 已存在，将替换旧版本`);
                         newPacks.push({
                             id: `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
                             fileName: file.name,
-                            name: utils.getSafeFileName(file.name.replace('.zip', '')),
+                            name: utils.getSafeFileName(file.name.replace(/\.zip$/i, '')),
                             files: {},
                             status: 'loading',
                             rootPath: ''
@@ -3302,6 +1740,8 @@ logger.add(`❌ ${pack.fileName} 读取失败: ${err.message}`);
                     state.mergeInProgress = true;
                     renderer.updateUI();
                     
+                    elements.progressText.textContent = '准备处理…';
+                    elements.progressFill.style.width = '0%';
                     elements.progressContainer.style.display = 'block';
                     elements.resultContainer.style.display = 'none';
                     
@@ -3373,6 +1813,7 @@ utils.updateProgress(40, elements.compatibleRenameModel.checked ? '执行重名�
                         let suffix = elements.outputMcpack.checked ? '.mcpack' : '.zip';
                         let fileName = `merged_${state.skinPacks.length}packs_${Date.now()}${suffix}`;
 
+                        let resultMessage = `处理完成，共 ${result.skins.length} 个皮肤`;
                         if (enableEncryption) {
                             utils.updateProgress(95, '执行皮肤包加密...');
                             try {
@@ -3381,17 +1822,19 @@ utils.updateProgress(40, elements.compatibleRenameModel.checked ? '执行重名�
                                 fileName = fileName.replace('.zip', '_encrypted.zip').replace('.mcpack', '_encrypted.mcpack');
                                 logger.add('🔐 皮肤包已加密');
                             } catch (encryptErr) {
+                                resultMessage = `加密失败，下载的皮肤包未加密：${encryptErr.message}`;
                                 logger.add(`⚠️ 加密失败: ${encryptErr.message}`);
                             }
                         }
 
-                        utils.updateProgress(100, '完成！');
+                        utils.updateProgress(100, resultMessage);
                         elements.resultContainer.style.display = 'block';
                         elements.downloadBtn.onclick = () => saveAs(zipBlob, fileName);
                         logger.add(`✅ 合并成功！共 ${result.skins.length} 个皮肤`);
 
                     } catch (err) {
                         logger.add(`❌ 错误: ${err.message}`);
+                        elements.progressText.textContent = `处理失败：${err.message}`;
                         console.error(err);
                     } finally {
                         state.mergeInProgress = false;
@@ -3426,6 +1869,7 @@ utils.updateProgress(40, elements.compatibleRenameModel.checked ? '执行重名�
                         logger.add(`✅ 加密成功！`);
                     } catch (err) {
                         logger.add(`❌ 加密错误: ${err.message}`);
+                        elements.progressText.textContent = `处理失败：${err.message}`;
                         console.error(err);
                     } finally {
                         state.mergeInProgress = false;
@@ -3655,211 +2099,5 @@ logger.add(`🦅 Cape 重命名：${name} → ${newCapeName}`);
             events.init();
         })();
     </script>
-
-    <!-- 移动端底部导航栏 -->
-    <nav class="mobile-nav-main">
-        <a href="index.html" class="mobile-nav-item active">
-            <i class="fas fa-layer-group"></i>
-<span>合并工具</span>
-        </a>
-        <a href="skinstudio/index.html" class="mobile-nav-item mobile-nav-studio">
-            <i class="fas fa-palette"></i>
-<span>皮肤工作室</span>
-        </a>
-        <a href="littleskinpacker/index.html" class="mobile-nav-item mobile-nav-lsp">
-            <i class="fas fa-tshirt"></i>
-            <span>LittleSkinPacker</span>
-        </a>
-    </nav>
-
-    <style>
-        /* 移动端底部导航栏样式 - 优化设计 */
-        .mobile-nav-main {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(27, 27, 27, 0.98), rgba(42, 42, 42, 0.95));
-            border-top: 3px solid var(--mc-border);
-            z-index: 1000;
-            justify-content: space-evenly;
-            align-items: stretch;
-            padding: 4px 4px 0;
-            padding-bottom: env(safe-area-inset-bottom);
-            height: calc(60px + env(safe-area-inset-bottom));
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        .mobile-nav-main .mobile-nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 16px;
-            color: var(--mc-text-muted);
-            text-decoration: none;
-            transition: all 0.2s ease;
-            min-width: 0;
-            flex: 1;
-            border-radius: 0;
-            position: relative;
-            -webkit-tap-highlight-color: transparent;
-            border: none;
-            background: transparent;
-        }
-
-        .mobile-nav-main .mobile-nav-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%) scaleX(0);
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--mc-green), transparent);
-            transition: transform 0.25s ease;
-            border-radius: 0 0 3px 3px;
-        }
-
-        .mobile-nav-main .mobile-nav-item.active {
-            color: var(--mc-green);
-        }
-
-        .mobile-nav-main .mobile-nav-item.active::before {
-            transform: translateX(-50%) scaleX(1);
-        }
-
-        .mobile-nav-main .mobile-nav-item:active {
-            transform: scale(0.9);
-        }
-
-        .mobile-nav-main .mobile-nav-item i {
-            font-size: 24px;
-            margin-bottom: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .mobile-nav-main .mobile-nav-item.active i {
-            transform: scale(1.1);
-            text-shadow: 0 0 8px rgba(59, 133, 38, 0.5);
-        }
-
-        .mobile-nav-main .mobile-nav-item span {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.2px;
-            transition: all 0.2s ease;
-        }
-
-        .mobile-nav-main .mobile-nav-item.active span {
-            color: var(--mc-green);
-        }
-
-        /* 皮肤工作室按钮特殊样式 - 更突出美观 */
-        .mobile-nav-studio {
-            position: relative;
-            border-left: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .mobile-nav-studio i {
-            font-size: 26px !important;
-            transition: all 0.2s ease;
-        }
-
-        .mobile-nav-studio:active {
-            transform: scale(0.92);
-            background: linear-gradient(135deg, rgba(59, 133, 38, 0.25) 0%, rgba(59, 133, 38, 0.15) 100%);
-        }
-
-        .mobile-nav-studio:active i {
-            transform: scale(1.1);
-            background: linear-gradient(135deg, var(--mc-green) 0%, #5cb85c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .mobile-nav-studio:active span {
-            color: var(--mc-green);
-            font-weight: 700;
-        }
-
-        .mobile-nav-studio::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%) scaleX(0);
-            width: 50px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--mc-green), transparent);
-            transition: transform 0.3s ease;
-            border-radius: 0 0 3px 3px;
-        }
-
-        .mobile-nav-studio:active::before {
-            transform: translateX(-50%) scaleX(1);
-        }
-
-        /* LSP 按钮特殊样式 */
-        .mobile-nav-lsp {
-            position: relative;
-            border-left: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .mobile-nav-lsp i {
-            font-size: 22px !important;
-            transition: all 0.2s ease;
-        }
-
-        .mobile-nav-lsp span {
-            font-size: 9px !important;
-            white-space: nowrap !important;
-        }
-
-        .mobile-nav-lsp:active {
-            transform: scale(0.92);
-            background: linear-gradient(135deg, rgba(224, 122, 63, 0.25) 0%, rgba(224, 122, 63, 0.15) 100%);
-        }
-
-        .mobile-nav-lsp:active i {
-            transform: scale(1.1);
-            background: linear-gradient(135deg, #e07a3f 0%, #f08d4f 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .mobile-nav-lsp:active span {
-            color: #e07a3f;
-            font-weight: 700;
-        }
-
-        .mobile-nav-lsp::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%) scaleX(0);
-            width: 50px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #e07a3f, transparent);
-            transition: transform 0.3s ease;
-            border-radius: 0 0 3px 3px;
-        }
-
-        .mobile-nav-lsp:active::before {
-            transform: translateX(-50%) scaleX(1);
-        }
-
-        @media (max-width: 600px) {
-            .mobile-nav-main {
-                display: flex;
-            }
-        }
-    </style>
 </body>
 </html>

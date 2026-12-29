@@ -157,7 +157,8 @@
             options.sort((a,b) => rank(a)-rank(b) || a.root.key.localeCompare(b.root.key,'en',{numeric:true}));
             const initial = kind === 'mouth' || (kind === 'eyes' && (rank(options[0]) === 0 || /^eyes?\d+$/.test(options[0].root.key))) ? options[0] : null;
             options.forEach((option, i) => {
-                option.label = option === initial ? '默认' : expressionLabels.get(option.root.key) || `造型 ${i + (initial ? 0 : 1)}`;
+                option.label = option === initial ? '默认' : expressionLabels.get(option.root.key) || '造型 {n}';
+                option.number = i + (initial ? 0 : 1);
                 for (const index of option.indices) bones[index].expression = option;
             });
             groups.push({kind,label,options,initial});
@@ -348,7 +349,8 @@
     }
 
     const byId = id => document.getElementById(id);
-    const setText = (id,value) => { byId(id).textContent = value; };
+    const setText = (id,source,params) => StudioI18n.bind(byId(id),source,params);
+    const optionLabel = option => StudioI18n.t(option.label,{n:option.number});
 
     function readTexture(file) {
         return new Promise((resolve,reject) => {
@@ -463,7 +465,11 @@
                 if (input === zip) files.forEach(el => {el.value = '';});
                 else zip.value = '';
                 this.invalidate();
-                setText('ysmPackageStatus',zip.files[0]?.name || '尚未选择压缩包');
+                for (const field of [zip,...files]) {
+                    const filename = field.files[0]?.name;
+                    const empty = field === zip ? '尚未选择压缩包' : '未选择文件';
+                    StudioI18n.bind(field.parentElement.querySelector('.ysm-file-status'),filename ? () => filename : empty);
+                }
                 setText('ysmStatus','文件已更换，请重新解析。');
             };
             byId('ysmAnalyze').onclick = () => this.analyze();
@@ -526,18 +532,20 @@
             this.atlas = null;
             apply.disabled = true;
             if (!visible.length) {
-                status.textContent = '请至少选择一个有模型的组。';
+                StudioI18n.bind(status,'请至少选择一个有模型的组');
                 return;
             }
             const {width,height} = this.image;
+            const size = `${width}×${height}`;
             if (!this.size || (width <= this.size && height <= this.size)) {
-                status.textContent = `${width}×${height} · ${this.size ? '已在目标尺寸内，无需压缩' : '保留原贴图'}`;
+                const message = this.size ? '已在目标尺寸内，无需压缩' : '保留原贴图';
+                StudioI18n.bind(status,() => `${size} · ${StudioI18n.t(message)}`);
                 apply.disabled = false;
                 return;
             }
             const fail = message => {
                 this.stopOptimization();
-                status.textContent = message;
+                StudioI18n.bind(status,message);
                 status.classList.add('is-error');
                 this.atlasKey = null;
             };
@@ -545,7 +553,7 @@
                 fail('参数超出范围或未填写，请检查标红的输入框。');
                 return;
             }
-            status.textContent = `正在优化 ${width}×${height} 贴图…`;
+            StudioI18n.bind(status,'正在优化 {size} 贴图…',{size});
             this.pending = setTimeout(()=>{
                 try {
                     if (!this.pixels) {
@@ -565,7 +573,10 @@
                         output.getContext('2d').putImageData(new ImageData(result.image.data,output.width,output.height),0,0);
                         this.atlas = {mesh:result.mesh,image:output};
                         this.preview.updateTexture(result.mesh,output);
-                        status.textContent = `${width}×${height} → ${output.width}×${output.height} · ${result.faces} 面共用 ${result.groups} 块纹理${result.reduced ? ' · 已进一步缩小，请检查细节' : ''}`;
+                        const dimensions = `${size} → ${output.width}×${output.height}`;
+                        const {faces,groups,reduced} = result;
+                        StudioI18n.bind(status,() => `${dimensions} · ${StudioI18n.t('{faces} 面共用 {groups} 块纹理',{faces,groups})}` +
+                            (reduced ? ` · ${StudioI18n.t('已进一步缩小，请检查细节')}` : ''));
                         apply.disabled = false;
                     },message => {if (key === this.atlasKey) fail(message);});
                 } catch (error) {
@@ -585,6 +596,7 @@
             this.mesh = null;
             this.image = null;
             this.rows.clear();
+            setText('ysmPicked','');
             this.preview?.clear();
             byId('ysmWorkspace').hidden = true;
             byId('ysmFiles').open = true;
@@ -623,7 +635,9 @@
                 this.showTab(this.plan.expressions.length ? 'expressions' : 'groups');
                 this.pick(null);
                 const {boxes,fixed} = this.plan.uvStats;
-                setText('ysmStatus',`${data.source.metadata?.name || data.modelName} · ${data.textureName} · 箱型转逐面 ${boxes} 个 · 修复 ${fixed} 个 UV 面`);
+                setText('ysmStatus','{name} · {texture} · 箱型转逐面 {boxes} 个 · 修复 {fixed} 个 UV 面',{
+                    name:data.source.metadata?.name || data.modelName,texture:data.textureName,boxes,fixed
+                });
                 this.modal.querySelector('.ysm-modal-body').scrollTop = 0;
             } catch (error) {
                 if (version !== this.version) return;
@@ -654,7 +668,8 @@
                 name.textContent = name.title = bone.name;
                 const detail = document.createElement('span');
                 detail.className = 'ysm-bone-detail';
-                detail.textContent = `${bone.cubeCount} 方块${bone.optional ? ' · 附件' : ''}`;
+                StudioI18n.bind(detail,() => StudioI18n.t('{count} 方块',{count:bone.cubeCount}) +
+                    (bone.optional ? ` · ${StudioI18n.t('附件')}` : ''));
                 label.append(input,name,detail);
                 list.append(label);
                 this.rows.set(bone.index,input);
@@ -666,13 +681,15 @@
                 const strip = document.createElement('div');
                 strip.className = 'ysm-expression-strip';
                 const title = document.createElement('strong');
-                title.textContent = group.label;
+                StudioI18n.bind(title,group.label);
                 panel.append(title,strip);
                 for (const option of [...group.options,null]) {
                     const button = document.createElement('button');
                     button.type = 'button';
-                    button.textContent = option?.label || (group.initial ? '不移植' : '无');
-                    if (option) button.prepend(this.preview.thumbnail(option.indices));
+                    const caption = document.createElement('span');
+                    StudioI18n.bind(caption,option ? () => optionLabel(option) : (group.initial ? '不移植' : '无'));
+                    if (option) button.append(this.preview.thumbnail(option.indices));
+                    button.append(caption);
                     button.onclick = () => {
                         this.plan.choose(group,option);
                         this.pick(null);
@@ -683,7 +700,7 @@
             }
             this.preview.resize();
             byId('ysmAnimations').hidden = !extraAnimations.length;
-            setText('ysmAnimationList',extraAnimations.join(' · '));
+            byId('ysmAnimationList').textContent = extraAnimations.join(' · ');
         }
 
         selectGroups(predicate) {
@@ -723,12 +740,17 @@
             const keep = selected.has(this.picked);
             const toggle = byId('ysmToggleGroup');
             toggle.hidden = !picked;
-            toggle.textContent = keep ? '不移植此组' : '恢复此组';
-            const label = picked?.expression ? `${this.plan.expressions.find(g=>g.options.includes(picked.expression)).label} · ${picked.expression.label}` : picked?.name;
-            setText('ysmPicked',picked ? `${label} · ${picked.cubeCount} 方块${keep ? '' : ' · 已排除'}` : '点选方块，查看并排除它所在的组');
+            StudioI18n.bind(toggle,keep ? '不移植此组' : '恢复此组');
+            setText('ysmPicked',() => {
+                const {t} = StudioI18n;
+                if (!picked) return t('点选方块，查看并排除它所在的组');
+                const group = picked.expression && this.plan.expressions.find(g=>g.options.includes(picked.expression));
+                const label = group ? `${t(group.label)} · ${optionLabel(picked.expression)}` : picked.name;
+                return `${label} · ${t('{count} 方块',{count:picked.cubeCount})}${keep ? '' : ` · ${t('已排除')}`}`;
+            });
             const count = this.mesh.reduce((sum,p)=>sum+(selected.has(p.index) ? p.blockCount : 0),0);
             this.updateAtlas();
-            setText('ysmPreviewHint',`${selected.size} 组 · ${count} 方块`);
+            setText('ysmPreviewHint','{groups} 组 · {count} 方块',{groups:selected.size,count});
             this.preview.highlight(this.picked);
         }
 
@@ -743,7 +765,8 @@
                 const textureUrl = this.atlas ? output.image.toDataURL('image/png') : this.plan.importData.textureUrl;
                 const active = this.manager.activeSkin;
                 const skin = active && !active.model && !active.imageUrl ? active : this.manager.addSkin();
-                skin.name = this.plan.importData.source.metadata?.name || 'YSM 皮肤';
+                skin.name = this.plan.importData.source.metadata?.name;
+                skin.defaultName = 'YSM 皮肤';
                 skin.modelStr = result.text;
                 skin.model = model;
                 skin.bones = result.bones;
@@ -758,12 +781,14 @@
                 } catch (error) {
                     if (error.name !== 'QuotaExceededError') throw error;
                     skin.deleteFromLS();
-                    warning = '\n浏览器本地空间不足，此皮肤仅保留在当前页面，请在刷新前导出。';
+                    warning = '\n' + StudioI18n.t('浏览器本地空间不足，此皮肤仅保留在当前页面，请在刷新前导出。');
                 }
                 this.manager.skinListUi.setSkinList(this.manager.skins);
                 this.manager.setSkin(skin);
                 this.close();
-                alert(`已移植 ${result.objects[0].blockCount} 个方块，合并为 ${result.objects[0].groups.length} 个玩家部位。${warning}`);
+                alert(StudioI18n.t('已移植 {blocks} 个方块，合并为 {parts} 个玩家部位。',{
+                    blocks:result.objects[0].blockCount,parts:result.objects[0].groups.length
+                }) + warning);
             } catch (error) {
                 setText('ysmStatus',error.message || 'YSM 转换失败');
             }

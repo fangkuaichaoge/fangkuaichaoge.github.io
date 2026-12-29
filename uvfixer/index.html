@@ -4,183 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geo JSON UV 修复工具</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-        }
-        body {
-            background-color: #f0f2f5;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-        .card {
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-            padding: 40px;
-            width: 100%;
-            max-width: 560px;
-        }
-        h1 {
-            font-size: 22px;
-            color: #1f2329;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        .desc {
-            color: #646a73;
-            margin-bottom: 28px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        /* 上传区域 - 核心优化 */
-        .upload-area {
-            border: 2px dashed #d9dce0;
-            border-radius: 10px;
-            padding: 48px 24px;
-            text-align: center;
-            margin-bottom: 24px;
-            transition: all 0.25s ease;
-            background: #fafbfc;
-            cursor: pointer;
-            user-select: none;
-        }
-        .upload-area:hover {
-            border-color: #165dff;
-            background: #f0f5ff;
-        }
-        .upload-area.drag-over {
-            border-color: #165dff;
-            background: #e8f0ff;
-            transform: scale(1.01);
-        }
-        .upload-area.selected {
-            border-color: #00b42a;
-            background: #f2fff5;
-        }
-        .upload-area input[type="file"] {
-            display: none;
-        }
-        .upload-icon {
-            font-size: 32px;
-            margin-bottom: 12px;
-            color: #86909c;
-        }
-        .upload-tip {
-            color: #165dff;
-            font-weight: 500;
-            font-size: 15px;
-            margin-bottom: 6px;
-        }
-        .upload-subtip {
-            color: #86909c;
-            font-size: 13px;
-        }
-        .file-name {
-            margin-top: 14px;
-            color: #1f2329;
-            font-size: 14px;
-            font-weight: 500;
-            word-break: break-all;
-            display: none;
-        }
-        .file-name.show {
-            display: block;
-        }
-
-        /* 按钮样式 */
-        .btn {
-            width: 100%;
-            padding: 12px 16px;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            margin-bottom: 16px;
-        }
-        .btn-primary {
-            background: #165dff;
-            color: white;
-        }
-        .btn-primary:hover:not(:disabled) {
-            background: #0e42d2;
-        }
-        .btn-primary:active:not(:disabled) {
-            background: #0b36ad;
-        }
-        .btn-primary:disabled {
-            background: #c9cdd4;
-            cursor: not-allowed;
-            color: #f2f3f5;
-        }
-        .btn-download {
-            background: #00b42a;
-            color: white;
-            display: none;
-        }
-        .btn-download:hover {
-            background: #009a29;
-        }
-        .btn-download:active {
-            background: #008022;
-        }
-
-        /* 结果区域 */
-        .result {
-            padding: 16px 18px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            display: none;
-            line-height: 1.7;
-            font-size: 14px;
-        }
-        .result.success {
-            background: #f2fff5;
-            border: 1px solid #c6f5d0;
-            color: #13772b;
-        }
-        .result.error {
-            background: #fff2f2;
-            border: 1px solid #ffd0d0;
-            color: #b42323;
-        }
-        .result strong {
-            font-size: 15px;
-        }
-    </style>
     <link rel="stylesheet" href="../fonts/fonts.css">
-    <link rel="stylesheet" href="../styles/index.css">
-    <link rel="stylesheet" href="../styles/replica.css">
-    <link rel="stylesheet" href="../styles/skin-vx.css">
+    <link rel="stylesheet" href="../styles/replica.css?v=nav1">
+    <link rel="stylesheet" href="../styles/tools.css?v=nav1">
 </head>
 <body>
-    <div class="card">
-        <h1>Geo JSON UV 修复工具</h1>
-        <p class="desc">自动修复 Minecraft Bedrock 模型文件中 uv_size 小于等于 0 的异常值，统一修正为最小尺寸 1，逻辑与原版 Python 脚本完全一致</p>
-        
-        <div class="upload-area" id="uploadArea">
-            <div class="upload-icon">📄</div>
-            <div class="upload-tip">点击选择文件 或 拖拽到此处</div>
-            <div class="upload-subtip">仅支持 .json 格式文件</div>
-            <div class="file-name" id="fileName"></div>
-            <input type="file" id="fileInput" accept=".json">
+    <header class="site-header">
+        <div class="wrap masthead">
+            <div class="brand">
+                <svg viewBox="0 0 36 36" width="38" height="38" fill="none" aria-hidden="true">
+                    <path fill="#a9df79" d="M2 9 18 2l16 7-16 7z"/>
+                    <path fill="#eaa854" d="M2 9v18l16 7 16-7V9l-16 7z"/>
+                    <path fill="#a5613e" d="M18 16v18l16-7V9z"/>
+                    <path fill="#5bc684" d="M2 9v9l5 2v-3l5 2v5l6 3V16z"/>
+                    <path fill="#208460" d="M18 16v11l5-2v-4l6-3v3l5-2V9z"/>
+                    <path stroke="#24332b" stroke-width="2.2" stroke-linejoin="round" d="M2 9 18 2l16 7v18l-16 7-16-7zM2 9l16 7 16-7M18 16v18"/>
+                    <path fill="#f0ffb4" d="m9 9 9-4 4 2-9 4z"/>
+                </svg>
+                方块工具箱
+            </div>
+            <nav class="tool-nav" aria-label="皮肤工具">
+                <a href="../index.html"><i class="icon layers" aria-hidden="true"></i>合并工具</a>
+                <a href="../skinstudio/index.html"><i class="icon brush" aria-hidden="true"></i>皮肤工作室</a>
+                <a href="../littleskinpacker/index.html"><i class="icon shirt" aria-hidden="true"></i>皮肤打包</a>
+                <a href="../uvfixer/index.html" aria-current="page"><i class="icon grid" aria-hidden="true"></i>UV 修复</a>
+            </nav>
         </div>
-
-        <button class="btn btn-primary" id="processBtn" disabled>开始修复</button>
-        
-        <div class="result" id="resultBox"></div>
-        
-        <button class="btn btn-download" id="downloadBtn">下载修复后的文件</button>
-    </div>
+    </header>
+    <main class="wrap uv-tool">
+        <div class="title-row">
+            <h1>模型 UV 修复</h1>
+            <span class="privacy"><i class="icon shield" aria-hidden="true"></i>文件仅在本地处理</span>
+        </div>
+        <section class="sheet">
+            <div class="section-title"><h2>基岩版模型</h2><span class="count">GEO JSON</span></div>
+            <button type="button" class="dropzone" id="uploadArea">
+                <svg class="art" viewBox="0 0 72 48" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill="#c7dfcd" d="M16 41h40v3H45v2H26v-2H16z"/>
+                    <path fill="#263a35" d="M20 2h23v3h3v3h3v3h3v32H20z"/>
+                    <path fill="#fffef5" d="M22 4h18v11h10v26H22z"/>
+                    <path fill="#9cc5f8" d="M42 5h2v3h3v3h3v2h-8zM22 39h28v2H22z"/>
+                    <path fill="#67c998" d="M26 18h20v18H26z"/>
+                    <path fill="#e4f5cf" d="M26 18h5v6h-5zM36 18h5v6h-5zM31 24h5v6h-5zM41 24h5v6h-5zM26 30h5v6h-5zM36 30h5v6h-5z"/>
+                    <path fill="#374d47" d="M26 17h20v1H26zM26 36h20v1H26zM25 17h1v20h-1zM46 17h1v20h-1zM26 8h10v2H26zM26 12h6v2h-6z"/>
+                    <path stroke="#283d38" stroke-width="1.5" fill="#ffcc4f" d="M24 16h4v4h-4zM44 16h4v4h-4zM24 34h4v4h-4zM44 34h4v4h-4z"/>
+                    <path fill="#dc9c27" d="M10 9h2v3h3v2h-3v3h-2v-3H7v-2h3zM61 22h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+                    <path fill="#6aa98c" d="M11 32h3v3h-3zM57 8h3v3h-3z"/>
+                </svg>
+                <span class="choose"><i class="icon plus"></i><span id="chooseText">选择模型文件</span></span>
+                <span id="fileName" class="tip">或拖入一个 .json 文件</span>
+            </button>
+            <input type="file" id="fileInput" accept=".json" hidden>
+            <p class="tip rule">修复逐面 UV 的 <code>uv_size</code>：负数取绝对值，宽高最小为 1，缺失时补为 1 × 1。不会覆盖原文件。</p>
+            <div class="result" id="resultBox" role="status" hidden></div>
+            <button class="primary" id="processBtn" disabled><i class="icon grid"></i>开始修复</button>
+            <button class="primary" id="downloadBtn" hidden><i class="icon download"></i>下载修复后的文件</button>
+        </section>
+    </main>
 
     <script src="fix-uv.js"></script>
     <script>
@@ -191,63 +71,46 @@
         const resultBox = document.getElementById('resultBox');
         const downloadBtn = document.getElementById('downloadBtn');
 
+        const chooseText = document.getElementById("chooseText");
         let originalFile = null;
         let fixedData = null;
-        let fixedFileName = '';
+        let fixedFileName = "";
         let fixedCount = 0;
 
-        // 整个区域点击触发文件选择
-        uploadArea.addEventListener('click', () => {
-            fileInput.click();
+        uploadArea.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", () => {
+            if (fileInput.files.length) handleFile(fileInput.files[0]);
+            fileInput.value = "";
+        });
+        uploadArea.addEventListener("dragover", event => {
+            event.preventDefault();
+            uploadArea.classList.add("drag-over");
+        });
+        uploadArea.addEventListener("dragleave", () => uploadArea.classList.remove("drag-over"));
+        uploadArea.addEventListener("drop", event => {
+            event.preventDefault();
+            uploadArea.classList.remove("drag-over");
+            if (event.dataTransfer.files.length) handleFile(event.dataTransfer.files[0]);
         });
 
-        // 阻止拖拽默认行为
-        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-            uploadArea.addEventListener(eventName, preventDefaults, false);
-        });
-        function preventDefaults(e) {
-            e.preventDefault();
-            e.stopPropagation();
+        function showResult(message, success) {
+            resultBox.textContent = message;
+            resultBox.className = success ? "result success" : "result error";
+            resultBox.hidden = false;
+            downloadBtn.hidden = !success;
+            processBtn.hidden = success;
         }
 
-        // 拖拽进入高亮
-        ['dragenter', 'dragover'].forEach(eventName => {
-            uploadArea.addEventListener(eventName, () => {
-                uploadArea.classList.add('drag-over');
-            }, false);
-        });
-
-        // 拖拽离开取消高亮
-        ['dragleave', 'drop'].forEach(eventName => {
-            uploadArea.addEventListener(eventName, () => {
-                uploadArea.classList.remove('drag-over');
-            }, false);
-        });
-
-        // 处理拖拽上传
-        uploadArea.addEventListener('drop', (e) => {
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                handleFile(files[0]);
-            }
-        }, false);
-
-        // 处理点击选择文件
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                handleFile(e.target.files[0]);
-            }
-        });
-
-        // 统一文件处理函数
         function handleFile(file) {
-            originalFile = file;
+            originalFile = /\.json$/i.test(file.name) ? file : null;
+            fixedData = null;
+            chooseText.textContent = originalFile ? "更换文件" : "选择模型文件";
             fileNameEl.textContent = file.name;
-            fileNameEl.classList.add('show');
-            uploadArea.classList.add('selected');
-            processBtn.disabled = false;
-            resultBox.style.display = 'none';
-            downloadBtn.style.display = 'none';
+            uploadArea.classList.toggle("compact", !!originalFile);
+            processBtn.disabled = !originalFile;
+            processBtn.hidden = false;
+            resultBox.hidden = downloadBtn.hidden = true;
+            if (!originalFile) showResult("请选择 .json 格式的模型文件。", false);
         }
 
         function fixUV(uvDict) {
@@ -281,52 +144,30 @@
             }
         }
 
-        // 开始修复
-        processBtn.addEventListener('click', () => {
-            if (!originalFile) return;
-            
-            fixedCount = 0;
-            const reader = new FileReader();
-            
-            reader.onload = (e) => {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    
-                    const geometries = data["minecraft:geometry"] || [];
-                    if (Array.isArray(geometries)) {
-                        for (const geometry of geometries) {
-                            if (typeof geometry === 'object' && geometry !== null) {
-                                const bones = geometry.bones || [];
-                                processBones(bones);
-                            }
-                        }
-                    }
-
-                    fixedData = data;
-                    const nameParts = originalFile.name.split('.');
-                    const ext = nameParts.pop();
-                    const baseName = nameParts.join('.');
-                    fixedFileName = `${baseName}_fixed.${ext}`;
-
-                    resultBox.className = 'result success';
-                    resultBox.style.display = 'block';
-                    resultBox.innerHTML = `
-                        <p><strong>✅ 处理完成</strong></p>
-                        <p>共修复了 <strong>${fixedCount}</strong> 个异常 UV 面</p>
-                        <p>输出文件：${fixedFileName}</p>
-                    `;
-                    
-                    downloadBtn.style.display = 'block';
-
-                } catch (err) {
-                    resultBox.className = 'result error';
-                    resultBox.style.display = 'block';
-                    resultBox.innerHTML = `<p><strong>❌ 处理失败</strong></p><p>错误信息：${err.message}</p>`;
-                    downloadBtn.style.display = 'none';
+        processBtn.addEventListener("click", async () => {
+            const file = originalFile;
+            if (!file) return;
+            processBtn.disabled = true;
+            resultBox.hidden = true;
+            try {
+                const text = await file.text();
+                if (file !== originalFile) return;
+                const data = JSON.parse(text);
+                const geometries = data?.["minecraft:geometry"];
+                if (!Array.isArray(geometries) || !geometries.some(geo => Array.isArray(geo?.bones))) {
+                    throw new Error("未找到 minecraft:geometry 和骨骼列表，请选择基岩版模型文件。");
                 }
-            };
-
-            reader.readAsText(originalFile, 'utf-8');
+                fixedCount = 0;
+                for (const geometry of geometries) processBones(geometry?.bones);
+                fixedData = data;
+                fixedFileName = file.name.replace(/(\.json)$/i, "_fixed$1");
+                const message = fixedCount ? `已修复 ${fixedCount} 个异常 UV 面` : "未发现需要修复的 UV 面";
+                showResult(`${message}。输出文件：${fixedFileName}`, true);
+            } catch (error) {
+                if (file === originalFile) showResult(`处理失败：${error.message}`, false);
+            } finally {
+                if (file === originalFile) processBtn.disabled = false;
+            }
         });
 
         // 下载文件

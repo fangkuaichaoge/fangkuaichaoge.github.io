@@ -2,14 +2,13 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#1b1b1b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=no">
     <title>Minecraft 皮肤工作室</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
 /* ================================
    Minecraft 皮肤工作室 - 样式表
@@ -48,106 +47,12 @@ html, body {
 }
 
 /* ================================
-   左侧边栏
-   ================================ */
-.sidebar {
-    width: 70px;
-    background-color: var(--mc-bg-panel);
-    border-right: 3px solid var(--mc-border);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px 0;
-    position: fixed;
-    height: 100vh;
-    z-index: 100;
-}
-
-.logo {
-    width: 44px;
-    height: 44px;
-    background-color: var(--mc-green);
-    border: 2px solid var(--mc-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 20px;
-}
-
-.version {
-    margin-top: auto;
-    color: var(--mc-text-muted);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.sidebar-btn {
-    width: 48px;
-    height: 48px;
-    background-color: var(--mc-bg-button);
-    border: 3px solid var(--mc-border);
-    border-bottom: 6px solid var(--mc-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--mc-gray-light);
-    font-size: 20px;
-    margin: 12px 0;
-    text-decoration: none;
-    transition: all 0.1s;
-    box-shadow: inset 0 2px 0 rgba(255,255,255,0.1);
-}
-
-.sidebar-btn:hover {
-    background-color: var(--mc-green);
-    transform: translateY(-2px);
-}
-
-.sidebar-btn:active {
-    border-bottom: 4px solid var(--mc-border);
-    transform: translateY(2px);
-}
-
-/* ================================
    主内容区
    ================================ */
 .main-wrapper {
-    margin-left: 70px;
-    height: 100vh;
+    height: 100%;
     display: flex;
     flex-direction: column;
-}
-
-/* 顶部工具栏 */
-.top-bar {
-    background-color: var(--mc-bg-panel);
-    border-bottom: 3px solid var(--mc-border);
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.page-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: white;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.page-title i {
-    color: var(--mc-green);
-    font-size: 24px;
-}
-
-.toolbar-actions {
-    display: flex;
-    gap: 10px;
 }
 
 /* ================================
@@ -193,15 +98,6 @@ html, body {
     background-color: #5a5a5a;
 }
 
-/* LSP 按钮样式 */
-.btn-lsp {
-    background-color: #e07a3f;
-}
-
-.btn-lsp:hover {
-    background-color: #f08d4f;
-}
-
 .btn-danger {
     background-color: var(--mc-red);
 }
@@ -227,237 +123,6 @@ html, body {
     flex: 1;
     display: flex;
     overflow: hidden;
-}
-
-/* 左侧皮肤列表面板 */
-.skin-list-panel {
-    width: 220px;
-    background-color: var(--mc-bg-panel);
-    border-right: 3px solid var(--mc-border);
-    display: flex;
-    flex-direction: column;
-    min-width: 200px;
-}
-
-.panel-header {
-    padding: 12px 14px;
-    background: var(--mc-bg-panel-light);
-    border-bottom: 2px solid var(--mc-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-/* 关闭按钮 - 网页端隐藏 */
-.panel-close-btn {
-    display: none;
-}
-
-.panel-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: white;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.panel-title i {
-    color: var(--mc-green);
-}
-
-/* 皮肤列表容器 */
-#skins {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-height: 0;
-}
-
-#skins::-webkit-scrollbar {
-    width: 8px;
-}
-
-#skins::-webkit-scrollbar-track {
-    background: var(--mc-bg-dark);
-}
-
-#skins::-webkit-scrollbar-thumb {
-    background: var(--mc-bg-button);
-    border: 2px solid var(--mc-border);
-}
-
-/* 皮肤项 */
-#skins > .skin {
-    background-color: var(--mc-bg-button);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 4px;
-    cursor: pointer;
-    transition: all 0.1s;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: relative;
-}
-
-#skins > .skin:hover {
-    border-color: var(--mc-green);
-    transform: translateX(3px);
-}
-
-#skins > .skin.selected {
-    background-color: rgba(59,133,38,0.4);
-    border-color: var(--mc-green);
-}
-
-#skins > .skin img {
-    width: 48px;
-    height: 48px;
-    background: var(--mc-bg-dark);
-    border: 2px solid var(--mc-border);
-    image-rendering: pixelated;
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-.skin-info {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    overflow: hidden;
-}
-
-.skin-name-text {
-    font-size: 12px;
-    font-weight: 600;
-    color: white;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.skin-flags {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-}
-
-.skin-flag {
-    font-size: 10px;
-    padding: 2px 6px;
-    background-color: var(--mc-bg-panel-light);
-    border: 1px solid var(--mc-border);
-    color: var(--mc-text-muted);
-}
-
-.skin-flag.active {
-    background-color: rgba(59,133,38,0.3);
-    color: var(--mc-green-light);
-    border-color: var(--mc-green);
-}
-
-/* 皮肤删除按钮 */
-.skin-delete-btn {
-    width: 28px;
-    height: 28px;
-    background-color: var(--mc-red);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    cursor: pointer;
-    transition: all 0.1s;
-    flex-shrink: 0;
-    font-size: 12px;
-}
-
-.skin-delete-btn:hover {
-    background-color: var(--mc-red-hover);
-    transform: translateY(-1px);
-}
-
-.skin-delete-btn:active {
-    transform: translateY(1px);
-    border-bottom-width: 2px;
-}
-
-/* 添加皮肤按钮 */
-#addSkin {
-    background-color: var(--mc-green);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 4px;
-    cursor: pointer;
-    transition: all 0.1s;
-    width: calc(100% - 16px);
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 600;
-    color: white;
-    list-style: none;
-    margin: 8px;
-}
-
-#addSkin:hover {
-    background-color: var(--mc-green-hover);
-    transform: translateY(-2px);
-}
-
-#addSkin:active {
-    transform: translateY(1px);
-    border-bottom-width: 2px;
-}
-
-#addSkin span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* 导出按钮 */
-#export {
-    background-color: var(--mc-green);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 4px;
-    cursor: pointer;
-    transition: all 0.1s;
-    width: calc(100% - 16px);
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 600;
-    color: white;
-    list-style: none;
-    margin: 0 8px 8px 8px;
-}
-
-#export:hover {
-    background-color: var(--mc-green-hover);
-    transform: translateY(-2px);
-}
-
-#export:active {
-    transform: translateY(1px);
-    border-bottom-width: 2px;
-}
-
-#export span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 /* ================================
@@ -547,1395 +212,69 @@ html, body {
     border-left: 8px solid aqua;
 }
 
-/* ================================
-   右侧属性面板
-   ================================ */
-.properties-panel {
-    width: 240px;
-    background-color: var(--mc-bg-panel);
-    border-left: 3px solid var(--mc-border);
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    min-width: 220px;
-    max-width: 280px;
-}
-
-.properties-panel::-webkit-scrollbar {
-    width: 8px;
-}
-
-.properties-panel::-webkit-scrollbar-track {
-    background: var(--mc-bg-dark);
-}
-
-.properties-panel::-webkit-scrollbar-thumb {
-    background: var(--mc-bg-button);
-    border: 2px solid var(--mc-border);
-}
-
-.panel-section {
-    border-bottom: 2px solid var(--mc-border);
-    flex-shrink: 0;
-}
-
-.panel-section:last-child {
-    border-bottom: none;
-}
-
-.panel-section .panel-title {
-    padding: 12px 14px;
-    background: var(--mc-bg-panel-light);
-    border-bottom: 2px solid var(--mc-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-/* 几何层级操作按钮 */
-.geometry-actions {
-    display: flex;
-    gap: 12px;
-    margin-left: auto;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-}
-
-.geo-btn {
-    width: 32px;
-    height: 32px;
-    background-color: var(--mc-bg-button);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--mc-gray-light);
-    cursor: pointer;
-    font-size: 14px;
-    transition: all 0.1s;
-    border-radius: 0;
-}
-
-.geo-btn:hover {
-    background-color: var(--mc-green);
-    color: white;
-    transform: translateY(-2px);
-}
-
-.geo-btn:active {
-    transform: translateY(1px);
-    border-bottom-width: 2px;
-}
-
-.geo-btn-danger:hover {
-    background-color: var(--mc-red);
-    color: white;
-}
-
-/* 带文字的几何按钮 - 创建骨骼按钮 */
-.geo-btn-add {
-    width: auto;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 16px;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-.geo-btn-add .geo-btn-text {
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.geo-btn-add:hover .geo-btn-text {
-    color: white;
-}
-
-.geo-btn-primary {
-    width: auto;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 16px;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-.geo-btn-primary .geo-btn-text {
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.geo-btn-primary:hover {
-    background-color: var(--mc-blue);
-    color: white;
-}
-
-.geo-btn-primary:hover .geo-btn-text {
-    color: white;
-}
-
-/* 检查器列表 */
-.inspector-list {
-    list-style: none;
-    padding: 12px;
-}
-
-.inspector-list li {
-    margin-bottom: 10px;
-}
-
-.action-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-/* 属性行样式 */
-.prop-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 12px;
-    background-color: var(--mc-bg-button);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 4px;
-    margin-bottom: 10px;
-    gap: 8px;
-}
-
-.prop-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--mc-gray-light);
-    width: 100%;
-}
-
-.prop-vec3 {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    width: 100%;
-}
-
-.prop-vec3 input {
-    flex: 1;
-    min-width: 0;
-    padding: 4px 2px;
-    background: var(--mc-bg-panel);
-    border: 2px solid var(--mc-border);
-    color: var(--mc-gray-light);
-    font-size: 11px;
-    text-align: center;
-    transition: all 0.1s;
-    border-radius: 0;
-}
-
-.prop-vec3 input:focus {
-    outline: none;
-    border-color: var(--mc-green);
-    background: var(--mc-bg-panel-light);
-}
-
-.prop-vec3 input::-webkit-outer-spin-button,
-.prop-vec3 input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-.prop-vec3 input[type=number] {
-    -moz-appearance: textfield;
-}
-
-.prop-vec3 .axis-label {
-    font-size: 10px;
-    color: var(--mc-text-muted);
-    width: 10px;
-    text-align: center;
-    font-weight: 700;
-    flex-shrink: 0;
-}
-
-.prop-vec3 .axis-label.x { color: #ff6666; }
-.prop-vec3 .axis-label.y { color: #66ff66; }
-.prop-vec3 .axis-label.z { color: #6666ff; }
-
-/* 下拉选择样式 */
-.prop-select {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 12px;
-    background-color: var(--mc-bg-button);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 4px;
-    margin-bottom: 10px;
-    gap: 6px;
-}
-
-.prop-select label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--mc-gray-light);
-    width: 100%;
-}
-
-.prop-select select {
-    width: 100%;
-    padding: 6px 8px;
-    background: var(--mc-bg-panel);
-    border: 2px solid var(--mc-border);
-    color: var(--mc-gray-light);
-    font-size: 12px;
-    cursor: pointer;
-    border-radius: 0;
-}
-
-.prop-select select:focus {
-    outline: none;
-    border-color: var(--mc-green);
-}
-
-/* 几何层级树 */
-.group-tree {
-    list-style: none;
-    padding: 8px;
-    max-height: none;
-    overflow-y: visible;
-}
-
-.group-tree li {
-    padding: 10px 12px;
-    margin-bottom: 6px;
-    background-color: var(--mc-bg-button);
-    border: 2px solid var(--mc-border);
-    border-bottom-width: 4px;
-    cursor: pointer;
-    transition: all 0.1s;
-    font-size: 13px;
-    color: var(--mc-gray-light);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.group-tree li:hover {
-    border-color: var(--mc-green);
-    transform: translateX(4px);
-}
-
-.group-tree li.selected {
-    background-color: rgba(59,133,38,0.4);
-    border-color: var(--mc-green);
-}
-
-/* 骨骼名称高亮 */
-.group-tree li .bone-name {
-    flex: 1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* ================================
-   响应式设计
-   ================================ */
-@media (max-width: 900px) {
-    .skin-list-panel {
-        width: 180px;
-    }
-
-    .properties-panel {
-        width: 220px;
-    }
-}
-
-/* 手机端适配 - 平板 */
-@media (max-width: 768px) {
-    .mobile-menu-toggle {
-        display: none;
-    }
-
-    .sidebar {
-        width: 56px;
-    }
-
-    .main-wrapper {
-        margin-left: 56px;
-    }
-
-    .top-bar {
-        flex-direction: column;
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .toolbar-actions {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .content-area {
-        flex-direction: column;
-    }
-
-    .skin-list-panel {
-        width: 100%;
-        height: 140px;
-        border-right: none;
-        border-bottom: 3px solid var(--mc-border);
-        flex-direction: row;
-    }
-
-    #skins {
-        flex-direction: row;
-        overflow-x: auto;
-        overflow-y: hidden;
-    }
-
-    #addSkin, #export {
-        width: 44px;
-        height: 44px;
-        margin: 8px;
-    }
-
-    #addSkin span, #export span {
-        display: none;
-    }
-
-    .properties-panel {
-        width: 100%;
-        height: 180px;
-        border-left: none;
-        border-top: 3px solid var(--mc-border);
-    }
-}
-
-/* ================================
-   手机端适配 - 手机竖屏
-   ================================ */
-@media (max-width: 600px) {
-    /* 隐藏左侧边栏，使用底部导航 */
-    .sidebar {
-        display: none;
-    }
-
-    .main-wrapper {
-        margin-left: 0;
-        margin-bottom: 60px;
-        margin-bottom: calc(60px + env(safe-area-inset-bottom));
-    }
-
-    /* ================================
-       底部导航栏 - 优化设计
-       ================================ */
-    .mobile-nav {
-        display: flex !important;
-        position: fixed !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        background: linear-gradient(180deg, rgba(27, 27, 27, 0.98) 0%, rgba(42, 42, 42, 0.95) 100%) !important;
-        border-top: 3px solid #000 !important;
-        z-index: 1000 !important;
-        justify-content: space-evenly !important;
-        align-items: center !important;
-        padding: 4px 0 !important;
-        padding-bottom: env(safe-area-inset-bottom) !important;
-        height: calc(56px + env(safe-area-inset-bottom)) !important;
-        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-    }
-
-    /* 导航项基础样式 */
-    .mobile-nav-item {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 8px 6px !important;
-        color: #888888 !important;
-        text-decoration: none !important;
-        flex: 1 !important;
-        position: relative !important;
-        -webkit-tap-highlight-color: transparent !important;
-        border: none !important;
-        background: transparent !important;
-        cursor: pointer !important;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    }
-
-    /* 激活状态指示条 - 顶部发光条 */
-    .mobile-nav-item::before {
-        content: '' !important;
-        position: absolute !important;
-        top: 0 !important;
-        left: 50% !important;
-        transform: translateX(-50%) scaleX(0) !important;
-        width: 40px !important;
-        height: 3px !important;
-        background: linear-gradient(90deg, transparent, #3b8526, transparent) !important;
-        transition: transform 0.3s ease !important;
-        border-radius: 0 0 2px 2px !important;
-    }
-
-    .mobile-nav-item.active::before {
-        transform: translateX(-50%) scaleX(1) !important;
-    }
-
-    /* 激活状态背景 */
-    .mobile-nav-item.active {
-        color: #3b8526 !important;
-        background: linear-gradient(180deg, rgba(59, 133, 38, 0.1) 0%, transparent 100%) !important;
-    }
-
-    /* 图标样式 */
-    .mobile-nav-item i {
-        font-size: 22px !important;
-        margin-bottom: 3px !important;
-        transition: all 0.25s ease !important;
-    }
-
-    .mobile-nav-item.active i {
-        transform: scale(1.15) translateY(-1px) !important;
-        color: #3b8526 !important;
-        filter: drop-shadow(0 0 4px rgba(59, 133, 38, 0.4)) !important;
-    }
-
-    /* 文字样式 */
-    .mobile-nav-item span {
-        font-size: 10px !important;
-        font-weight: 600 !important;
-        letter-spacing: 0.2px !important;
-        transition: color 0.25s ease !important;
-    }
-
-    .mobile-nav-item.active span {
-        color: #3b8526 !important;
-    }
-
-    /* 按压效果 */
-    .mobile-nav-item:active {
-        transform: scale(0.9) !important;
-    }
-
-    .mobile-nav-item:active i {
-        transform: scale(1.05) !important;
-    }
-
-    /* ================================
-       合并按钮特殊样式 - 突出设计
-       ================================ */
-    .mobile-nav-merge {
-        position: relative !important;
-        border-left: 2px solid rgba(59, 133, 38, 0.4) !important;
-        background: linear-gradient(180deg, rgba(59, 133, 38, 0.12) 0%, rgba(59, 133, 38, 0.03) 100%) !important;
-    }
-
-    .mobile-nav-merge::before {
-        content: '' !important;
-        position: absolute !important;
-        top: 6px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: 28px !important;
-        height: 28px !important;
-        background: linear-gradient(135deg, rgba(59, 133, 38, 0.2) 0%, rgba(59, 133, 38, 0.05) 100%) !important;
-        border-radius: 50% !important;
-        z-index: -1 !important;
-        transition: all 0.3s ease !important;
-    }
-
-    .mobile-nav-merge i {
-        color: #3b8526 !important;
-        opacity: 0.95 !important;
-        font-size: 23px !important;
-        filter: drop-shadow(0 0 2px rgba(59, 133, 38, 0.3)) !important;
-        transition: all 0.3s ease !important;
-    }
-
-    .mobile-nav-merge span {
-        color: #3b8526 !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.3px !important;
-        text-shadow: 0 0 4px rgba(59, 133, 38, 0.2) !important;
-    }
-
-    /* 按压效果 */
-    .mobile-nav-merge:active {
-        background: linear-gradient(180deg, rgba(59, 133, 38, 0.3) 0%, rgba(59, 133, 38, 0.08) 100%) !important;
-    }
-
-    .mobile-nav-merge:active::before {
-        width: 38px !important;
-        height: 38px !important;
-        background: linear-gradient(135deg, rgba(59, 133, 38, 0.35) 0%, rgba(59, 133, 38, 0.1) 100%) !important;
-    }
-
-    .mobile-nav-merge:active i {
-        transform: scale(1.15) !important;
-        opacity: 1 !important;
-        filter: drop-shadow(0 0 6px rgba(59, 133, 38, 0.6)) !important;
-    }
-
-    /* ================================
-       LSP 按钮特殊样式
-       ================================ */
-    .mobile-nav-lsp {
-        position: relative !important;
-        border-left: 2px solid rgba(224, 122, 63, 0.4) !important;
-        background: linear-gradient(180deg, rgba(224, 122, 63, 0.12) 0%, rgba(224, 122, 63, 0.03) 100%) !important;
-    }
-
-    .mobile-nav-lsp i {
-        color: #e07a3f !important;
-        opacity: 0.95 !important;
-        font-size: 22px !important;
-        filter: drop-shadow(0 0 2px rgba(224, 122, 63, 0.3)) !important;
-        transition: all 0.3s ease !important;
-    }
-
-    .mobile-nav-lsp span {
-        color: #e07a3f !important;
-        font-weight: 700 !important;
-        font-size: 10px !important;
-        letter-spacing: 0.3px !important;
-        text-shadow: 0 0 4px rgba(224, 122, 63, 0.2) !important;
-        white-space: nowrap !important;
-    }
-
-    /* 按压效果 */
-    .mobile-nav-lsp:active {
-        background: linear-gradient(180deg, rgba(224, 122, 63, 0.3) 0%, rgba(224, 122, 63, 0.08) 100%) !important;
-    }
-
-    .mobile-nav-lsp:active i {
-        transform: scale(1.15) !important;
-        opacity: 1 !important;
-        filter: drop-shadow(0 0 6px rgba(224, 122, 63, 0.6)) !important;
-    }
-
-    /* 顶部工具栏优化 */
-    .top-bar {
-        padding: 12px 14px;
-        flex-direction: row;
-        justify-content: space-between;
-        background-color: rgba(42, 42, 42, 0.95);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-
-    .page-title {
-        font-size: 17px;
-        font-weight: 700;
-    }
-
-    .page-title i {
-        font-size: 20px;
-    }
-
-    .toolbar-actions {
-        gap: 8px;
-    }
-
-    .btn {
-        padding: 9px 14px;
-        font-size: 12px;
-        border-radius: 0;
-    }
-
-    .btn i {
-        font-size: 14px;
-    }
-
-    /* 手机端按钮文字隐藏，只显示图标 */
-    .btn-text {
-        display: none;
-    }
-
-    /* 抽屉式皮肤列表面板 - 从左侧滑入 */
-    .skin-list-panel {
-        position: fixed;
-        left: 0;
-        top: 0;
-        bottom: 64px;
-        bottom: calc(64px + env(safe-area-inset-bottom));
-        width: 85%;
-        max-width: 280px;
-        height: auto;
-        z-index: 500;
-        transform: translateX(-100%);
-        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        border-right: 3px solid var(--mc-border);
-        background-color: var(--mc-bg-panel);
-        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .skin-list-panel.open {
-        transform: translateX(0);
-    }
-
-    .skin-list-panel .panel-header {
-        padding-top: 54px;
-        padding-top: calc(12px + env(safe-area-inset-top));
-        background: var(--mc-bg-panel-light);
-        border-bottom: 2px solid var(--mc-border);
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .skin-list-panel .panel-title {
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    /* 移动端关闭按钮 */
-    .skin-list-panel .panel-close-btn,
-    .skin-list-panel .mobile-only {
-        width: 32px;
-        height: 32px;
-        background-color: var(--mc-bg-button);
-        border: 2px solid var(--mc-border);
-        border-bottom-width: 3px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--mc-gray-light);
-        cursor: pointer;
-        font-size: 14px;
-        margin-left: auto;
-        flex-shrink: 0;
-    }
-
-    .skin-list-panel .panel-close-btn:active,
-    .skin-list-panel .mobile-only:active {
-        background-color: var(--mc-red);
-        color: white;
-        border-bottom-width: 2px;
-    }
-
-    /* 抽屉式属性面板 - 优化为可滑动关闭 */
-    .properties-panel {
-        position: fixed;
-        right: 0;
-        top: 0;
-        bottom: 64px;
-        bottom: calc(64px + env(safe-area-inset-bottom));
-        width: 85%;
-        max-width: 320px;
-        height: auto;
-        z-index: 500;
-        transform: translateX(100%);
-        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        border-left: 3px solid var(--mc-border);
-        background-color: var(--mc-bg-panel);
-        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .properties-panel.open {
-        transform: translateX(0);
-    }
-
-    .properties-panel .panel-section:first-child .panel-title {
-        padding-top: 54px;
-        padding-top: calc(12px + env(safe-area-inset-top));
-        background: linear-gradient(to bottom, var(--mc-bg-panel-light), var(--mc-bg-panel-light) 70%, transparent);
-        position: sticky;
-        top: 0;
-        z-index: 10;
-    }
-
-    /* 移动端几何层级操作按钮 */
-    .panel-section .panel-title {
-        flex-wrap: wrap;
-    }
-
-    .geometry-actions {
-        order: 3;
-        width: 100%;
-        justify-content: flex-end;
-        margin-top: 8px;
-        padding-top: 8px;
-        border-top: 1px solid var(--mc-border);
-    }
-
-    /* 移动端创建骨骼按钮优化 */
-    .geo-btn-add {
-        width: auto !important;
-        min-width: 90px !important;
-        padding: 6px 10px !important;
-        gap: 6px !important;
-        white-space: nowrap !important;
-    }
-
-    .geo-btn-add i {
-        font-size: 14px !important;
-    }
-
-    .geo-btn-add .geo-btn-text {
-        font-size: 12px !important;
-    }
-
-    .properties-panel .panel-title {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex: 1;
-    }
-
-    .properties-panel .panel-close-btn {
-        width: 32px;
-        height: 32px;
-        background-color: var(--mc-bg-button);
-        border: 2px solid var(--mc-border);
-        border-bottom-width: 3px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--mc-gray-light);
-        cursor: pointer;
-        font-size: 14px;
-        margin-left: auto;
-        flex-shrink: 0;
-    }
-
-    .properties-panel .panel-close-btn:active {
-        background-color: var(--mc-red);
-        color: white;
-        border-bottom-width: 2px;
-    }
-
-    /* 遮罩层 - 增强视觉效果 */
-    .mobile-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: rgba(0, 0, 0, 0.6);
-        z-index: 400;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(2px);
-        -webkit-backdrop-filter: blur(2px);
-    }
-
-    .mobile-overlay.active {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    /* 画布区域全屏 */
-    .content-area {
-        flex: 1;
-    }
-
-    .canvas-container {
-        flex: 1;
-        touch-action: none;
-    }
-
-    /* 皮肤列表面板布局优化 - 完全重置768px样式 */
-    .skin-list-panel {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        bottom: 64px !important;
-        bottom: calc(64px + env(safe-area-inset-bottom)) !important;
-        width: 85% !important;
-        max-width: 280px !important;
-        height: auto !important;
-        z-index: 500 !important;
-        transform: translateX(-100%) !important;
-        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        border-right: 3px solid var(--mc-border) !important;
-        border-bottom: none !important;
-        background-color: var(--mc-bg-panel) !important;
-        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3) !important;
-        display: flex !important;
-        flex-direction: column !important;
-    }
-
-    .skin-list-panel.open {
-        transform: translateX(0) !important;
-    }
-
-    /* 皮肤列表优化 - 列表设计 */
-    #skins {
-        flex: 1;
-        flex-direction: column !important;
-        flex-wrap: nowrap !important;
-        gap: 6px !important;
-        padding: 8px !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        min-height: 0;
-    }
-
-    /* 空列表时的最小高度 */
-    #skins:empty {
-        min-height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #skins:empty::after {
-        content: '暂无皮肤';
-        color: var(--mc-text-muted);
-        font-size: 12px;
-    }
-
-    #skins > .skin {
-        padding: 10px !important;
-        min-height: 64px !important;
-        width: 100% !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 12px !important;
-        border-radius: 0 !important;
-        border: 2px solid var(--mc-border);
-        border-bottom-width: 3px;
-        display: flex !important;
-    }
-
-    #skins > .skin:active {
-        transform: none;
-        background-color: rgba(59, 133, 38, 0.25);
-        border-color: var(--mc-green);
-    }
-
-    #skins > .skin.selected {
-        background-color: rgba(59, 133, 38, 0.35);
-        border-color: var(--mc-green);
-    }
-
-    #skins > .skin img {
-        width: 48px !important;
-        height: 48px !important;
-        flex-shrink: 0 !important;
-        border-radius: 0 !important;
-        border: 1px solid var(--mc-border);
-        image-rendering: pixelated;
-        object-fit: contain;
-    }
-
-    .skin-info {
-        flex: 1 !important;
-        min-width: 0 !important;
-        padding: 0 !important;
-        gap: 4px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        overflow: hidden;
-    }
-
-    .skin-name-text {
-        font-size: 13px !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        text-align: left !important;
-        font-weight: 600 !important;
-        color: white !important;
-        display: block !important;
-    }
-
-    .skin-flags {
-        display: flex !important;
-        gap: 4px !important;
-        flex-wrap: wrap !important;
-    }
-
-    .skin-flag {
-        font-size: 9px;
-        padding: 2px 5px;
-        background-color: var(--mc-bg-panel-light);
-        border: 1px solid var(--mc-border);
-        color: var(--mc-text-muted);
-    }
-
-    .skin-flag.active {
-        background-color: rgba(59, 133, 38, 0.3);
-        color: var(--mc-green-light);
-        border-color: var(--mc-green);
-    }
-
-    .skin-delete-btn {
-        width: 36px !important;
-        height: 36px !important;
-        font-size: 13px;
-        border-radius: 0;
-        flex-shrink: 0;
-    }
-
-    .skin-delete-btn:active {
-        transform: none;
-        background-color: var(--mc-red-hover);
-    }
-
-    /* 添加皮肤和导出按钮 - 固定在底部 */
-    #addSkin, #export {
-        width: calc(100% - 16px) !important;
-        height: 48px !important;
-        margin: 8px !important;
-        margin-top: 4px !important;
-        flex-shrink: 0;
-        border-radius: 0;
-        flex-direction: row !important;
-        justify-content: center !important;
-        gap: 8px !important;
-        display: flex !important;
-        align-items: center !important;
-        list-style: none !important;
-        background-color: var(--mc-green) !important;
-        border: 2px solid var(--mc-border) !important;
-        border-bottom-width: 4px !important;
-        color: white !important;
-        font-size: 14px !important;
-        font-weight: 600 !important;
-        cursor: pointer !important;
-    }
-
-    #addSkin:active, #export:active {
-        transform: none !important;
-        background-color: var(--mc-green-hover) !important;
-    }
-
-    #addSkin i, #export i {
-        font-size: 16px !important;
-    }
-
-    #addSkin span, #export span {
-        font-size: 14px !important;
-        font-weight: 600 !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 8px !important;
-    }
-
-    /* 导出按钮略小的上边距 */
-    #export {
-        margin-top: 0 !important;
-        margin-bottom: 12px !important;
-    }
-
-    /* 属性面板触摸优化 */
-    .prop-row, .prop-select {
-        padding: 14px 16px;
-        border-radius: 0;
-    }
-
-    .prop-row:active, .prop-select:active {
-        background-color: rgba(59, 133, 38, 0.15);
-    }
-
-    .prop-label {
-        font-size: 14px;
-        font-weight: 700;
-    }
-
-    .prop-vec3 input {
-        padding: 10px 6px;
-        font-size: 15px;
-        min-height: 42px;
-        border-radius: 0;
-        text-align: center;
-    }
-
-    .prop-vec3 input:focus {
-        min-height: 46px;
-    }
-
-    .prop-vec3 .axis-label {
-        font-size: 13px;
-        width: 16px;
-        font-weight: 700;
-    }
-
-    .prop-select select {
-        padding: 12px 14px;
-        font-size: 15px;
-        min-height: 44px;
-        border-radius: 0;
-        background-color: var(--mc-bg-panel);
-    }
-
-    .prop-select select:focus {
-        min-height: 48px;
-    }
-
-    /* 层级树触摸优化 */
-    .group-tree {
-        padding: 12px;
-    }
-
-    .group-tree li {
-        padding: 16px 18px;
-        font-size: 15px;
-        min-height: 52px;
-        border-radius: 0;
-        margin-bottom: 8px;
-    }
-
-    .group-tree li:active {
-        transform: scale(0.98);
-        background-color: rgba(59, 133, 38, 0.25);
-    }
-
-    /* 几何层级操作按钮触摸优化 */
-    .geometry-actions {
-        gap: 10px;
-    }
-
-    .geo-btn {
-        width: 44px;
-        height: 44px;
-        font-size: 18px;
-        border-bottom-width: 4px;
-    }
-
-    .geo-btn:active {
-        transform: scale(0.95);
-        background-color: var(--mc-green);
-    }
-
-    .geo-btn-danger:active {
-        background-color: var(--mc-red);
-    }
-
-    /* 属性面板标题优化 */
-    .panel-section .panel-title {
-        padding: 14px 16px;
-        font-size: 15px;
-    }
-
-    .panel-section .panel-title i {
-        font-size: 16px;
-    }
-
-    /* 3D 移动控制器增大 - 优化触摸区域 */
-    #point3DMover {
-        touch-action: none;
-    }
-
-    #point3DMover .circle {
-        width: 20px;
-        height: 20px;
-        left: -10px;
-        top: -10px;
-        border-width: 3px;
-        border-radius: 0;
-    }
-
-    #point3DMover .moveHandle {
-        width: 70px;
-        height: 8px;
-        top: -4px;
-        border-radius: 0;
-    }
-
-    #point3DMover .moveHandle:active {
-        opacity: 0.8;
-    }
-
-    #point3DMover .moveHandle .arrow {
-        border-top-width: 12px;
-        border-bottom-width: 12px;
-        right: -12px;
-        top: -8px;
-    }
-
-    #point3DMover .moveHandle .arrow {
-        border-left-width: 12px;
-    }
-
-    /* 滚动优化 */
-    #skins {
-        -webkit-overflow-scrolling: touch;
-    }
-
-    #skins::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    .properties-panel {
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .properties-panel::-webkit-scrollbar {
-        width: 6px;
-    }
-}
-
-/* ================================
-   手机端适配 - 超窄屏幕
-   ================================ */
-@media (max-width: 400px) {
-    .top-bar {
-        padding: 8px 10px;
-    }
-
-    .page-title {
-        font-size: 14px;
-    }
-
-    .btn {
-        padding: 6px 10px;
-        font-size: 11px;
-    }
-
-    .mobile-nav-item {
-        padding: 4px 6px !important;
-    }
-
-    .mobile-nav-item i {
-        font-size: 18px !important;
-    }
-
-    .mobile-nav-item span {
-        font-size: 9px !important;
-    }
-
-    /* 超窄屏幕创建骨骼按钮优化 */
-    .geo-btn-add {
-        min-width: 85px !important;
-        padding: 5px 8px !important;
-        white-space: nowrap !important;
-    }
-
-    .geo-btn-add i {
-        font-size: 13px !important;
-    }
-
-    .geo-btn-add .geo-btn-text {
-        font-size: 11px !important;
-    }
-
-    .skin-list-panel,
-    .properties-panel {
-        width: 260px;
-    }
-}
-
-/* ================================
-   横屏手机适配
-   ================================ */
-@media (max-width: 900px) and (orientation: landscape) {
-    .mobile-nav {
-        height: 50px;
-    }
-
-    .main-wrapper {
-        margin-bottom: 50px;
-    }
-
-    .mobile-nav-item {
-        flex-direction: row;
-        gap: 6px;
-        padding: 6px 16px;
-    }
-
-    .mobile-nav-item i {
-        font-size: 18px;
-        margin-bottom: 0;
-    }
-
-    .mobile-nav-item span {
-        font-size: 12px;
-    }
-
-    .skin-list-panel,
-    .properties-panel {
-        bottom: 50px;
-    }
-
-    .skin-list-panel .panel-header,
-    .properties-panel .panel-section:first-child .panel-title {
-        padding-top: 40px;
-    }
-}
-
-/* ================================
-   触摸设备优化
-   ================================ */
-@media (hover: none) and (pointer: coarse) {
-    /* 移除 hover 效果，改用 active */
-    .btn:hover {
-        transform: none;
-    }
-
-    .btn:active {
-        transform: scale(0.95);
-    }
-
-    #skins > .skin:hover {
-        transform: none;
-    }
-
-    #skins > .skin:active {
-        transform: scale(0.98);
-    }
-
-    .group-tree li:hover {
-        transform: none;
-    }
-
-    .group-tree li:active {
-        transform: scale(0.98);
-    }
-
-    .skin-delete-btn:hover {
-        transform: none;
-    }
-
-    .skin-delete-btn:active {
-        transform: scale(0.9);
-    }
-
-    #addSkin:hover, #export:hover {
-        transform: none;
-    }
-
-    #addSkin:active, #export:active {
-        transform: scale(0.95);
-    }
-}
-
-/* ================================
-   安全区域适配 (刘海屏/底部手势)
-   ================================ */
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-    @media (max-width: 600px) {
-        .mobile-nav {
-            padding-bottom: env(safe-area-inset-bottom) !important;
-            height: calc(56px + env(safe-area-inset-bottom)) !important;
-        }
-
-        .main-wrapper {
-            margin-bottom: calc(56px + env(safe-area-inset-bottom));
-        }
-
-        .skin-list-panel,
-        .properties-panel {
-            bottom: calc(56px + env(safe-area-inset-bottom));
-        }
-    }
-}
-
-/* ================================
-   工具类
-   ================================ */
-.hidden {
-    display: none !important;
-}
-
-.text-muted {
-    color: var(--mc-text-muted);
-}
-
-/* 移动端导航栏（默认隐藏） */
-.mobile-nav {
-    display: none;
-}
-
-.mobile-overlay {
-    display: none;
-}
-
-@media (max-width: 600px) {
-    .mobile-nav {
-        display: flex !important;
-    }
-
-    .mobile-overlay {
-        display: block;
-    }
+#point3DMover, #primaryCanvas { touch-action: none; }
+@media (pointer: coarse) {
+    #point3DMover .circle { width: 16px; height: 16px; left: -8px; top: -8px; }
+    #point3DMover .moveHandle { height: 8px; top: -4px; }
+    #point3DMover .moveHandle .arrow { right: -12px; top: -8px; border-width: 12px 0 12px 12px; }
 }
 
 </style>
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../styles/index.css">
-    <link rel="stylesheet" href="../styles/replica.css">
-    <link rel="stylesheet" href="../styles/skin-vx.css?v=380cf3f">
+    <link rel="stylesheet" href="../styles/replica.css?v=nav1">
+    <link rel="stylesheet" href="../styles/skin-vx.css?v=nav1">
 </head>
-<body>
-    <!-- 左侧边栏 -->
-    <aside class="sidebar">
-        <div class="logo">
-            <i class="fas fa-palette"></i>
-        </div>
-        <a href="../index.html" class="sidebar-btn" title="返回合并工具">
-            <i class="fas fa-layer-group"></i>
-        </a>
-        <a href="../littleskinpacker/index.html" class="sidebar-btn" title="打开 LittleSkinPacker">
-            <i class="fas fa-tshirt"></i>
-        </a>
-        <div class="version">v1.0</div>
-    </aside>
-
+<body class="studio" id="studio">
     <!-- 主内容区 -->
     <div class="main-wrapper">
         <!-- 顶部工具栏 -->
         <header class="top-bar">
-            <h1 class="page-title">
-                <i class="fas fa-palette"></i>
-                Skin Studio
+            <h1 class="brand" aria-label="Minecraft 皮肤工作室">
+                <svg viewBox="0 0 36 36" width="38" height="38" fill="none" aria-hidden="true">
+                    <path fill="#a9df79" d="M2 9 18 2l16 7-16 7z"/>
+                    <path fill="#eaa854" d="M2 9v18l16 7 16-7V9l-16 7z"/>
+                    <path fill="#a5613e" d="M18 16v18l16-7V9z"/>
+                    <path fill="#5bc684" d="M2 9v9l5 2v-3l5 2v5l6 3V16z"/>
+                    <path fill="#208460" d="M18 16v11l5-2v-4l6-3v3l5-2V9z"/>
+                    <path stroke="#24332b" stroke-width="2.2" stroke-linejoin="round" d="M2 9 18 2l16 7v18l-16 7-16-7zM2 9l16 7 16-7M18 16v18"/>
+                    <path fill="#f0ffb4" d="m9 9 9-4 4 2-9 4z"/>
+                </svg>
+                <span>方块工具箱</span>
             </h1>
+            <nav class="tool-nav" aria-label="皮肤工具">
+                <a href="../index.html"><i class="icon layers" aria-hidden="true"></i>合并工具</a>
+                <a href="#studio" aria-current="page"><i class="icon brush" aria-hidden="true"></i>皮肤工作室</a>
+                <a href="../littleskinpacker/index.html"><i class="icon shirt" aria-hidden="true"></i>皮肤打包</a>
+                <a href="../uvfixer/index.html"><i class="icon grid" aria-hidden="true"></i>UV 修复</a>
+            </nav>
             <div class="toolbar-actions">
-                <a href="../index.html" class="btn btn-secondary" id="backToMerge" title="返回合并工具">
-                    <i class="fas fa-layer-group"></i> <span class="btn-text">合并工具</span>
-                </a>
-                <a href="../littleskinpacker/index.html" class="btn btn-lsp" id="toLSP" title="打开 LittleSkinPacker">
-                    <i class="fas fa-tshirt"></i> <span class="btn-text">LSP</span>
-                </a>
-                <button class="btn btn-primary" id="uploadModel">
-                    <i class="fas fa-upload"></i> <span class="btn-text">上传模型</span>
+                <button type="button" class="btn" id="uploadModel" aria-label="上传模型">
+                    <i class="icon box" aria-hidden="true"></i>上传模型
                 </button>
-                <button class="btn btn-primary btn-ysm" id="ysmImport" title="导入 YSM 源文件、模型和贴图">
-                    <i class="fas fa-wand-magic-sparkles"></i> <span class="ysm-entry-name">YSM<span class="btn-text"> 快捷移植</span></span>
+                <button type="button" class="btn" id="ysmImport" title="导入 YSM 源文件、模型和贴图" aria-label="YSM 快捷移植">
+                    <i class="icon wand" aria-hidden="true"></i><span>YSM<span class="btn-text"> 快捷移植</span></span>
                 </button>
-                <button class="btn btn-primary" id="uploadTexture">
-                    <i class="fas fa-image"></i> <span class="btn-text">上传纹理</span>
+                <button type="button" class="btn" id="uploadTexture" aria-label="上传纹理">
+                    <i class="icon texture" aria-hidden="true"></i>上传纹理
                 </button>
             </div>
+            <button class="studio-language" type="button">English</button>
         </header>
 
         <div class="content-area">
-            <!-- 左侧皮肤列表 -->
-            <div class="skin-list-panel">
-                <div class="panel-header">
-                    <h3 class="panel-title">
-                        <i class="fas fa-list"></i> 皮肤列表
-                    </h3>
-                    <!-- 移动端关闭按钮（仅移动端显示） -->
-                    <button class="panel-close-btn mobile-only" onclick="document.querySelector('.skin-list-panel').classList.remove('open'); document.querySelector('.mobile-overlay')?.classList.remove('active');" style="display:none;">
-                        <i class="fas fa-times"></i>
-                    </button>
+            <aside class="skin-list-panel studio-dock" id="skinsDock" aria-label="皮肤列表">
+                <header class="dock-header">
+                    <h2>皮肤列表</h2><span class="dock-count" id="skinCount"></span>
+                    <button type="button" class="dock-toggle" aria-controls="skinsDock" aria-label="展开或收起皮肤列表" title="展开或收起皮肤列表" aria-expanded="true"></button>
+                </header>
+                <ul id="skins"></ul>
+                <div class="skin-actions">
+                    <button id="addSkin" type="button">添加皮肤</button>
+                    <button id="export" type="button">导出包</button>
                 </div>
-                <!-- 皮肤列表容器 -->
-                <ul id="skins">
-                    <!-- 动态生成的皮肤项 -->
-                </ul>
-                <!-- 添加皮肤按钮 -->
-                <li id="addSkin">
-                    <span><i class="fas fa-plus"></i> 添加皮肤</span>
-                </li>
-                <!-- 导出按钮 -->
-                <li id="export">
-                    <span><i class="fas fa-download"></i> 导出包</span>
-                </li>
-            </div>
+            </aside>
 
-            <!-- 中间画布区域 -->
             <div class="canvas-container">
                 <canvas id="primaryCanvas"></canvas>
                 
@@ -1954,88 +293,53 @@ html, body {
                 </div>
             </div>
 
-            <!-- 右侧属性面板 -->
-            <div class="properties-panel">
-                <div class="panel-section">
-                    <h3 class="panel-title">
-                        <i class="fas fa-cog"></i> 属性
-                        <button class="panel-close-btn mobile-only" onclick="document.querySelector('.properties-panel').classList.remove('open'); document.querySelector('.mobile-overlay')?.classList.remove('active');" style="display:none;">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </h3>
+            <aside class="properties-panel studio-dock" id="propertiesDock" data-view="tree" aria-label="属性">
+                <header class="dock-header">
+                    <h2>属性</h2>
+                    <div class="dock-switch">
+                        <button type="button" data-view="tree" aria-controls="treePanel" aria-pressed="true">几何层级</button>
+                        <button type="button" data-view="edit" aria-controls="editorPanel" aria-pressed="false">属性</button>
+                    </div>
+                    <button type="button" class="dock-toggle" aria-controls="propertiesDock" aria-label="展开或收起属性栏" title="展开或收起属性栏" aria-expanded="true"></button>
+                </header>
+                <section id="editorPanel">
+                    <div class="selection-info">
+                        <strong id="selectionName"></strong>
+                        <button type="button" id="deleteBone" title="删除骨骼" hidden>删除骨骼</button>
+                    </div>
                     <ul id="inspector" class="inspector-list">
-                        <li id="inspectDefaultActions" class="action-buttons">
-                            <div class="prop-label" style="color: var(--mc-text-muted); font-size: 12px;">
-                                <i class="fas fa-info-circle"></i> 选择骨骼或组以编辑属性
-                            </div>
-                        </li>
+                        <li id="inspectDefaultActions">选择骨骼或组以编辑属性</li>
                     </ul>
-                </div>
-
-                <div class="panel-section">
-                    <h3 class="panel-title">
-                        <i class="fas fa-sitemap"></i> 几何层级
-                        <div class="geometry-actions">
-                            <button class="geo-btn geo-btn-add" id="addBoneFromGeo" title="创建骨骼">
-                                <i class="fas fa-plus"></i>
-                                <span class="geo-btn-text">创建骨骼</span>
-                            </button>
-                            <button class="geo-btn geo-btn-primary" id="autoGroupBtn" title="自动分组">
-                                <i class="fas fa-magic"></i>
-                                <span class="geo-btn-text">自动分组</span>
-                            </button>
-                            <button class="geo-btn geo-btn-primary" id="uploadPivotJsonBtn" title="枢纽点映射">
-                                <i class="fas fa-map-pin"></i>
-                                <span class="geo-btn-text">枢纽点映射</span>
-                            </button>
-                            <button class="geo-btn geo-btn-danger" id="deleteBone" title="删除骨骼" style="display:none;">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    </h3>
-                    <ul id="groupTree" class="group-tree" multiple>
-                        <!-- 层级树将动态生成 -->
-                    </ul>
-                </div>
-            </div>
+                </section>
+                <section id="treePanel">
+                    <div class="tree-title"><h2>几何层级</h2><span class="dock-count" id="treeCount"></span></div>
+                    <div class="geometry-actions">
+                        <button type="button" id="addBoneFromGeo">创建骨骼</button>
+                        <button type="button" id="autoGroupBtn">自动分组</button>
+                        <button type="button" id="uploadPivotJsonBtn">枢纽点映射</button>
+                    </div>
+                    <ul id="groupTree" class="group-tree" aria-label="几何层级"></ul>
+                    <p class="tree-empty">请先上传一个 OBJ 模型！</p>
+                </section>
+            </aside>
         </div>
     </div>
 
-    <!-- 移动端底部导航栏 -->
-    <nav class="mobile-nav">
-        <div class="mobile-nav-item" id="mobileNavSkins">
-            <i class="fas fa-list"></i>
-            <span>皮肤</span>
-        </div>
-        <div class="mobile-nav-item active" id="mobileNavCanvas">
-            <i class="fas fa-cube"></i>
-            <span>模型</span>
-        </div>
-        <div class="mobile-nav-item" id="mobileNavProps">
-            <i class="fas fa-cog"></i>
-            <span>属性</span>
-        </div>
-        <a href="../littleskinpacker/index.html" class="mobile-nav-item mobile-nav-lsp" title="切换到 LittleSkinPacker">
-            <i class="fas fa-tshirt"></i>
-            <span>LSP</span>
-        </a>
-        <a href="../index.html" class="mobile-nav-item mobile-nav-merge" title="切换到合并工具">
-            <i class="fas fa-layer-group"></i>
-            <span>合并</span>
-        </a>
+    <nav class="mobile-nav" aria-label="编辑区域">
+        <button type="button" class="mobile-nav-item" id="mobileNavSkins" data-panel="skins" aria-controls="skinsDock"><i class="icon shirt" aria-hidden="true"></i>皮肤</button>
+        <button type="button" class="mobile-nav-item" id="mobileNavCanvas" data-panel="canvas" aria-controls="primaryCanvas"><i class="icon box" aria-hidden="true"></i>模型</button>
+        <button type="button" class="mobile-nav-item" id="mobileNavProps" data-panel="properties" aria-controls="propertiesDock"><i class="icon sliders" aria-hidden="true"></i>属性</button>
     </nav>
-
-    <!-- 移动端遮罩层 -->
-    <div class="mobile-overlay"></div>
 
     <div id="ysmImportModal" class="ysm-modal" hidden>
         <div class="ysm-modal-card" role="dialog" aria-modal="true" aria-labelledby="ysmModalTitle">
             <div class="ysm-modal-header">
                 <div>
-                    <div id="ysmModalTitle" class="ysm-modal-title"><i class="fas fa-wand-magic-sparkles"></i> YSM 快捷移植</div>
+                    <div id="ysmModalTitle" class="ysm-modal-title"><i class="icon wand" aria-hidden="true"></i> YSM 快捷移植</div>
                     <div class="ysm-modal-subtitle">把 YSM 几何模型转换为可编辑的 Bedrock 皮肤模型</div>
                 </div>
-                <button id="ysmImportClose" class="ysm-modal-close" type="button" title="关闭">×</button>
+                <button class="studio-language" type="button">English</button>
+                <button id="ysmImportClose" class="ysm-modal-close" type="button" title="关闭" aria-label="关闭">×</button>
             </div>
             <div class="ysm-modal-body">
                 <details id="ysmFiles" open>
@@ -2045,23 +349,26 @@ html, body {
                         <span class="ysm-file-title">YSM 压缩包（推荐）</span>
                         <span class="ysm-file-hint">自动读取 ysm.json（可选）、模型 JSON 和主贴图</span>
                         <input id="ysmPackageInput" type="file" accept=".zip,application/zip">
-                        <span id="ysmPackageStatus" class="ysm-file-status">尚未选择压缩包</span>
+                        <span class="ysm-file-row"><span class="ysm-file-action">选择文件</span><span id="ysmPackageStatus" class="ysm-file-status">尚未选择压缩包</span></span>
                     </label>
                     <div class="ysm-file-divider"><span>或分别选择</span></div>
                     <label class="ysm-file-card">
                         <span class="ysm-file-title">ysm.json 源文件</span>
                         <span class="ysm-file-hint">用于读取名称和动作/表情清单</span>
                         <input id="ysmSourceInput" type="file" accept=".json,.ysm,application/json,text/plain">
+                        <span class="ysm-file-row"><span class="ysm-file-action">选择文件</span><span class="ysm-file-status">未选择文件</span></span>
                     </label>
                     <label class="ysm-file-card">
                         <span class="ysm-file-title">主模型 JSON</span>
                         <span class="ysm-file-hint">通常是 models/main.json</span>
                         <input id="ysmModelInput" type="file" accept=".json,application/json">
+                        <span class="ysm-file-row"><span class="ysm-file-action">选择文件</span><span class="ysm-file-status">未选择文件</span></span>
                     </label>
                     <label class="ysm-file-card">
                         <span class="ysm-file-title">主贴图 PNG</span>
                         <span class="ysm-file-hint">与模型 UV 对应的原始贴图</span>
                         <input id="ysmTextureInput" type="file" accept="image/png,image/*">
+                        <span class="ysm-file-row"><span class="ysm-file-action">选择文件</span><span class="ysm-file-status">未选择文件</span></span>
                     </label>
                 </div>
                 </details>
@@ -4184,26 +2491,17 @@ class PropertyEditor {
     }
 
     clear() {
-        let defaultActions = document.getElementById("inspectDefaultActions");
-        // 完全清空容器
-        this.container.innerHTML = '';
-        // 重新添加 defaultActions
-        this.container.appendChild(defaultActions);
-        // 重置默认提示内容
-        defaultActions.innerHTML = `
-            <div class="prop-label" style="color: var(--mc-text-muted); font-size: 12px;">
-                <i class="fas fa-info-circle"></i> 选择骨骼或组以编辑属性
-            </div>
-        `;
+        this.container.replaceChildren(document.getElementById('inspectDefaultActions'));
     }
 
-    addVecF(name, initialValue, cb) {
+    addVecF(name, initialValue, cb, step = 0.1) {
         let li = document.createElement("li");
         li.classList.add("prop-row");
         
         let labelDom = document.createElement("span");
         labelDom.classList.add("prop-label");
-        labelDom.textContent = name;
+        labelDom.id = "field-" + this.container.childElementCount;
+        StudioI18n.bind(labelDom, name);
         li.appendChild(labelDom);
         
         let vecContainer = document.createElement("div");
@@ -4218,14 +2516,19 @@ class PropertyEditor {
             let axisLabel = document.createElement("span");
             axisLabel.classList.add("axis-label", axisLabels[i].toLowerCase());
             axisLabel.textContent = axisLabels[i];
+            axisLabel.id = labelDom.id + "-" + i;
             vecContainer.appendChild(axisLabel);
-            
-            let tb = document.createElement("input");
+            const tb = document.createElement("input");
             tb.type = "number";
-            tb.step = "0.1";
-            tb.value = value[i].toFixed(1);
+            tb.step = step;
+            tb.setAttribute("aria-labelledby", labelDom.id + " " + axisLabel.id);
+            tb.value = value[i].toFixed(step === 1 ? 0 : 1);
             tb.addEventListener("change", () => {
-                value[i] = parseFloat(tb.value);
+                if (!Number.isFinite(tb.valueAsNumber)) {
+                    tb.value = value[i];
+                    return;
+                }
+                value[i] = tb.valueAsNumber;
                 cb([...value]);
             });
             vecContainer.appendChild(tb);
@@ -4242,20 +2545,18 @@ class PropertyEditor {
         };
     }
 
-    addDropDown(name, values, displayValues, defaultValue, cb) {
-        let li = document.createElement("li");
-        li.classList.add("prop-select");
-        
-        let labelDom = document.createElement("label");
-        labelDom.textContent = name;
-        li.appendChild(labelDom);
-        
-        let selectDom = document.createElement("select");
-        for (let i = 0; i < values.length; i++) {
-            let el = document.createElement("option");
-            el.textContent = displayValues[i];
-            el.value = values[i];
-            selectDom.appendChild(el);
+    addDropDown(name, values, defaultValue, cb) {
+        const li = document.createElement("li");
+        li.className = "prop-select";
+        const label = document.createElement("label");
+        const selectDom = document.createElement("select");
+        selectDom.id = label.htmlFor = "field-" + this.container.childElementCount;
+        StudioI18n.bind(label, name);
+        li.appendChild(label);
+        for (const value of values) {
+            const option = new Option(value, value);
+            if (value === "") StudioI18n.bind(option, "无 (根骨骼)");
+            selectDom.appendChild(option);
         }
         selectDom.value = defaultValue;
         selectDom.addEventListener("change", () => {
@@ -4285,8 +2586,9 @@ class PrimaryCanvas {
         // 触摸手势支持
         this.setupTouchGestures();
 
-        window.addEventListener('resize', () => this.draw(), false);
         this.drawCallbacks = [];
+        this.observer = new ResizeObserver(() => this.draw());
+        this.observer.observe(this.canvas);
     }
     
     // 设置触摸手势
@@ -4316,6 +2618,7 @@ class PrimaryCanvas {
         }, { passive: false });
         
         this.canvas.addEventListener("touchmove", (ev) => {
+            if (ev.cancelable) ev.preventDefault();
             if (ev.touches.length === 1) {
                 // 单指：旋转模型
                 const touchX = ev.touches[0].clientX;
@@ -4327,7 +2630,6 @@ class PrimaryCanvas {
                 lastTouchY = touchY;
             } else if (ev.touches.length === 2) {
                 // 双指：缩放和旋转
-                ev.preventDefault();
                 const dx = ev.touches[0].clientX - ev.touches[1].clientX;
                 const dy = ev.touches[0].clientY - ev.touches[1].clientY;
                 const distance = Math.sqrt(dx * dx + dy * dy);
@@ -4429,16 +2731,14 @@ class Point3DMover {
             capturedPointerId = ev.pointerId;
             dom.setPointerCapture(ev.pointerId);
 
-            let x = ev.pageX - this.relativeTo.offsetLeft;
-            let y = ev.pageY - this.relativeTo.offsetTop;
-            offset = findWorldPosition(x, y);
+            const rect = this.relativeTo.getBoundingClientRect();
+            offset = findWorldPosition(ev.clientX - rect.left, ev.clientY - rect.top);
             vec3.sub(offset, offset, this.point);
         });
         dom.addEventListener("pointermove", (ev) => {
             if (this.callback !== null && ev.pointerId === capturedPointerId) {
-                let x = ev.pageX - this.relativeTo.offsetLeft;
-                let y = ev.pageY - this.relativeTo.offsetTop;
-                let p = findWorldPosition(x, y);
+                const rect = this.relativeTo.getBoundingClientRect();
+                let p = findWorldPosition(ev.clientX - rect.left, ev.clientY - rect.top);
                 vec3.sub(p, p, offset);
                 this.point[axisNo] = p[axisNo];
 
@@ -4464,8 +2764,8 @@ class Point3DMover {
     setPoint(p, cb) {
         this.point = p;
         this.callback = cb;
-        if (p === null)
-            return;
+        this.container.hidden = p === null;
+        if (p === null) return;
         let sp = this.primaryCanvas.renderer.sceneToScreen(p);
         let spX = this.primaryCanvas.renderer.sceneToScreen([p[0] + 3, p[1], p[2]]);
         let spY = this.primaryCanvas.renderer.sceneToScreen([p[0], p[1] + 3, p[2]]);
@@ -4502,7 +2802,6 @@ class GroupList {
         this.selectionMap[GroupList.TYPE_BONE] = new Map();
         this.selectionMap[GroupList.TYPE_GROUP] = new Map();
         this.selectedElement = null;
-        this.propertyEditorContainer = null;
         this.skin = null;
     }
 
@@ -4511,404 +2810,62 @@ class GroupList {
     }
 
     setObjects(objects, bones) {
-        // 保存当前选中状态
-        const savedType = this.selectionType;
-        const savedObject = this.selection;
-
-        // Clear old groups
-        while (this.container.firstChild)
-            this.container.removeChild(this.container.lastChild);
-        this.selectedElement = null;
-        if (this.propertyEditorContainer) {
-            this.propertyEditorContainer.remove();
-            this.propertyEditorContainer = null;
-        }
-
-        this.selectionMap[GroupList.TYPE_BONE].clear();
-        this.selectionMap[GroupList.TYPE_GROUP].clear();
-
-        // 按原始顺序创建骨骼列表
-        for (let bone of bones) {
-            let rel = this.createElementDOM(GroupList.TYPE_BONE, bone, bone.name, 0);
-            this.selectionMap[GroupList.TYPE_BONE].set(bone, rel);
-            this.container.appendChild(rel);
-
-            // 添加该骨骼的组
-            for (let groupIdx of bone.groups) {
-                let group = objects[groupIdx[0]].groups[groupIdx[1]];
-                let el = this.createElementDOM(GroupList.TYPE_GROUP, group, group.displayName, 1);
-                this.selectionMap[GroupList.TYPE_GROUP].set(group, el);
-                el.style.paddingLeft = "20px";
-                this.container.appendChild(el);
+        const scrollTop = this.container.scrollTop;
+        this.container.replaceChildren();
+        for (const entries of Object.values(this.selectionMap)) entries.clear();
+        for (const bone of bones) {
+            this.addRow(GroupList.TYPE_BONE, bone, bone.name);
+            for (const [objectIndex, groupIndex] of bone.groups) {
+                const group = objects[objectIndex].groups[groupIndex];
+                this.addRow(GroupList.TYPE_GROUP, group, group.displayName);
             }
         }
-
-        // 恢复选中状态
-        this.setSelection(savedType, savedObject, false);
-
-        // 刷新删除按钮状态
-        this.updateDeleteButton();
+        document.getElementById("treeCount").textContent = this.container.childElementCount;
+        for (const button of document.querySelectorAll(".geometry-actions button")) button.disabled = !this.skin.model;
+        if (this.selectionMap[this.selectionType]?.has(this.selection)) {
+            this.setSelection(this.selectionType, this.selection);
+            this.container.scrollTop = scrollTop;
+        } else {
+            this.setSelection(null, null);
+        }
     }
 
-    setSelection(type, object, skipPropertyEditor = false) {
-        console.log('setSelection', { type, object, skipPropertyEditor });
-
-        // 先移除旧的属性编辑器
-        if (this.propertyEditorContainer) {
-            this.propertyEditorContainer.remove();
-            this.propertyEditorContainer = null;
-        }
-
-        // 移除旧的选中状态
-        if (this.selectedElement !== null) {
+    setSelection(type, object) {
+        if (this.selectedElement) {
             this.selectedElement.classList.remove("selected");
+            this.selectedElement.firstElementChild.setAttribute("aria-pressed", "false");
         }
-
         this.selectionType = type;
         this.selection = object;
-
-        // 获取选中的 DOM 元素
-        if (type && object) {
-            this.selectedElement = this.selectionMap[type] ? this.selectionMap[type].get(object) : null;
-        } else {
-            this.selectedElement = null;
-        }
-
-        if (this.selectedElement === undefined)
-            this.selectedElement = null;
-        if (this.selectedElement !== null) {
+        this.selectedElement = this.selectionMap[type]?.get(object) || null;
+        if (this.selectedElement) {
             this.selectedElement.classList.add("selected");
+            this.selectedElement.firstElementChild.setAttribute("aria-pressed", "true");
         }
-
-        // 调用回调
-        if (this.selectCallback) {
-            this.selectCallback(type, object);
-        }
-
-        // 更新删除按钮显示状态
-        this.updateDeleteButton();
-        
-        // 创建属性编辑器
-        if (!skipPropertyEditor && type && object) {
-            this.insertPropertyEditor(type, object);
-        }
+        this.selectCallback(type, object);
+        this.selectedElement?.scrollIntoView({block: 'nearest'});
     }
 
-    updateDeleteButton() {
-        const deleteBtn = document.getElementById("deleteBone");
-        if (!deleteBtn) return;
-
-        // 只有选中骨骼时才显示删除按钮
-        if (this.selectionType === GroupList.TYPE_BONE && this.selection) {
-            deleteBtn.style.display = "flex";
-        } else {
-            deleteBtn.style.display = "none";
-        }
-    }
-
-    insertPropertyEditor(type, object) {
-        console.log('insertPropertyEditor', { type, object });
-
-        // 先删除旧的属性编辑器
-        if (this.propertyEditorContainer) {
-            this.propertyEditorContainer.remove();
-            this.propertyEditorContainer = null;
-        }
-
-        if (!this.skin) {
-            console.log('no skin');
-            return;
-        }
-
-        if (!type || !object) {
-            console.log('no type or object');
-            return;
-        }
-
-        const editorLi = document.createElement("li");
-        editorLi.style.cssText = `padding:0;margin:0;background-color:var(--mc-bg-panel-light);border:2px solid var(--mc-border);border-top:none;border-bottom-width:4px;`;
-
-        const editorDiv = document.createElement("div");
-        editorDiv.style.cssText = `padding:12px;display:flex;flex-direction:column;gap:10px;`;
-
-        // 骨骼 - 显示 Pivot、Rotation、Parent
-        if (type === GroupList.TYPE_BONE && object.pivot) {
-            console.log('TYPE_BONE', object);
-
-            // Pivot
-            const pivotRow = this.createPivotInput(object.pivot, (val) => {
-                object.pivot = val;
-                this.skin.postSaveProperties();
-            });
-            editorDiv.appendChild(pivotRow);
-
-            // Rotation
-            const rotationRow = this.createRotationInput(object.rotation, (val) => {
-                if (val[0] === 0 && val[1] === 0 && val[2] === 0) {
-                    delete object.rotation;
-                } else {
-                    object.rotation = val;
-                }
-                this.skin.postSaveProperties();
-            });
-            editorDiv.appendChild(rotationRow);
-
-            // Parent
-            const parentRow = this.createParentSelect(object, (newParent) => {
-                if (newParent === "") {
-                    delete object.parent;
-                } else {
-                    object.parent = newParent;
-                }
-                this.skin.postSaveProperties();
-                this.setObjects(this.skin.model.objects, this.skin.bones);
-            });
-            editorDiv.appendChild(parentRow);
-        }
-        // 组/物体 - 显示 Bone 选择器
-        else if (type === GroupList.TYPE_GROUP) {
-            console.log('TYPE_GROUP', object);
-            
-            if (object.bone && this.skin.bones.length > 0) {
-                const boneRow = this.createBoneSelect(object.bone, (newBone) => {
-                    const idx = object.bone.groups.indexOf(object.indexTab);
-                    if (idx >= 0) object.bone.groups.splice(idx, 1);
-                    object.bone = newBone;
-                    newBone.groups.push(object.indexTab);
-                    this.setObjects(this.skin.model.objects, this.skin.bones);
-                    this.skin.saveBonesToLS();
-                });
-                editorDiv.appendChild(boneRow);
-            } else {
-                const tipDiv = document.createElement("div");
-                tipDiv.style.cssText = `padding:10px;text-align:center;color:var(--mc-text-muted);font-size:12px;`;
-                tipDiv.textContent = "该组未关联骨骼";
-                editorDiv.appendChild(tipDiv);
-            }
-        }
-
-        editorLi.appendChild(editorDiv);
-
-        if (this.selectedElement && this.selectedElement.parentNode) {
-            this.container.insertBefore(editorLi, this.selectedElement.nextSibling);
-        } else {
-            this.container.appendChild(editorLi);
-        }
-
-        this.propertyEditorContainer = editorLi;
-        console.log('property editor created');
-    }
-
-    // 创建 Pivot 输入器
-    createPivotInput(pivot, onChange) {
-        const row = document.createElement("div");
-        row.className = "prop-row";
-        row.style.cssText = `display:flex;flex-direction:column;align-items:center;padding:10px 12px;background-color:var(--mc-bg-button);border:2px solid var(--mc-border);border-bottom-width:4px;margin-bottom:10px;gap:8px;width:100%;`;
-
+    addRow(type, object, name) {
+        const row = document.createElement("li");
+        row.className = type === GroupList.TYPE_BONE ? "bone-row" : "group-row";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-pressed", "false");
+        const icon = document.createElement("i");
+        icon.className = type === GroupList.TYPE_BONE ? "icon bone" : "icon box";
+        icon.setAttribute("aria-hidden", "true");
         const label = document.createElement("span");
-        label.className = "prop-label";
-        label.textContent = "Pivot";
-        label.style.cssText = `font-size:12px;font-weight:600;color:var(--mc-gray-light);`;
-        row.appendChild(label);
-
-        const inputs = document.createElement("div");
-        inputs.className = "prop-vec3";
-        inputs.style.cssText = `display:flex;align-items:center;justify-content:center;gap:3px;`;
-
-        const axes = [
-            { name: 'X', color: '#ff6666' },
-            { name: 'Y', color: '#66ff66' },
-            { name: 'Z', color: '#6666ff' }
-        ];
-
-        axes.forEach((axis, i) => {
-            const axisLabel = document.createElement("span");
-            axisLabel.className = "axis-label " + axis.name.toLowerCase();
-            axisLabel.textContent = axis.name;
-            axisLabel.style.cssText = `font-size:10px;color:${axis.color};width:10px;text-align:center;font-weight:700;flex-shrink:0;`;
-            inputs.appendChild(axisLabel);
-
-            const input = document.createElement("input");
-            input.type = "number";
-            input.step = "0.1";
-            input.value = (pivot[i] || 0).toFixed(1);
-            input.style.cssText = `width:38px;min-width:38px;padding:3px 2px;background:var(--mc-bg-panel);border:2px solid var(--mc-border);color:var(--mc-gray-light);font-size:11px;text-align:center;border-radius:0;`;
-            input.addEventListener("change", () => {
-                pivot[i] = parseFloat(input.value) || 0;
-                onChange([...pivot]);
-            });
-            inputs.appendChild(input);
-        });
-
-        row.appendChild(inputs);
-        return row;
-    }
-
-    // 创建 Rotation 输入器
-    createRotationInput(rotation, onChange) {
-        const row = document.createElement("div");
-        row.className = "prop-row";
-        row.style.cssText = `display:flex;flex-direction:column;align-items:center;padding:10px 12px;background-color:var(--mc-bg-button);border:2px solid var(--mc-border);border-bottom-width:4px;margin-bottom:10px;gap:8px;width:100%;`;
-
-        const label = document.createElement("span");
-        label.className = "prop-label";
-        label.textContent = "Rotation";
-        label.style.cssText = `font-size:12px;font-weight:600;color:var(--mc-gray-light);`;
-        row.appendChild(label);
-
-        const inputs = document.createElement("div");
-        inputs.className = "prop-vec3";
-        inputs.style.cssText = `display:flex;align-items:center;justify-content:center;gap:3px;`;
-
-        const rot = rotation || [0, 0, 0];
-        const axes = [
-            { name: 'X', color: '#ff6666' },
-            { name: 'Y', color: '#66ff66' },
-            { name: 'Z', color: '#6666ff' }
-        ];
-
-        axes.forEach((axis, i) => {
-            const axisLabel = document.createElement("span");
-            axisLabel.className = "axis-label " + axis.name.toLowerCase();
-            axisLabel.textContent = axis.name;
-            axisLabel.style.cssText = `font-size:10px;color:${axis.color};width:10px;text-align:center;font-weight:700;flex-shrink:0;`;
-            inputs.appendChild(axisLabel);
-
-            const input = document.createElement("input");
-            input.type = "number";
-            input.step = "1";
-            // 显示时取相反数
-            input.value = rot[i] !== 0 ? (-rot[i]).toFixed(0) : "0";
-            input.style.cssText = `width:38px;min-width:38px;padding:3px 2px;background:var(--mc-bg-panel);border:2px solid var(--mc-border);color:var(--mc-gray-light);font-size:11px;text-align:center;border-radius:0;`;
-            input.addEventListener("change", () => {
-                const val = parseFloat(input.value) || 0;
-                rot[i] = -val;  // 存储时取相反数
-                onChange([...rot]);
-            });
-            inputs.appendChild(input);
-        });
-
-        row.appendChild(inputs);
-        return row;
-    }
-
-    // 创建 Parent 选择器
-    createParentSelect(bone, onChange) {
-        const row = document.createElement("div");
-        row.className = "prop-select";
-        row.style.cssText = `display:flex;flex-direction:column;align-items:center;padding:10px 12px;background-color:var(--mc-bg-button);border:2px solid var(--mc-border);border-bottom-width:4px;margin-bottom:10px;gap:6px;width:100%;`;
-
-        const label = document.createElement("label");
-        label.textContent = "Parent";
-        label.style.cssText = `font-size:12px;font-weight:600;color:var(--mc-gray-light);`;
-        row.appendChild(label);
-
-        const select = document.createElement("select");
-        select.style.cssText = `width:150px;min-width:150px;padding:6px 8px;background:var(--mc-bg-panel);border:2px solid var(--mc-border);color:var(--mc-gray-light);font-size:12px;cursor:pointer;border-radius:0;`;
-
-        // "无"选项
-        const noneOpt = document.createElement("option");
-        noneOpt.textContent = "无 (根骨骼)";
-        noneOpt.value = "";
-        select.appendChild(noneOpt);
-
-        // 所有其他骨骼
-        this.skin.bones.forEach(b => {
-            if (b !== bone) {
-                const opt = document.createElement("option");
-                opt.textContent = b.name;
-                opt.value = b.name;
-                select.appendChild(opt);
-            }
-        });
-
-        if (bone.parent) {
-            select.value = bone.parent;
-        }
-
-        select.addEventListener("change", () => {
-            onChange(select.value);
-        });
-
-        row.appendChild(select);
-        return row;
-    }
-
-    // 创建 Bone 选择器
-    createBoneSelect(currentBone, onChange) {
-        const row = document.createElement("div");
-        row.className = "prop-select";
-        row.style.cssText = `display:flex;flex-direction:column;align-items:center;padding:10px 12px;background-color:var(--mc-bg-button);border:2px solid var(--mc-border);border-bottom-width:4px;margin-bottom:10px;gap:6px;width:100%;`;
-
-        const label = document.createElement("label");
-        label.textContent = "Bone";
-        label.style.cssText = `font-size:12px;font-weight:600;color:var(--mc-gray-light);`;
-        row.appendChild(label);
-
-        const select = document.createElement("select");
-        select.style.cssText = `width:150px;min-width:150px;padding:6px 8px;background:var(--mc-bg-panel);border:2px solid var(--mc-border);color:var(--mc-gray-light);font-size:12px;cursor:pointer;border-radius:0;`;
-
-        this.skin.bones.forEach(b => {
-            const opt = document.createElement("option");
-            opt.textContent = b.name;
-            opt.value = b.name;
-            select.appendChild(opt);
-        });
-
-        select.value = currentBone.name;
-        select.addEventListener("change", () => {
-            const newBone = this.skin.bones.find(b => b.name === select.value);
-            if (newBone) onChange(newBone);
-        });
-
-        row.appendChild(select);
-        return row;
-    }
-
-    createElementDOM(type, object, name, level = 0) {
-        let e = document.createElement("li");
-        
-        // 根据类型设置图标
-        let icon = document.createElement("i");
-        icon.style.cssText = `
-            margin-right: 8px;
-            color: var(--mc-green);
-            font-size: 12px;
-            width: 14px;
-            text-align: center;
-        `;
-        
-        if (type === GroupList.TYPE_BONE) {
-            // 骨骼使用骨头图标
-            icon.className = "fas fa-bone";
-        } else if (type === GroupList.TYPE_GROUP) {
-            // 组/物体使用立方体图标
-            icon.className = "fas fa-cube";
-        }
-        
-        e.appendChild(icon);
-        
-        let text = document.createElement("span");
-        text.classList.add("bone-name");
-        text.textContent = name;
-        
-        // 如果有层级，添加缩进和连接线
-        if (level > 0) {
-            text.style.paddingLeft = (level * 16) + "px";
-            text.style.position = "relative";
-            // 添加连接线
-            text.style.borderLeft = "1px dashed var(--mc-text-muted)";
-            text.style.marginLeft = "4px";
-        }
-        
-        e.addEventListener("click", () => {
-            if (this.selectedElement !== e)
-                this.setSelection(type, object, false);  // 创建属性编辑器
-            else
-                this.setSelection(null, null, true);  // 不创建
-        });
-        e.appendChild(text);
-        return e;
+        label.className = "bone-name";
+        label.textContent = button.title = name;
+        button.append(icon, label);
+        row.appendChild(button);
+        button.onclick = () => {
+            if (this.selectedElement === row && document.getElementById('editorPanel').getClientRects().length) this.setSelection(null, null);
+            else this.setSelection(type, object);
+        };
+        this.selectionMap[type].set(object, row);
+        this.container.appendChild(row);
     }
 
 }
@@ -5078,10 +3035,8 @@ class SkinListUi {
     }
 
     setSkinList(skinList) {
-        let exportBtn = document.getElementById("export");
-        let addSkinBtn = document.getElementById("addSkin");
-        while (this.container.firstChild)
-            this.container.removeChild(this.container.lastChild);
+        document.getElementById("skinCount").textContent = skinList.length;
+        this.container.replaceChildren();
         for (let skin of this.skinList)
             skin.updateCb.delete(this.skinUpdateCb);
         this.skinList = skinList;
@@ -5093,8 +3048,6 @@ class SkinListUi {
             this.container.appendChild(dom);
             skin.updateCb.add(this.skinUpdateCb);
         }
-        this.container.appendChild(addSkinBtn);
-        this.container.appendChild(exportBtn);
         for (let skin of skinList)
             this.redrawSkin(skin);
     }
@@ -5105,76 +3058,60 @@ class SkinListUi {
         this.renderer.setModel(skin.model);
         this.renderer.setTexture(skin.image);
         this.renderer.draw();
-        this.skinDomList[skin.index].img.src = this.renderCanvas.toDataURL();
+        const row = this.skinDomList[skin.index];
+        row.img.src = this.renderCanvas.toDataURL();
+        row.modelFlag.classList.toggle('active', !!skin.model);
+        row.textureFlag.classList.toggle('active', !!skin.image);
     }
 
     setSelected(skin) {
-        if (skin.index >= this.skinList.length || this.skinList[skin.index] !== skin)
-            skin = null;
-        if (this.selectedSkinDom !== null)
-            this.selectedSkinDom.classList.remove("selected");
-        this.selectedSkinDom = skin ? this.skinDomList[skin.index] : null;
-        if (this.selectedSkinDom !== null)
-            this.selectedSkinDom.classList.add("selected");
+        if (this.selectedSkinDom) {
+            this.selectedSkinDom.classList.remove('selected');
+            this.selectedSkinDom.querySelector('.skin-select').setAttribute('aria-pressed', 'false');
+        }
+        this.selectedSkinDom = this.skinDomList[skin.index];
+        this.selectedSkinDom.classList.add('selected');
+        this.selectedSkinDom.querySelector('.skin-select').setAttribute('aria-pressed', 'true');
+        this.selectedSkinDom.scrollIntoView({block: 'nearest'});
     }
 
     createEntryDOM(skin) {
-        let el = document.createElement("li");
-        el.classList.add("skin");
-        
-        // 缩略图
-        el.img = document.createElement("img");
-        el.appendChild(el.img);
-        
-        // 皮肤信息
-        let infoDiv = document.createElement("div");
-        infoDiv.classList.add("skin-info");
-        
-        let nameSpan = document.createElement("span");
-        nameSpan.classList.add("skin-name-text");
-        nameSpan.textContent = skin.name || "皮肤 #" + skin.index;
-        infoDiv.appendChild(nameSpan);
-        
-        // 状态标志
-        let flagsDiv = document.createElement("div");
-        flagsDiv.classList.add("skin-flags");
-        
-        let modelFlag = document.createElement("span");
-        modelFlag.classList.add("skin-flag");
-        modelFlag.textContent = "模型";
-        if (skin.model !== null) {
-            modelFlag.classList.add("active");
-        }
-        flagsDiv.appendChild(modelFlag);
-        
-        let textureFlag = document.createElement("span");
-        textureFlag.classList.add("skin-flag");
-        textureFlag.textContent = "纹理";
-        if (skin.image !== null) {
-            textureFlag.classList.add("active");
-        }
-        flagsDiv.appendChild(textureFlag);
-        
-        infoDiv.appendChild(flagsDiv);
-        el.appendChild(infoDiv);
-        
-        // 删除按钮
-        let deleteBtn = document.createElement("div");
-        deleteBtn.classList.add("skin-delete-btn");
-        deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
-        deleteBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (this.deleteCallback) {
-                this.deleteCallback(skin);
-            }
-        });
-        el.appendChild(deleteBtn);
-        
-        // 点击选择皮肤
-        el.addEventListener("click", () => {
-            this.activeCallback(skin);
-        });
-        
+        const el = document.createElement('li');
+        el.className = 'skin';
+        const select = document.createElement('button');
+        select.type = 'button';
+        select.className = 'skin-select';
+        select.setAttribute('aria-pressed', 'false');
+        select.onclick = () => this.activeCallback(skin);
+        el.img = document.createElement('img');
+        el.img.alt = '';
+        const info = document.createElement('span');
+        info.className = 'skin-info';
+        const name = document.createElement('span');
+        name.className = 'skin-name-text';
+        if (skin.name) name.textContent = name.title = skin.name;
+        else StudioI18n.bind(name, skin.defaultName || '皮肤 #{index}', {index:skin.index});
+        const flags = document.createElement('span');
+        flags.className = 'skin-flags';
+        el.modelFlag = document.createElement('span');
+        el.textureFlag = document.createElement('span');
+        el.modelFlag.className = el.textureFlag.className = 'skin-flag';
+        StudioI18n.bind(el.modelFlag, '模型');
+        StudioI18n.bind(el.textureFlag, '纹理');
+        flags.append(el.modelFlag, el.textureFlag);
+        info.append(name, flags);
+        select.append(el.img, info);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'skin-delete-btn';
+        remove.title = '删除皮肤';
+        remove.setAttribute('aria-label', '删除皮肤');
+        remove.textContent = '×';
+        remove.onclick = () => this.deleteCallback(skin);
+        el.appendChild(remove);
+        StudioI18n.markup(el);
+        el.prepend(select);
         return el;
     }
 
@@ -5202,25 +3139,37 @@ class PropertyManager {
 
     update() {
         this.editor.clear();
-        if (this.selectionType === GroupList.TYPE_BONE) {
-            this.createBoneProperties(this.selection);
+        this.pointMover.setPoint(null, null);
+        const isBone = this.selectionType === GroupList.TYPE_BONE;
+        const label = document.getElementById("selectionName");
+        label.textContent = label.title = (isBone ? this.selection.name : this.selection?.displayName) || "";
+        document.getElementById("deleteBone").hidden = !isBone;
+        document.getElementById("inspectDefaultActions").hidden = !!this.selection;
+        if (isBone) {
+            const bone = this.selection;
+            this.createBoneProperties(bone);
+            const rotation = bone.rotation || [0, 0, 0];
+            this.editor.addVecF("旋转", rotation.map(v => -v), values => {
+                if (values.every(v => v === 0)) delete bone.rotation;
+                else bone.rotation = values.map(v => -v);
+                this.skin.postSaveProperties();
+            }, 1);
+            const parents = this.skin.bones.filter(b => b !== bone).map(b => b.name);
+            this.editor.addDropDown("父骨骼", ["", ...parents], bone.parent || "", parent => {
+                if (parent) bone.parent = parent;
+                else delete bone.parent;
+                this.skin.postSaveProperties();
+            });
         } else if (this.selectionType === GroupList.TYPE_GROUP) {
             this.createBoneProperties(this.selection.bone);
             this.createGroupProperties(this.selection);
-        } else {
-            // 没有选择时显示提示
-            this.editor.clear();
         }
     }
 
-    createSkinProperties(skin) {
-        // 皮肤级别属性（暂不使用）
-    }
-
     createBoneProperties(bone) {
-        if (!bone || !this.skin) return;
+        if (!bone?.pivot) return;
         let updatePoint = null;
-        let updateVecF = this.editor.addVecF("Pivot", bone.pivot, (val) => {
+        let updateVecF = this.editor.addVecF('枢纽点', bone.pivot, (val) => {
             bone.pivot = val;
             if (updatePoint !== null)
                 updatePoint();
@@ -5238,7 +3187,7 @@ class PropertyManager {
         let boneNames = [];
         for (let bone of this.skin.bones)
             boneNames.push(bone.name);
-        this.editor.addDropDown("Bone", boneNames, boneNames, group.bone.name, (newBoneName) => {
+        this.editor.addDropDown("骨骼", boneNames, group.bone.name, (newBoneName) => {
             let newBone = null;
             for (let bone of this.skin.bones) {
                 if (bone.name === newBoneName) {
@@ -5273,14 +3222,10 @@ class UiManager {
         this.pointMover = new Point3DMover(this.primaryCanvas);
         this.propManager = new PropertyManager(this.propEditor, this.pointMover);
         this.groupList = new GroupList((type, g) => {
-            // 原始回调 - 只做基本操作
-            if (type === GroupList.TYPE_GROUP)
-                this.primaryCanvas.setSelectedGroup(g);
-            else
-                this.primaryCanvas.setSelectedGroup(null);
-
+            this.primaryCanvas.setSelectedGroup(type === GroupList.TYPE_GROUP ? g : null);
             this.propManager.setSelection(type, g);
             this.propManager.update();
+            this.showPropertiesView(g ? "edit" : "tree");
         });
         this.propManager.boneChangeCallback = () => {
             this.groupList.setObjects(this.activeSkin.model.objects, this.activeSkin.bones);
@@ -5306,8 +3251,8 @@ class UiManager {
                             this.primaryCanvas.setTexture(this.defaultImage);
                         }
                         this.primaryCanvas.setModel(this.activeSkin.model);
+                        this.skinListUi.redrawSkin(this.activeSkin);
                         this.groupList.setObjects(this.activeSkin.model.objects, this.activeSkin.bones);
-                        this.propManager.update();
                     }
                 });
                 reader.readAsText(file);
@@ -5343,144 +3288,64 @@ class UiManager {
         document.getElementById("uploadPivotJsonBtn").addEventListener("click",
             () => this.importPivotJson());
         
-        // 初始化时隐藏删除按钮
-        const deleteBtn = document.getElementById("deleteBone");
-        if (deleteBtn) deleteBtn.style.display = "none";
-
-        // 初始化移动端UI
-        this.initMobileUI();
+        this.initPanels();
 
         this.loadCurrentSkins((skins) => this.setSkins(skins));
     }
     
-    // 初始化移动端UI组件
-    initMobileUI() {
-        // 检测是否为移动设备
-        const isMobile = window.innerWidth <= 600;
-        
-        if (isMobile) {
-            // 创建移动端导航栏
-            this.createMobileNav();
-            // 创建遮罩层
-            this.createMobileOverlay();
+    showPropertiesView(view) {
+        const dock = document.getElementById("propertiesDock");
+        dock.dataset.view = view;
+        for (const tab of dock.querySelectorAll(".dock-switch button")) {
+            tab.setAttribute("aria-pressed", String(tab.dataset.view === view));
         }
-        
-        // 监听窗口大小变化
-        window.addEventListener('resize', () => {
-            if (window.innerWidth <= 600 && !this.mobileNavCreated) {
-                this.createMobileNav();
-                this.createMobileOverlay();
+    }
+
+    initPanels() {
+        const compact = matchMedia("(max-width: 960px)");
+        const docks = document.querySelectorAll(".studio-dock");
+        const navigation = document.querySelectorAll(".mobile-nav [data-panel]");
+        const updateDock = dock => {
+            const expanded = compact.matches ? dock.classList.contains("open") : !dock.classList.contains("collapsed");
+            dock.querySelector(".dock-toggle").setAttribute("aria-expanded", String(expanded));
+            if (expanded && dock.id === 'skinsDock') this.skinListUi.selectedSkinDom?.scrollIntoView({block: 'nearest'});
+        };
+        const showPanel = panel => {
+            for (const dock of docks) {
+                dock.classList.toggle("open", dock.id === panel + "Dock");
+                updateDock(dock);
             }
-        });
-    }
-    
-    // 创建移动端底部导航栏
-    createMobileNav() {
-        if (this.mobileNavCreated) return;
-        
-        // 创建导航栏元素
-        const nav = document.createElement('nav');
-        nav.className = 'mobile-nav';
-        nav.innerHTML = `
-            <div class="mobile-nav-item" data-panel="skins">
-                <i class="fas fa-list"></i>
-                <span>皮肤</span>
-            </div>
-            <div class="mobile-nav-item active" data-panel="canvas">
-                <i class="fas fa-cube"></i>
-                <span>模型</span>
-            </div>
-            <div class="mobile-nav-item" data-panel="properties">
-                <i class="fas fa-cog"></i>
-                <span>属性</span>
-            </div>
-            <div class="mobile-nav-item" data-action="upload-model">
-                <i class="fas fa-upload"></i>
-                <span>模型</span>
-            </div>
-            <div class="mobile-nav-item" data-action="upload-texture">
-                <i class="fas fa-image"></i>
-                <span>纹理</span>
-            </div>
-        `;
-        
-        document.body.appendChild(nav);
-        
-        // 绑定导航项点击事件
-        nav.querySelectorAll('.mobile-nav-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const panel = item.dataset.panel;
-                const action = item.dataset.action;
-                
-                // 处理动作按钮
-                if (action === 'upload-model') {
-                    document.getElementById('uploadModel').click();
-                    return;
-                }
-                if (action === 'upload-texture') {
-                    document.getElementById('uploadTexture').click();
-                    return;
-                }
-                
-                // 切换面板显示
-                this.toggleMobilePanel(panel);
-                
-                // 更新激活状态
-                nav.querySelectorAll('.mobile-nav-item').forEach(i => i.classList.remove('active'));
-                item.classList.add('active');
-            });
-        });
-        
-        this.mobileNav = nav;
-        this.mobileNavCreated = true;
-    }
-    
-    // 创建遮罩层
-    createMobileOverlay() {
-        if (this.mobileOverlay) return;
-        
-        const overlay = document.createElement('div');
-        overlay.className = 'mobile-overlay';
-        overlay.addEventListener('click', () => {
-            this.closeAllMobilePanels();
-            this.mobileNav.querySelectorAll('.mobile-nav-item').forEach(i => i.classList.remove('active'));
-            this.mobileNav.querySelector('[data-panel="canvas"]').classList.add('active');
-        });
-        
-        document.body.appendChild(overlay);
-        this.mobileOverlay = overlay;
-    }
-    
-    // 切换移动端面板
-    toggleMobilePanel(panelName) {
-        const skinPanel = document.querySelector('.skin-list-panel');
-        const propPanel = document.querySelector('.properties-panel');
-        
-        // 关闭所有面板
-        if (panelName !== 'skins') {
-            skinPanel.classList.remove('open');
+            for (const item of navigation) {
+                const active = item.dataset.panel === panel;
+                item.classList.toggle("active", active);
+                item.setAttribute("aria-pressed", String(active));
+            }
+        };
+        for (const button of navigation) {
+            button.onclick = () => showPanel(button.classList.contains("active") ? "canvas" : button.dataset.panel);
         }
-        if (panelName !== 'properties') {
-            propPanel.classList.remove('open');
+        for (const tab of document.querySelectorAll(".dock-switch button")) {
+            tab.onclick = () => this.showPropertiesView(tab.dataset.view);
         }
-        
-        // 切换目标面板
-        if (panelName === 'skins') {
-            skinPanel.classList.toggle('open');
-            this.mobileOverlay.classList.toggle('active', skinPanel.classList.contains('open'));
-        } else if (panelName === 'properties') {
-            propPanel.classList.toggle('open');
-            this.mobileOverlay.classList.toggle('active', propPanel.classList.contains('open'));
-        } else if (panelName === 'canvas') {
-            this.mobileOverlay.classList.remove('active');
+        for (const dock of docks) {
+            const toggle = dock.querySelector(".dock-toggle");
+            toggle.onclick = () => {
+                if (compact.matches) return showPanel("canvas");
+                dock.classList.toggle("collapsed");
+                updateDock(dock);
+            };
+            const header = dock.querySelector(".dock-header");
+            let startY;
+            header.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, {passive:true});
+            header.addEventListener("touchmove", e => {
+                if (compact.matches && e.cancelable && Math.abs(e.touches[0].clientY - startY) > 6) e.preventDefault();
+            }, {passive:false});
+            header.addEventListener("touchend", e => {
+                if (compact.matches && e.changedTouches[0].clientY - startY > 55) showPanel("canvas");
+            }, {passive:true});
         }
-    }
-    
-    // 关闭所有移动端面板
-    closeAllMobilePanels() {
-        document.querySelector('.skin-list-panel')?.classList.remove('open');
-        document.querySelector('.properties-panel')?.classList.remove('open');
-        this.mobileOverlay?.classList.remove('active');
+        compact.addEventListener("change", () => showPanel("canvas"));
+        showPanel("canvas");
     }
 
     setDefaultImage(image) {
@@ -5507,11 +3372,9 @@ class UiManager {
         else
             this.primaryCanvas.setTexture(null);
         this.primaryCanvas.setModel(skin.model);
-        if (skin.model !== null)
-            this.groupList.setObjects(skin.model.objects, skin.bones);
         this.skinListUi.setSelected(skin);
         this.propManager.setSkin(skin);
-        this.propManager.update();
+        this.groupList.setObjects(skin.model?.objects || [], skin.model ? skin.bones : []);
     }
 
     createSkin(index) {
@@ -5551,14 +3414,15 @@ class UiManager {
         const currentSkin = this.groupList.skin || this.activeSkin;
         
         if (!currentSkin) {
-            alert("请先选择或创建一个皮肤！");
+            alert(StudioI18n.t('请先选择或创建一个皮肤！'));
             return;
         }
         
         console.log("添加骨骼 - 当前皮肤:", currentSkin.name);
 
         // 弹出对话框输入骨骼名称
-        const boneName = prompt("请输入骨骼名称：", "bone_" + currentSkin.bones.length);
+        const {t} = StudioI18n;
+        const boneName = prompt(t('请输入骨骼名称：'), "bone_" + currentSkin.bones.length);
         if (!boneName || boneName.trim() === "") {
             return;
         }
@@ -5566,7 +3430,7 @@ class UiManager {
         // 检查是否已存在同名骨骼
         const existingBone = currentSkin.bones.find(b => b.name === boneName.trim());
         if (existingBone) {
-            alert("已存在名为 \"" + boneName + "\" 的骨骼！");
+            alert(t('已存在名为“{name}”的骨骼！', {name:boneName}));
             return;
         }
 
@@ -5574,15 +3438,15 @@ class UiManager {
         let parentName = null;
         if (currentSkin.bones.length > 0) {
             const boneNames = currentSkin.bones.map(b => b.name).join("\n");
-            const useParent = confirm("是否要设置父骨骼？\n\n当前骨骼列表:\n" + boneNames + "\n\n点击确定设置父骨骼，点击取消创建根骨骼");
+            const useParent = confirm(t('是否要设置父骨骼？\n\n当前骨骼列表:\n{bones}\n\n点击确定设置父骨骼，点击取消创建根骨骼', {bones:boneNames}));
             if (useParent) {
-                const parentInput = prompt("请输入父骨骼名称（区分大小写）:");
+                const parentInput = prompt(t('请输入父骨骼名称（区分大小写）:'));
                 if (parentInput && parentInput.trim() !== "") {
                     const parentBone = currentSkin.bones.find(b => b.name === parentInput.trim());
                     if (parentBone) {
                         parentName = parentInput.trim();
                     } else {
-                        alert("未找到名为 \"" + parentInput + "\" 的骨骼！将创建为根骨骼");
+                        alert(t('未找到名为“{name}”的骨骼！将创建为根骨骼', {name:parentInput}));
                     }
                 }
             }
@@ -5611,7 +3475,7 @@ class UiManager {
         currentSkin.assignBoneInfoToGroups();
         this.groupList.setObjects(currentSkin.model.objects, currentSkin.bones);
 
-        alert("骨骼 \"" + boneName + "\" 添加成功！" + (parentName ? " 父骨骼：" + parentName : ""));
+        alert(t('骨骼“{name}”添加成功！', {name:boneName}) + (parentName ? ' ' + t('父骨骼：{name}', {name:parentName}) : ''));
     }
 
     deleteSelectedBone() {
@@ -5619,7 +3483,7 @@ class UiManager {
         const currentSkin = this.groupList.skin || this.activeSkin;
         
         if (!currentSkin) {
-            alert("请先选择或创建一个皮肤！");
+            alert(StudioI18n.t('请先选择或创建一个皮肤！'));
             return;
         }
         
@@ -5629,17 +3493,17 @@ class UiManager {
         const selectedObject = this.groupList.selection;
 
         if (!selectedType || !selectedObject) {
-            alert("请先在几何层级中选择一个骨骼！");
+            alert(StudioI18n.t('请先在几何层级中选择一个骨骼！'));
             return;
         }
 
         if (selectedType !== GroupList.TYPE_BONE) {
-            alert("请选择一个骨骼（而不是组）！");
+            alert(StudioI18n.t('请选择一个骨骼（而不是组）！'));
             return;
         }
 
         // 确认删除
-        const confirmDelete = confirm("确定要删除骨骼 \"" + selectedObject.name + "\" 吗？\n\n注意：删除骨骼会同时删除其关联的所有组！");
+        const confirmDelete = confirm(StudioI18n.t('确定要删除骨骼“{name}”吗？\n\n注意：删除骨骼会同时删除其关联的所有组！', {name:selectedObject.name}));
         if (!confirmDelete) {
             return;
         }
@@ -5654,11 +3518,6 @@ class UiManager {
         currentSkin.saveBonesToLS();
         currentSkin.assignBoneInfoToGroups();
         this.groupList.setObjects(currentSkin.model.objects, currentSkin.bones);
-        this.groupList.setSelection(null, null);
-
-        // 清除画布选择
-        this.primaryCanvas.setSelectedGroup(null);
-        this.propManager.update();
     }
 
     autoGroupObjects() {
@@ -5666,7 +3525,7 @@ class UiManager {
         const currentSkin = this.groupList.skin || this.activeSkin;
         
         if (!currentSkin || !currentSkin.model) {
-            alert("请先上传一个 OBJ 模型！");
+            alert(StudioI18n.t('请先上传一个 OBJ 模型！'));
             return;
         }
         
@@ -5742,9 +3601,10 @@ class UiManager {
         this.groupList.setObjects(currentSkin.model.objects, currentSkin.bones);
 
         // 显示结果提示
-        let message = `自动分组完成！\n\n成功匹配: ${matchedCount} 个物体`;
+        let message = StudioI18n.t('自动分组完成！\n\n成功匹配: {count} 个物体', {count:matchedCount});
         if (unmatchedObjects.length > 0) {
-            message += `\n已自动分配到 body: ${unmatchedObjects.length} 个物体\n\n自动分配的物体:\n${unmatchedObjects.join('\n')}`;
+            message += '\n' + StudioI18n.t('已自动分配到 body: {count} 个物体\n\n自动分配的物体:', {count:unmatchedObjects.length});
+            message += '\n' + unmatchedObjects.join('\n');
         }
         alert(message);
     }
@@ -5754,7 +3614,7 @@ class UiManager {
         const currentSkin = this.groupList.skin || this.activeSkin;
         
         if (!currentSkin) {
-            alert("请先选择或创建一个皮肤！");
+            alert(StudioI18n.t('请先选择或创建一个皮肤！'));
             return;
         }
         
@@ -5766,7 +3626,7 @@ class UiManager {
         // 打开文件选择对话框
         UiHelper.openFile((file) => {
             if (!file.name.toLowerCase().endsWith('.json')) {
-                alert("请上传一个 JSON 模型源文件！");
+                alert(StudioI18n.t('请上传一个 JSON 模型源文件！'));
                 return;
             }
 
@@ -5785,14 +3645,14 @@ class UiManager {
                     console.log("JSON 解析成功，来源文件:", file.name);
                     
                     // 询问用户缩放比例
-                    const scaleInput = prompt("枢纽点映射\n\n请确认源文件缩放与 SkinStudio 内的模型比例\n输入缩放比例（如 0.8），不缩放请输入 1 或留空：", "1");
+                    const scaleInput = prompt(StudioI18n.t('枢纽点映射\n\n请确认源文件缩放与 SkinStudio 内的模型比例\n输入缩放比例（如 0.8），不缩放请输入 1 或留空：'), '1');
                     let scale = 1;
                     
                     if (scaleInput !== null && scaleInput.trim() !== "") {
                         scale = parseFloat(scaleInput);
                         if (isNaN(scale)) {
                             scale = 1;
-                            alert("输入的缩放比例无效，将使用默认值 1");
+                            alert(StudioI18n.t('输入的缩放比例无效，将使用默认值 1'));
                         }
                     }
 
@@ -5801,7 +3661,7 @@ class UiManager {
                 } catch (error) {
                     console.error("解析 JSON 失败:", error);
                     console.error("错误详情:", error.message);
-                    alert("JSON 文件解析失败！请确保文件格式正确。\n\n错误：" + error.message);
+                    alert(StudioI18n.t('JSON 文件解析失败！请确保文件格式正确。\n\n错误：{error}', {error:error.message}));
                 }
             };
             reader.readAsText(file);
@@ -5991,7 +3851,7 @@ class UiManager {
         this.propManager.update();
 
         // 显示结果
-        let message = `枢纽点映射完成！\n\n成功应用: ${appliedCount} 个骨骼\n\n`;
+        let message = StudioI18n.t('枢纽点映射完成！\n\n成功应用: {count} 个骨骼', {count:appliedCount}) + '\n\n';
         if (results.length > 0) {
             message += results.join('\n');
         }
@@ -6129,7 +3989,7 @@ class UiManager {
     export() {
         // 检查是否有可导出的皮肤
         if (this.skins.length === 0) {
-            alert("没有可导出的皮肤！");
+            alert(StudioI18n.t('没有可导出的皮肤！'));
             return;
         }
 
@@ -6142,7 +4002,7 @@ class UiManager {
             ];
 
             let handleError = (err) => {
-                alert("导出失败：" + err);
+                alert(StudioI18n.t('导出失败：{error}', {error:err}));
             };
 
             // 先写入文本文件
@@ -6187,288 +4047,23 @@ class UiManager {
 
             writeText(0);
         }, (err) => {
-            alert("无法创建 zip 写入器：" + err);
+            alert(StudioI18n.t('无法创建 zip 写入器：{error}', {error:err}));
         }, true); // dontDeflate = true
     }
 
 }
 
 </script>
+    <script src="i18n.js?v=nav1"></script>
     <script src="../js/jszip.min.js"></script>
     <script src="../uvfixer/fix-uv.js?v=380cf3f"></script>
     <script src="steve-reference.js?v=380cf3f"></script>
     <script src="ysm-preview.js?v=380cf3f"></script>
     <script src="ysm-uv-optimizer.js?v=380cf3f"></script>
-    <script src="ysm-importer.js?v=380cf3f"></script>
+    <script src="ysm-importer.js?v=i18n1"></script>
     <script>
         let uiManager = new UiManager();
         YsmImporter.attach(uiManager);
-    </script>
-    
-    <!-- 移动端增强脚本 -->
-    <script>
-        // 移动端手势增强和面板滑动关闭功能
-        (function() {
-            'use strict';
-            
-            // 防止双击缩放
-            let lastTouchEnd = 0;
-            document.addEventListener('touchstart', function(event) {
-                if (event.touches.length > 1) {
-                    event.preventDefault();
-                }
-            }, { passive: false });
-            
-            document.addEventListener('touchend', function(event) {
-                if (event.target.closest('#ysmImportModal, #ysmImport')) return;
-                const now = Date.now();
-                if (now - lastTouchEnd <= 300) {
-                    event.preventDefault();
-                }
-                lastTouchEnd = now;
-            }, { passive: false });
-            
-            // 防止下拉刷新
-            document.addEventListener('scroll', function(e) {
-                e.preventDefault();
-            }, { passive: false });
-            
-            // 面板滑动关闭功能
-            function initSwipeToClose() {
-                const skinPanel = document.querySelector('.skin-list-panel');
-                const propPanel = document.querySelector('.properties-panel');
-                const overlay = document.querySelector('.mobile-overlay');
-                
-                // 皮肤面板滑动关闭（向左滑）
-                if (skinPanel) {
-                    initPanelSwipe(skinPanel, 'left', overlay);
-                }
-                // 属性面板滑动关闭（向右滑）
-                if (propPanel) {
-                    initPanelSwipe(propPanel, 'right', overlay);
-                }
-            }
-            
-            function initPanelSwipe(panel, direction, overlay) {
-                let startX = 0;
-                let currentX = 0;
-                let isDragging = false;
-                const threshold = 60;
-                
-                panel.addEventListener('touchstart', function(e) {
-                    if (e.touches.length === 1 && panel.classList.contains('open')) {
-                        startX = e.touches[0].clientX;
-                        isDragging = true;
-                        panel.style.transition = 'none';
-                    }
-                }, { passive: true });
-                
-                panel.addEventListener('touchmove', function(e) {
-                    if (!isDragging || e.touches.length !== 1 || !panel.classList.contains('open')) return;
-                    
-                    currentX = e.touches[0].clientX;
-                    const deltaX = currentX - startX;
-                    
-                    if (direction === 'left' && deltaX < 0) {
-                        panel.style.transform = 'translateX(' + deltaX + 'px)';
-                    } else if (direction === 'right' && deltaX > 0) {
-                        panel.style.transform = 'translateX(' + deltaX + 'px)';
-                    }
-                }, { passive: true });
-                
-                panel.addEventListener('touchend', function(e) {
-                    if (!isDragging) return;
-                    isDragging = false;
-                    panel.style.transition = '';
-                    
-                    let shouldClose = false;
-                    
-                    if (direction === 'left') {
-                        const deltaX = currentX - startX;
-                        shouldClose = deltaX < -threshold;
-                    } else if (direction === 'right') {
-                        const deltaX = currentX - startX;
-                        shouldClose = deltaX > threshold;
-                    }
-                    
-                    if (shouldClose) {
-                        panel.classList.remove('open');
-                        if (overlay) overlay.classList.remove('active');
-                    } else {
-                        panel.style.transform = '';
-                    }
-                    
-                    currentX = 0;
-                    startX = 0;
-                }, { passive: true });
-                
-                panel.addEventListener('touchcancel', function() {
-                    isDragging = false;
-                    panel.style.transition = '';
-                    panel.style.transform = '';
-                    currentX = 0;
-                    startX = 0;
-                });
-            }
-            
-            // 画布区域双指缩放优化
-            function initCanvasPinchZoom() {
-                const canvas = document.getElementById('primaryCanvas');
-                if (!canvas) return;
-                
-                let initialDistance = 0;
-                let initialZoom = 1;
-                let currentZoom = 1;
-                
-                canvas.addEventListener('touchstart', function(e) {
-                    if (e.touches.length === 2) {
-                        e.preventDefault();
-                        const dx = e.touches[0].clientX - e.touches[1].clientX;
-                        const dy = e.touches[0].clientY - e.touches[1].clientY;
-                        initialDistance = Math.sqrt(dx * dx + dy * dy);
-                    }
-                }, { passive: false });
-                
-                canvas.addEventListener('touchmove', function(e) {
-                    if (e.touches.length === 2) {
-                        e.preventDefault();
-                        const dx = e.touches[0].clientX - e.touches[1].clientX;
-                        const dy = e.touches[0].clientY - e.touches[1].clientY;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (initialDistance > 0) {
-                            const scale = distance / initialDistance;
-                            currentZoom = Math.max(0.5, Math.min(3, initialZoom * scale));
-                        }
-                    }
-                }, { passive: false });
-                
-                canvas.addEventListener('touchend', function(e) {
-                    if (e.touches.length < 2) {
-                        initialDistance = 0;
-                        initialZoom = currentZoom;
-                    }
-                });
-            }
-            
-            // 页面加载完成后初始化
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', function() {
-                    setTimeout(function() {
-                        initSwipeToClose();
-                        initCanvasPinchZoom();
-                        initMobileNav();
-                        // 移动端显示关闭按钮
-                        if (window.innerWidth <= 600) {
-                            document.querySelectorAll('.mobile-only').forEach(function(btn) {
-                                btn.style.display = 'flex';
-                            });
-                        }
-                    }, 500);
-                });
-            } else {
-                setTimeout(function() {
-                    initSwipeToClose();
-                    initCanvasPinchZoom();
-                    initMobileNav();
-                    // 移动端显示关闭按钮
-                    if (window.innerWidth <= 600) {
-                        document.querySelectorAll('.mobile-only').forEach(function(btn) {
-                            btn.style.display = 'flex';
-                        });
-                    }
-                }, 500);
-            }
-            
-            // 初始化移动端底部导航
-            function initMobileNav() {
-                const skinPanel = document.querySelector('.skin-list-panel');
-                const propPanel = document.querySelector('.properties-panel');
-                const overlay = document.querySelector('.mobile-overlay');
-                const navSkins = document.getElementById('mobileNavSkins');
-                const navCanvas = document.getElementById('mobileNavCanvas');
-                const navProps = document.getElementById('mobileNavProps');
-                
-                if (!skinPanel || !propPanel || !overlay) return;
-                
-                // 切换皮肤面板
-                if (navSkins) {
-                    navSkins.addEventListener('click', function() {
-                        closeAllPanels();
-                        skinPanel.classList.add('open');
-                        overlay.classList.add('active');
-                        updateNavActive('skins');
-                    });
-                }
-                
-                // 切换到画布（关闭所有面板）
-                if (navCanvas) {
-                    navCanvas.addEventListener('click', function() {
-                        closeAllPanels();
-                        updateNavActive('canvas');
-                    });
-                }
-                
-                // 切换属性面板
-                if (navProps) {
-                    navProps.addEventListener('click', function() {
-                        closeAllPanels();
-                        propPanel.classList.add('open');
-                        overlay.classList.add('active');
-                        updateNavActive('props');
-                    });
-                }
-                
-                // 点击遮罩层关闭所有面板
-                overlay.addEventListener('click', function() {
-                    closeAllPanels();
-                    updateNavActive('canvas');
-                });
-                
-                function closeAllPanels() {
-                    skinPanel.classList.remove('open');
-                    propPanel.classList.remove('open');
-                    overlay.classList.remove('active');
-                    skinPanel.style.transform = '';
-                    propPanel.style.transform = '';
-                }
-                
-                function updateNavActive(active) {
-                    document.querySelectorAll('.mobile-nav-item').forEach(function(item) {
-                        item.classList.remove('active');
-                    });
-                    if (active === 'skins' && navSkins) navSkins.classList.add('active');
-                    if (active === 'canvas' && navCanvas) navCanvas.classList.add('active');
-                    if (active === 'props' && navProps) navProps.classList.add('active');
-                }
-                
-                // 默认选中画布
-                updateNavActive('canvas');
-            }
-            
-            // 监听窗口大小变化，重新初始化
-            window.addEventListener('resize', function() {
-                if (window.innerWidth <= 600) {
-                    setTimeout(function() {
-                        initSwipeToClose();
-                        initMobileNav();
-                        // 显示关闭按钮
-                        document.querySelectorAll('.mobile-only').forEach(function(btn) {
-                            btn.style.display = 'flex';
-                        });
-                    }, 300);
-                } else {
-                    // 网页端隐藏关闭按钮
-                    document.querySelectorAll('.mobile-only').forEach(function(btn) {
-                        btn.style.display = 'none';
-                    });
-                    // 关闭移动端面板
-                    document.querySelector('.skin-list-panel')?.classList.remove('open');
-                    document.querySelector('.properties-panel')?.classList.remove('open');
-                    document.querySelector('.mobile-overlay')?.classList.remove('active');
-                }
-            });
-        })();
     </script>
 </body>
 </html>

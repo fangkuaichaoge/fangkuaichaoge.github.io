@@ -75,7 +75,7 @@ def check_expressions(page):
         const mouths = plan.expressions.find(g=>g.kind==='mouth');
         const initial = mouths.options.filter(o=>o.indices.some(i=>plan.selected.has(i)));
         const thumbs = Array.from(document.querySelectorAll('.ysm-expression-strip:first-of-type canvas'), c => c.toDataURL());
-        const bg = p.bgColor;
+        const bg = p.bgColor, faceView = p.view;
         const pixels = new Uint8Array(p.canvas.width*p.canvas.height*4);
         const missing = [];
         for (const group of plan.expressions) {
@@ -97,6 +97,7 @@ def check_expressions(page):
         }
         p.picking=false;
         p.bgColor=bg;
+        p.view=faceView;
         p.draw();
         gl.readPixels(0,0,p.canvas.width,p.canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
         return {texture:p.hasTexture, error:gl.getError(),colors:new Set(new Uint32Array(pixels.buffer)).size,
@@ -174,6 +175,11 @@ def check_atlas(page, mobile, index):
         activate('#ysmSettingsToggle')
         page.fill('#ysmSettings [name="similarity"]','101')
         assert page.is_disabled('#ysmApply')
+        assert 'highlighted fields' in page.inner_text('#ysmTextureStatus')
+        activate('.ysm-modal .studio-language')
+        assert '标红' in page.inner_text('#ysmTextureStatus')
+        assert page.input_value('#ysmSettings [name="similarity"]') == '101'
+        activate('.ysm-modal .studio-language')
         activate('#ysmResetSettings')
         activate('#ysmSettingsToggle')
     for size in (128,64):
@@ -219,14 +225,245 @@ def check_export(page, expected):
                     assert all(0 <= k < size for v in face for k,size in zip(v,sizes))
 
 
-def exercise(browser, packages, mobile=False):
-    page = browser.new_page(offline=True,has_touch=mobile,is_mobile=mobile,
-                            viewport={'width':390,'height':844} if mobile else {'width':1366,'height':850})
-    page.set_default_timeout(6000)
+def check_language(page, mobile):
+    activate = page.tap if mobile else page.click
+    assert page.get_attribute('html', 'lang') == ('zh-CN' if mobile else 'en')
+    activate('.top-bar .studio-language')
+    page.reload()
+    assert page.get_attribute('html', 'lang') == ('en' if mobile else 'zh-CN')
+    if not mobile:
+        assert page.title() == 'Minecraft 皮肤工作室'
+        assert page.inner_text('#addSkin').strip() == '添加皮肤'
+        activate('.top-bar .studio-language')
+    assert page.title() == 'Minecraft Skin Studio'
+    assert page.get_attribute('#uploadTexture', 'aria-label') == 'Upload texture'
+    assert page.locator('.skin-name-text').first.text_content() == 'Skin #0'
+    assert not page.evaluate('''() => [...document.querySelectorAll('body *:not(script, style, .studio-language)')]
+        .flatMap(e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data)
+            .concat([e.title, e.placeholder, e.getAttribute('aria-label')]))
+        .filter(text => /[一-龥]/.test(text))''')
+    activate('#ysmImport')
+    assert page.get_attribute('#ysmBoneSearch', 'placeholder') == 'Search groups'
+    assert page.locator('.ysm-file-action').first.inner_text() == 'Choose file'
+    activate('#ysmAnalyze')
+    page.wait_for_function('!ysmAnalyze.disabled')
+    assert page.inner_text('#ysmStatus').startswith('Select ysm.json')
+    activate('.ysm-modal .studio-language')
+    assert page.inner_text('#ysmStatus').startswith('请分别选择')
+    assert page.inner_text('#ysmApply') == '一键移植'
+    assert page.get_attribute('#ysmZoomIn', 'aria-label') == '放大预览'
+    activate('.ysm-modal .studio-language')
+    activate('#ysmImportClose')
+
+
+def check_preview_language(page, mobile):
+    activate = page.tap if mobile else page.click
+    toggle = '.ysm-modal .studio-language'
+    snapshot = '''() => {
+        const {plan, picked, preview, size} = __ysmImporter;
+        return [[...plan.selected], picked, {...preview.view}, size, ysmScale.value,
+                [...document.querySelectorAll('.ysm-bone-name')].map(e => e.textContent),
+                [...document.querySelectorAll('.ysm-file-card input')].filter(e => e.files.length)
+                    .map(e => e.parentElement.querySelector('.ysm-file-status').textContent)];
+    }'''
+    page.fill('#ysmScale', '1.25')
+    before = page.evaluate(snapshot)
+    atlas = page.evaluate_handle('__ysmImporter.atlas')
+    thumbnail = page.locator('.ysm-expression-strip canvas').first.element_handle()
+    assert 'UV faces fixed:' in page.inner_text('#ysmStatus')
+    assert 'Mouth' in page.text_content('#ysmExpressions')
+    assert 'Excluded' in page.inner_text('#ysmPicked')
+    activate(toggle)
+    assert '修复' in page.inner_text('#ysmStatus')
+    assert '嘴型' in page.text_content('#ysmExpressions')
+    assert '已排除' in page.inner_text('#ysmPicked')
+    assert page.inner_text('#ysmToggleGroup') == '恢复此组'
+    assert page.evaluate('el => el.isConnected', thumbnail)
+    assert page.evaluate('atlas => __ysmImporter.atlas === atlas', atlas)
+    assert page.evaluate(snapshot) == before
+    activate(toggle)
+    assert page.evaluate(snapshot) == before
+    assert page.inner_text('#ysmToggleGroup') == 'Restore group'
+    assert page.is_enabled('#ysmApply')
+    page.fill('#ysmScale', '1')
+
+
+def check_docks(page, mobile):
+    if mobile:
+        assert page.is_visible('#mobileNavProps') and page.is_hidden('#skinsDock') and page.is_hidden('#propertiesDock')
+        page.tap('#mobileNavProps')
+        assert page.is_visible('#treePanel') and page.is_hidden('#editorPanel')
+    else:
+        assert page.is_hidden('.mobile-nav') and page.is_visible('#skinsDock') and page.is_visible('#propertiesDock')
+    assert page.evaluate('''() => {
+        const c = primaryCanvas.getBoundingClientRect();
+        const p = propertiesDock.getBoundingClientRect();
+        return c.width > innerWidth * .25 && c.height > innerHeight * .25 &&
+            p.right <= innerWidth + 1 && p.bottom <= innerHeight + 1 &&
+            (p.top >= c.bottom - 1 || p.left >= c.right - 1);
+    }'''), 'The properties panel overlaps the model'
+    bone = page.locator('#groupTree .bone-row button').last
+    bone.scroll_into_view_if_needed()
+    scroll = page.evaluate('groupTree.scrollTop')
+    name = bone.text_content()
+    if mobile:
+        bone.tap()
+    else:
+        bone.click()
+    assert page.inner_text('#selectionName') == name
+    assert page.locator('#groupTree input, #groupTree select').count() == 0, 'Duplicate editor in the hierarchy'
+    assert page.locator('#inspector input:visible').count() == 6
+    assert page.locator('#inspector select').is_visible()
+    if mobile:
+        assert page.is_hidden('#treePanel')
+        assert page.evaluate('editorPanel.scrollHeight <= editorPanel.clientHeight + 1'), 'Parent selector clipped'
+        page.tap('.dock-switch [data-view="tree"]')
+        assert page.is_visible('#treePanel') and page.is_hidden('#editorPanel')
+        assert page.evaluate('groupTree.scrollTop') == scroll
+        page.tap('#groupTree .selected button')
+        page.tap('#mobileNavSkins')
+        assert page.is_hidden('#propertiesDock') and page.is_visible('#export')
+        page.tap('#skinsDock .dock-toggle')
+        assert page.is_hidden('#skinsDock') and page.is_hidden('#propertiesDock')
+        page.tap('#mobileNavProps')
+        assert page.is_visible('#editorPanel') and page.inner_text('#selectionName') == name
+    else:
+        assert page.is_visible('#treePanel')
+        assert page.evaluate('''() => {
+            const row = groupTree.querySelector('.selected').getBoundingClientRect();
+            const list = groupTree.getBoundingClientRect();
+            return row.top >= list.top - 1 && row.bottom <= list.bottom + 1;
+        }'''), 'Selected bone scrolled out of view when opening properties'
+        width = page.evaluate('primaryCanvas.clientWidth')
+        for dock in ('#skinsDock', '#propertiesDock'):
+            page.click(dock + ' .dock-toggle')
+            assert page.locator(dock + ' > :not(.dock-header):visible').count() == 0
+            assert page.evaluate('primaryCanvas.clientWidth') > width
+            page.click(dock + ' .dock-toggle')
+            assert page.evaluate('primaryCanvas.clientWidth') == width
+        assert page.inner_text('#selectionName') == name
+
+
+def check_navigation(page):
+    links = page.locator('.tool-nav a')
+    assert links.all_text_contents() == ['Merge', 'Skin Studio', 'Packer', 'UV Fix']
+    assert page.locator('.tool-nav [aria-current="page"]').text_content() == 'Skin Studio'
+    root = Path(__file__).resolve().parents[1]
+    assert links.evaluate_all('items => items.map(item => item.href)') == [
+        (root / 'index.html').as_uri(), STUDIO + '#studio',
+        (root / 'littleskinpacker/index.html').as_uri(), (root / 'uvfixer/index.html').as_uri()]
+    assert page.locator('.mobile-nav button').all_text_contents() == ['Skins', 'Model', 'Properties']
+    viewport = page.viewport_size
+    for lang in ['en', 'zh-CN']:
+        assert page.get_attribute('html', 'lang') == lang
+        for width, height in [(320, 568), (390, 844), (568, 320), (768, 1024), (961, 600), (1141, 800), (1261, 800), (1280, 800)]:
+            page.set_viewport_size(dict(width=width, height=height))
+            page.evaluate('document.fonts.ready')
+            assert page.evaluate('''() => {
+                const controls = document.querySelectorAll('.top-bar, .toolbar-actions, .tool-nav, .tool-nav a, .top-bar button, .mobile-nav button');
+                return [...controls].filter(el => el.clientWidth).every(el =>
+                    el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1 &&
+                    getComputedStyle(el).fontFamily.includes('Fusion Pixel'));
+            }'''), (lang, width, height)
+        page.set_viewport_size(viewport)
+        page.tap('.top-bar .studio-language')
+    for panel in ['skins', 'properties', 'canvas']:
+        page.tap(f'.mobile-nav [data-panel="{panel}"]')
+        assert page.locator('.mobile-nav [aria-pressed="true"]').get_attribute('data-panel') == panel
+        assert page.evaluate('''() => {
+            const current = getComputedStyle(document.querySelector('.tool-nav [aria-current]'));
+            return [...document.querySelectorAll('.mobile-nav .active, #skins .selected, .dock-switch [aria-pressed="true"]')]
+                .filter(el => el.clientWidth).every(el => {
+                    const style = getComputedStyle(el);
+                    return style.backgroundColor === current.backgroundColor && style.border === current.border && style.boxShadow === current.boxShadow;
+                });
+        }'''), panel
+
+
+def check_mobile_editor(browser):
+    page = browser.new_page(offline=True, is_mobile=True, has_touch=True, locale='en-US',
+                            viewport={'width': 390, 'height': 844})
+    page.set_default_timeout(5000)
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
-    page.on('dialog',lambda d:d.accept())
     page.goto(STUDIO)
+    check_navigation(page)
+    page.tap('#mobileNavProps')
+    assert page.is_visible('.tree-empty') and page.is_disabled('#addBoneFromGeo')
+    for action, file in [('uploadModel', 'steve.obj'), ('uploadTexture', 'steve.png')]:
+        with page.expect_file_chooser() as chooser:
+            page.tap('#' + action)
+        chooser.value.set_files(Path(__file__).resolve().parents[1] / 'skinstudio' / file)
+    page.wait_for_function('uiManager.activeSkin.model && uiManager.activeSkin.image')
+    assert page.locator('#skins .selected .skin-flag.active').count() == 2
+    page.tap('#groupTree .group-row button')
+    assert page.is_hidden('#deleteBone') and page.is_hidden('#treePanel')
+    page.select_option('#inspector select', 'head')
+    assert page.input_value('#inspector select') == 'head'
+    page.tap('.dock-switch [data-view="tree"]')
+    page.tap('.bone-row button[title="head"]')
+    page.get_by_role('spinbutton', name='Pivot X').fill('-7.5')
+    rotation = page.get_by_role('spinbutton', name='Rotation Z')
+    rotation.fill('17')
+    rotation.blur()
+    page.select_option('#inspector select', 'waist')
+    for width, height in [(320, 568), (568, 320), (844, 390), (768, 1024), (390, 844)]:
+        page.set_viewport_size({'width': width, 'height': height})
+        page.wait_for_function('primaryCanvas.width === primaryCanvas.offsetWidth && primaryCanvas.height === primaryCanvas.offsetHeight')
+        assert page.evaluate('''() => {
+            const c = primaryCanvas.getBoundingClientRect();
+            const p = propertiesDock.getBoundingClientRect();
+            return (c.bottom <= p.top || c.right <= p.left) && c.height > innerHeight / 4 &&
+                c.width > innerWidth / 4 && editorPanel.scrollHeight <= editorPanel.clientHeight + 1 &&
+                ![...document.querySelectorAll('.top-bar, .toolbar-actions, .content-area, #editorPanel, .mobile-nav')]
+                    .some(el => el.scrollWidth > el.clientWidth + 1);
+        }'''), (width, height)
+        assert page.input_value('#inspector select') == 'waist'
+    page.wait_for_function('!uiManager.activeSkin.savePropertiesRequested')
+    session = page.context.new_cdp_session(page)
+    def drag(selector, dx, dy):
+        box = page.locator(selector).bounding_box()
+        x, y = box['x'] + box['width'] * .65, box['y'] + 15
+        session.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]})
+        for i in range(1, 7):
+            session.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x+dx*i/6, 'y': y+dy*i/6}]})
+        session.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+
+    drag('#propertiesDock .dock-header', 0, 80)
+    assert page.is_hidden('#propertiesDock')
+    page.tap('#mobileNavProps')
+    assert page.is_visible('#editorPanel')
+    before = page.evaluate('uiManager.primaryCanvas.renderer.rotationX')
+    drag('#primaryCanvas', 66, 12)
+    assert page.evaluate('uiManager.primaryCanvas.renderer.rotationX') != before
+    page.tap('#mobileNavSkins')
+    assert page.is_visible('#skinsDock')
+    session.detach()
+    for _ in range(4):
+        page.tap('#addSkin')
+    assert page.evaluate('''() => skins.querySelector('.selected').getBoundingClientRect().bottom <= skins.getBoundingClientRect().bottom''')
+    page.tap('#mobileNavProps')
+    assert page.is_visible('.tree-empty') and page.is_hidden('#editorPanel')
+    page.reload()
+    page.wait_for_function('uiManager.activeSkin.image')
+    page.tap('#mobileNavProps')
+    page.tap('.bone-row button[title="head"]')
+    assert page.get_by_role('spinbutton', name='Pivot X').input_value() == '-7.5'
+    assert page.get_by_role('spinbutton', name='Rotation Z').input_value() == '17'
+    assert page.input_value('#inspector select') == 'waist'
+    assert not errors, errors
+    page.close()
+
+
+def exercise(browser, packages, mobile=False):
+    page = browser.new_page(offline=True,has_touch=mobile,is_mobile=mobile,locale='zh-CN' if mobile else 'en-US',
+                            viewport={'width':390,'height':844} if mobile else {'width':1366,'height':850})
+    page.set_default_timeout(6000)
+    errors, messages = [], []
+    page.on('pageerror', lambda exc: errors.append(str(exc)))
+    page.on('dialog',lambda d: (messages.append(d.message), d.accept()))
+    page.goto(STUDIO)
+    check_language(page, mobile)
     expected = []
     for i,package in enumerate(packages):
         page.click('#ysmImport')
@@ -234,6 +471,7 @@ def exercise(browser, packages, mobile=False):
         assert page.evaluate('ysmImportModal.scrollWidth<=ysmImportModal.clientWidth')
         check_expressions(page)
         check_camera(page,mobile)
+        check_preview_language(page, mobile)
         target = check_atlas(page,mobile,i)
         if target:
             import base64
@@ -245,14 +483,30 @@ def exercise(browser, packages, mobile=False):
         }''')
         expected.append((texture,counts))
         if mobile:
+            page.tap('.ysm-modal .studio-language')
             page.tap('#ysmApply')
         else:
             page.click('#ysmApply')
         assert page.is_hidden('#ysmImportModal'), page.inner_text('#ysmStatus')
+        assert messages[-1].startswith('已移植' if mobile else 'Conversion complete.')
         assert page.evaluate('uiManager.activeSkin.model.objects.length===1 && uiManager.primaryCanvas.renderer.hasTexture')
+        assert page.evaluate('''() => {
+            const name = __ysmImporter.plan.importData.source.metadata?.name;
+            return !name || document.querySelector('.skin.selected .skin-name-text').textContent === name;
+        }''')
     if not mobile:
         check_export(page,expected)
+    check_docks(page, mobile)
+    if not mobile:
+        assert 'Pivot' in page.inner_text('#inspector')
+        parent = page.locator('#inspector select').first
+        value = parent.input_value()
+        page.click('.top-bar .studio-language')
+        assert '枢纽点' in page.inner_text('#inspector')
+        assert parent.input_value() == value
+        check_export(page,expected)
         page.reload()
+        assert page.get_attribute('html', 'lang') == 'zh-CN'
         page.wait_for_function('uiManager.skins.every(s=>s.model && s.image)')
         check_export(page,expected)
     assert not errors, errors
@@ -268,8 +522,9 @@ if __name__ == '__main__':
         browser = playwright.chromium.launch(channel=args.channel,headless=True,
             args=['--disable-background-networking','--enable-unsafe-swiftshader'])
         try:
+            check_mobile_editor(browser)
             exercise(browser,args.packages)
             exercise(browser,args.packages[:1],mobile=True)
-            print('Offline import, gestures, picking, expression visibility, export and reload passed.')
+            print('Offline sidebar editing, import, gestures, picking, expression visibility, export and reload passed.')
         finally:
             browser.close()
